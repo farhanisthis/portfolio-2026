@@ -34,3 +34,7 @@ The latest studies replace these panels with original indexed procedural meshes 
 The continuous prototype supersedes those three studies. `src/finGeometry.ts` generates 48 curved fins and two connected spines with persistent topology. `src/Sculpture.tsx` supplies procedural studio lighting and camera projection. No external asset is bundled. The six validation captures and an animated WebP recording are local review artifacts.
 
 The entrance samples glyph pixels from the existing DOM typography and barycentric points from the existing mesh buffers. It adds no external art assets. The updated local review artifacts include the entrance, a continuous forward/reverse recording, and 11 browser screenshots taken every 10% of scroll.
+
+## Current procedural geometry
+
+`src/ribbonGeometry.ts` generates two indexed ribbon surfaces. The entrance samples their live triangles and the rendered HTML glyph layout. Lighting and reflection maps are generated locally. The recordings and screenshot sheets are local review artifacts.

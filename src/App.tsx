@@ -105,6 +105,10 @@ export default function App() {
     return () => window.clearTimeout(watchdog)
   }, [animated, ready, unavailable])
 
+  useLayoutEffect(() => {
+    if (ready) motion.stage.current?.style.removeProperty('--intro-alpha')
+  }, [ready, motion.stage])
+
   return (
     <div className="world" data-mode={mode} data-ready={ready}>
       <a className="skip" href="#arrival" onClick={focusChapter}>Skip to introduction</a>

@@ -1,6 +1,6 @@
 # Animation specification
 Use a master normalized scroll timeline, mapping chapter intervals to camera position/target, object transforms, materials, lighting and HTML reveal states. Proposed intervals: arrival 0–15%, beginnings 15–32%, mindset 32–47%, work 47–75%, learning 75–88%, future 88–100%; adjust after testing. Each interval needs entry, transformation, readable hold and exit. Use deterministic reversible keyframes, interpolation and bounded damping; avoid accumulating transforms and competing animation owners. Keep scroll native; no wheel hijacking. Resize and refresh timeline safely; navigation should reach chapter anchors.
-## Integrated prototype motion review
+## Integrated prototype motion review (superseded)
 
 | Movement | Information revealed | Narrative reason | Geometry and HTML | Rest and interaction | Continuation |
 |---|---|---|---|---|---|
@@ -9,7 +9,7 @@ Use a master normalized scroll timeline, mapping chapter intervals to camera pos
 
 Use one deterministic scroll coordinate and the same pixel projection for meshes and masks. Avoid a disconnected opacity animation for text. Add holds before leaving readable compositions. Do not bind wheel or touch input. On small screens, reduced motion and WebGL failure, show the settled reading order. The development inspector reports current scroll, fold, path and render information.
 
-## Full-viewport material and motion studies
+## Full-viewport material and motion studies (superseded)
 
 The following studies supersede the flat panels for visual review. The same introduction and existing learning path are used for all three. Opaque surfaces render in front of the HTML in a transparent WebGL canvas. Geometry silhouettes produce the only visual occlusion.
 
@@ -21,7 +21,7 @@ The following studies supersede the flat panels for visual review. The same intr
 
 The development selector exposes alternatives for review. No new chapters are authorized. Use [Lusion’s Max Mara case study](https://v2.lusion.co/work/maxmara-bearing-gifts/) for environment and lighting economy, [Active Theory’s XR reflections study](https://xr.activetheory.net/) for selective highlights, and [Chiro Visuals’ Codrops procedural studies](https://tympanus.net/codrops/2026/08/11/exploring-procedural-geometry-with-three-js-and-webgpu/) for the relationship between surface deformation and material response. The procedural designs are original.
 
-## Continuous fin structure
+## Continuous fin structure (superseded)
 
 This direction supersedes the three separate studies. The inspiration is the repetition and changing orientation of [Jennifer Townley’s Asinas](https://www.jennifertownley.com/node/13) and the continuous spatial organization in [BUREAU MACH’s Open Feedback](https://www.bureaumach.com/open-feedback). Geometry is original.
 
@@ -32,7 +32,7 @@ This direction supersedes the three separate studies. The inspiration is the rep
 
 Review and capture 0%, 20%, 40%, 60%, 80% and 100% in both directions.
 
-## Particle convergence and refined reading bays
+## Particle convergence and refined reading bays (earlier geometry)
 
 | Movement | Information | Narrative reason | Geometry and HTML | Reading hold and continuation |
 |---|---|---|---|---|
@@ -47,6 +47,15 @@ The automatic formation ends on the introduction at 0% native scroll. The compac
 
 | Movement | Information | Narrative reason | Geometry and HTML | Reading hold and continuation |
 |---|---|---|---|---|
-| Form the open introduction | Name, role and journey link | Identity precedes exploration | The existing particle targets resolve into the open fin structure and centered type before scroll begins | The complete introduction holds at native scroll zero |
-| Open and traverse the passage | The threshold between introduction and journey | The visitor moves into the structure that carries the story | As asymmetric fins turn toward depth, the viewpoint crosses their original plane. The introduction stays centered and recedes in contrast as the camera leaves its reading plane | Camera motion resolves into a warm ivory space where the opening path anchors the heading |
-| Open the reading bays | 2021, 2023 and 2024 | Chronology follows the continuous ribbon of fins | Local fins fold and separate to give each projected milestone its own reading opening. Three distinct depth levels remain attached to the two continuous spines | The final view holds all milestones and remains reversible, pending approval |
+| Form the open introduction | Name, role and journey link | Identity precedes exploration | The existing particle targets resolve into the open ribbon aperture and centered type before scroll begins | The complete introduction holds at native scroll zero |
+| Open and traverse the passage | The threshold between introduction and journey | The visitor moves into the structure that carries the story | As the asymmetric ribbon layers turn toward depth, the viewpoint crosses their original plane. The introduction stays centered and recedes in contrast as the camera leaves its reading plane | Camera motion resolves into a warm ivory space where the opening path anchors the heading |
+| Open the reading bays | 2021, 2023 and 2024 | Chronology follows the continuous path | The ribbon profiles widen and lift around each milestone to create a projected reading recess | The final view holds all milestones and remains reversible, pending approval |
+
+## Continuous ribbon surfaces
+
+| Movement | Information | Narrative reason | Geometry and HTML | Reading hold and continuation |
+|---|---|---|---|---|
+| Converge into the sculpture | Name and introduction | A formed identity opens the portfolio | Sampled lettering and rounded satin surfaces resolve together on the existing canvas at zero scroll | Broad layers frame a readable opening. The link leads to the journey |
+| Turn and locally unfold | Three dated learning milestones | Each bend represents a distinct point on one path | Continuous profiles vary in width and lift into rounded shoulders around three projected reading recesses | The ivory journey holds the year, title and story together in each recess. Future forms may differ while retaining continuous movement |
+
+This ribbon specification supersedes the fin and rail directions above. The current scope ends at the journey. Assess the particle entrance in a separate cold-navigation recording that starts before the page initializes.

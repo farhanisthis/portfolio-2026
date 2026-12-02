@@ -29,7 +29,7 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   background: linear-gradient(var(--header-bg, var(--bg)), transparent);
 }
 .world:has(.stage[data-ivory]) {
-  --header-bg: #e7dac1;
+  --header-bg: #eeece2;
   --ink: #26261f;
   --muted: #4e4739;
   --accent: #755226;
@@ -63,8 +63,8 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   position: relative;
   isolation: isolate;
   background:
-    radial-gradient(ellipse 85% 79% at 48% 39%, color-mix(in srgb, #26373e, #f8f0dd calc(var(--atmosphere, 0) * 100%)), transparent 83%),
-    linear-gradient(180deg, color-mix(in srgb, var(--bg), #ede3d1 calc(var(--atmosphere, 0) * 100%)) 0 42%, color-mix(in srgb, #1a252a, #c6b49b calc(var(--atmosphere, 0) * 100%)) 100%);
+    radial-gradient(ellipse 85% 79% at 48% 39%, color-mix(in srgb, #26373e, #faf8f1 calc(var(--atmosphere, 0) * 100%)), transparent 83%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg), #eeece4 calc(var(--atmosphere, 0) * 100%)) 0 42%, color-mix(in srgb, #1a252a, #d2ccc1 calc(var(--atmosphere, 0) * 100%)) 100%);
 }
 .experience--animated .stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
 .sculpture { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
@@ -162,7 +162,7 @@ h1 { font-size: clamp(3.75rem, 10.6vw, 10.7rem); line-height: .89; margin: .105e
   left: var(--x);
   top: var(--y);
   width: clamp(9.4rem, 19.3vw, 16.6rem);
-  transform: translate(-50%, calc(-100% - 1.58rem));
+  transform: translate(-50%, calc(-100% - 1.64rem));
   text-align: center;
   opacity: 0;
 }
@@ -170,7 +170,7 @@ h1 { font-size: clamp(3.75rem, 10.6vw, 10.7rem); line-height: .89; margin: .105e
   content: '';
   position: absolute;
   top: calc(100% + .32rem);
-  height: calc(1.26rem + var(--leader, 0px));
+  height: calc(1.32rem + var(--leader, 0px));
   left: 50%;
   border-left: 1px solid var(--accent);
 }

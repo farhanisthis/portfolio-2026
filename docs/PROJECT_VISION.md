@@ -9,4 +9,4 @@ One abstract geometric system carries the narrative. Its folds first create a sp
 
 The immediate scope is the introduction reveal and the opening learning-path composition. Mindset, authentic work exhibitions, skills and future chapters await visual approval.
 
-The latest review requires one persistent environment across both compositions. The same 48 fins and connecting spines become the learning path. Its dated locations stay attached to the geometry as it moves. The scaffold remains visible in the final journey view and available for a later exhibition transformation after approval.
+The latest review requires one persistent environment across both compositions. Two rounded ribbon layers form the introductory aperture, turn through depth and unfold into an ivory learning path. Three local recesses make room for the milestone text. Later chapters may take distinct forms connected by continuous transformations after approval.

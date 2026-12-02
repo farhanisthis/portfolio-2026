@@ -51,3 +51,8 @@ For new decisions record date, status, rationale, alternatives and approval.
 - Separate the automatic compact-to-open formation from the scroll track. The handoff leaves the browser at 0% scroll with the full introduction readable.
 - Use the same persistent camera and fins for the passage. The viewpoint advances past the original aperture plane and pulls back in the warmer learning environment. The introduction recedes at its reading plane. The journey heading and milestone leaders are projected from the unfolding geometry.
 - Shape the side fins of each milestone bay outward and sample projected fin crowns for text clearance. The late journey uses warm ivory, darker typography and a softer material on the same connected fins.
+
+## Continuous ribbon art direction
+
+- Replace repeated fins and exposed spines with two swept surfaces. Retain the camera, native scroll timeline and chapter anchors. Each recess opens around its milestone as the ribbon deforms.
+- Checkpoint before geometry work. The local tag `checkpoint/pre-ribbon-art-direction` identifies the previous implementation. Later chapters remain pending visual approval.

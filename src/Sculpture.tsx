@@ -3,7 +3,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Environment, Lightformer } from '@react-three/drei'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
-import { createStructure, finPosition, stationPosition } from './finGeometry'
+import { createStructure, surfacePosition, stationPosition } from './ribbonGeometry'
 import { createEntranceParticles } from './entranceParticles'
 import { ease, getPose, journeyDepth, mix, stations } from './path'
 import type { Pose } from './path'
@@ -19,8 +19,8 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
   const model = useMemo(createStructure, [])
   const particles = useMemo(createEntranceParticles, [])
   const screenPoint = useMemo(() => new THREE.Vector3(), [])
-  const fins = useRef<THREE.MeshPhysicalMaterial>(null)
-  const rails = useRef<THREE.MeshStandardMaterial>(null)
+  const shellMaterial = useRef<THREE.MeshPhysicalMaterial>(null)
+  const foldMaterial = useRef<THREE.MeshStandardMaterial>(null)
   const shadow = useRef<THREE.ShadowMaterial>(null)
   const key = useRef<THREE.DirectionalLight>(null)
   const state = useRef({
@@ -59,14 +59,14 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
   }, [canvas, invalidate, motion.invalidate, motion.skipEntrance, unavailable])
 
   useEffect(() => () => {
-    model.fins.dispose()
-    model.rails.dispose()
+    model.shell.dispose()
+    model.fold.dispose()
     particles.dispose()
   }, [model, particles])
 
   useFrame(({ camera, size, scene, gl }) => {
     const stage = motion.stage.current
-    if (!stage || !fins.current || !rails.current || !shadow.current || !key.current) return
+    if (!stage || !shellMaterial.current || !foldMaterial.current || !shadow.current || !key.current) return
     const gate = state.current
     const canEnter = () => !location.hash && window.scrollY <= 2
 
@@ -95,28 +95,27 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
       }
       stage!.style.setProperty('--identity-distance', String(identityOpacity))
       stage!.style.setProperty('--atmosphere', String(pose.atmosphere))
-      fins.current!.roughness = mix(0.35, 0.56, pose.atmosphere)
-      fins.current!.metalness = mix(0.77, 0.30, pose.atmosphere)
-      rails.current!.metalness = mix(0.81, 0.39, pose.atmosphere)
-      key.current!.color.setRGB(1, mix(0.88, 0.97, pose.atmosphere), mix(0.74, 0.89, pose.atmosphere))
+      shellMaterial.current!.roughness = mix(0.41, 0.56, pose.atmosphere)
+      shellMaterial.current!.metalness = mix(0.63, 0.16, pose.atmosphere)
+      foldMaterial.current!.metalness = mix(0.56, 0.23, pose.atmosphere)
+      key.current!.color.setRGB(1, mix(0.95, 0.99, pose.atmosphere), mix(0.88, 0.95, pose.atmosphere))
       key.current!.target.position.z = journeyDepth * pose.arrival
       key.current!.position.z = 4 + journeyDepth * pose.arrival
       key.current!.target.updateMatrixWorld()
       stationPosition(0.117, pose, screenPoint)
       screenPoint.x -= 1.23
-      screenPoint.y += 2.28
+      screenPoint.y += 2.66
       screenPoint.project(camera)
       stage!.style.setProperty('--journey-x', `${(0.5 + screenPoint.x / 2) * 100}%`)
       stage!.style.setProperty('--journey-y', `${(0.5 - screenPoint.y / 2) * 100}%`)
       stations.forEach((u, index) => {
-        // Anchor each label to the visible crown of its gold fin. Neighboring
-        // fins can rise into the bay, so their projected tops set its clearance.
+        // Keep the reading area clear of both shoulders around its ribbon recess.
         let crownX = 0
         let crownY = -Infinity
         let bayY = -Infinity
         for (const offset of [-0.047, -0.023, 0, 0.023, 0.047]) {
           for (const side of [-0.98, -0.66, -0.32, 0, 0.32, 0.66, 0.98]) {
-            finPosition(u + offset, side, pose, screenPoint).project(camera)
+            surfacePosition(u + offset, side, pose, screenPoint).project(camera)
             bayY = Math.max(bayY, screenPoint.y)
             if (offset === 0 && screenPoint.y > crownY) {
               crownX = screenPoint.x
@@ -131,9 +130,9 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
     }
 
     function solid(opacity: number) {
-      fins.current!.opacity = opacity
-      rails.current!.opacity = opacity
-      shadow.current!.opacity = opacity * 0.21
+      shellMaterial.current!.opacity = opacity
+      foldMaterial.current!.opacity = opacity
+      shadow.current!.opacity = opacity * 0.085
     }
 
     function finish() {
@@ -144,7 +143,8 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
       particles.object.visible = false
       stage!.setAttribute('data-gpu-visible', '')
       stage!.removeAttribute('data-entrance')
-      stage!.style.removeProperty('--intro-alpha')
+      // Keep the resolved lettering visible until React applies the settled pose.
+      stage!.style.setProperty('--intro-alpha', gate.start !== null && canEnter() ? '1' : '0')
       ready()
     }
 
@@ -165,7 +165,7 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
       try {
         if (canEnter()) {
           project(getPose(0))
-          particles.initialize(stage, camera, [model.fins, model.rails])
+          particles.initialize(stage, camera, [model.shell, model.fold])
           gate.particlesReady = true
           project(getPose(0, 0), 1.3)
           particles.update(0, gl.getPixelRatio())
@@ -210,30 +210,30 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
     <>
       <Environment frames={1} resolution={128}>
         <color attach="background" args={['#374148']} />
-        <Lightformer color="#fff1d9" intensity={4.6} position={[-4, 4, 4]} rotation={[0.6, -0.45, 0.2]} scale={[8, 2, 1]} />
-        <Lightformer color="#9ac7dc" intensity={3.1} position={[4.9, 1, 0]} rotation={[0, Math.PI / 2, 0.28]} scale={[4.5, 1.4, 1]} />
-        <Lightformer color="#e0f3ec" intensity={2.7} position={[0, 1.6, -5]} scale={[5.6, 1.2, 1]} />
+        <Lightformer color="#fff7ef" intensity={4.6} position={[-4, 4, 4]} rotation={[0.6, -0.45, 0.2]} scale={[8, 3.5, 1]} />
+        <Lightformer color="#cadbe7" intensity={3.1} position={[4.9, 1, 0]} rotation={[0, Math.PI / 2, 0.28]} scale={[5, 2.8, 1]} />
+        <Lightformer color="#e5e9ee" intensity={2.7} position={[0, 1.6, -5]} scale={[5.6, 2.6, 1]} />
         <Lightformer color="#dedfd6" intensity={1.2} position={[0, -5, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[8, 5, 1]} />
       </Environment>
-      <ambientLight intensity={0.95} color="#b9cad2" />
-      <directionalLight ref={key} castShadow position={[-4, 7, 4]} color="#fff0dc" intensity={1.9}
+      <ambientLight intensity={0.95} color="#d9e1ea" />
+      <directionalLight ref={key} castShadow position={[-4, 7, 4]} color="#fff6ee" intensity={1.55}
         shadow-mapSize={[1024, 1024]} shadow-camera-left={-10} shadow-camera-right={10}
-        shadow-camera-top={8} shadow-camera-bottom={-8} shadow-bias={-0.0003} shadow-radius={4}
+        shadow-camera-top={8} shadow-camera-bottom={-8} shadow-bias={-0.0003} shadow-normalBias={0.035} shadow-radius={6}
       />
-      <directionalLight position={[4, 3, -6]} color="#9ac7d7" intensity={2.05} />
+      <directionalLight position={[4, 3, -6]} color="#c4d4e3" intensity={1.23} />
       <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]} position={[0, -3.16, 0]}>
         <planeGeometry args={[38, 40]} />
         <shadowMaterial ref={shadow} transparent opacity={0} depthWrite={false} />
       </mesh>
-      <mesh castShadow receiveShadow geometry={model.fins} frustumCulled={false} onAfterRender={() => {
+      <mesh castShadow receiveShadow geometry={model.shell} frustumCulled={false} onAfterRender={() => {
         if (!state.current.compiled || state.current.frame) return
         state.current.frame = true
         invalidate()
       }}>
-        <meshPhysicalMaterial ref={fins} transparent opacity={0} vertexColors metalness={0.78} roughness={0.34} clearcoat={0.28} envMapIntensity={1.12} side={THREE.DoubleSide} />
+        <meshPhysicalMaterial ref={shellMaterial} transparent opacity={0} vertexColors metalness={0.78} roughness={0.34} clearcoat={0.13} envMapIntensity={1.12} side={THREE.DoubleSide} />
       </mesh>
-      <mesh castShadow geometry={model.rails} frustumCulled={false}>
-        <meshStandardMaterial ref={rails} transparent opacity={0} color="#8caab4" metalness={0.82} roughness={0.27} side={THREE.DoubleSide} />
+      <mesh castShadow geometry={model.fold} frustumCulled={false}>
+        <meshStandardMaterial ref={foldMaterial} transparent opacity={0} vertexColors metalness={0.56} roughness={0.44} side={THREE.DoubleSide} />
       </mesh>
       <primitive object={particles.object} />
     </>

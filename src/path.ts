@@ -1,5 +1,5 @@
-export const FIN_COUNT = 48
-export const stations = [7, 23, 39].map((fin) => fin / (FIN_COUNT - 1))
+// Keep the existing milestone positions along the continuous path.
+export const stations = [7 / 47, 23 / 47, 39 / 47]
 export const stationReveals = [0.59, 0.73, 0.85]
 export const introductionStop = 0
 export const journeyStop = 1
