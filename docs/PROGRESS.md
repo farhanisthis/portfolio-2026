@@ -1,6 +1,6 @@
 # Progress
 Initial state: documentation prepared; no application code, repository creation, local server, asset acquisition, source audit or testing completed by this kit.
-Current milestone: foundation and prototype pending.
+Current milestone: complete private review build with final art and production validation pending.
 Update after each milestone: implemented work, changed files, preview URL/process status, tests and evidence, performance, blockers, commit/push status, next review.
 
 ## 2 December 2026 — Foundation and motion prototype
@@ -85,3 +85,11 @@ Update after each milestone: implemented work, changed files, preview URL/proces
 
 - Grouped self-assessed skills into three visible learning levels. Added the first-role and longer-term aspirations from the approved narrative, direct LinkedIn and GitHub links, and a printable résumé draft. The LinkedIn URL is linked from the owner’s public GitHub social account and also appears in ClipMe source. Email remains pending confirmation.
 - Inspected browser renders of all chapter reading states and the résumé. On the production build, checked reversible scroll coordinates, keyboard project selection, destination heading focus, résumé screen and print controls, 390 px touch emulation, reduced motion and unavailable WebGL. No uncaught errors were observed by the browser test.
+
+## Unified review build
+
+- Connected the later chapter forms through common edge alignments, surfaces and the same reversible native-scroll phase. Kept the opening typography and dark-to-ivory transition. Increased the clearance in the journey passage and softened highlights on the path. Kept the project index visible while reviewing a long exhibit and put source links above the screenshots.
+- Added a lightweight preview of the same seeded scatter before the GPU is ready. The GPU still drives the formation into the sampled glyphs and sculpture. The cache-disabled software-rendered capture showed scattered points before the final introduction, but sparse screencast frames did not verify a smooth handoff on this setup.
+- Compared desktop forward and reverse states at 20% intervals, inspected the settled screenshots and five neighboring chapter handoffs, and verified a hashless reload below the project exhibition restored exactly in the Chromium check. Build and type checks passed.
+- The 4× CPU and 5 Mbps / 145 ms software-rendered cold run was slow and a repeat timed out. The large lazy WebGL bundle warning persists. Final GPU, physical mobile and cross-browser measurements remain pending before public deployment.
+- The artistic issues requested by the user remain tracked in TASKS.md. The private preview contains a complete review build and the résumé is still marked as a draft.

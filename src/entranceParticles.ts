@@ -1,18 +1,11 @@
 import * as THREE from 'three'
+import { randomSequence, scatterPoint } from './scatter'
 
 const screenPoint = new THREE.Vector3()
 const origin = new THREE.Vector3()
 const color = new THREE.Color()
 const motionColor = new THREE.Color('#9cbdc9')
 const sample = new THREE.Vector3()
-
-function randomSequence() {
-  let state = 70321
-  return () => {
-    state = (Math.imul(state, 1664525) + 1013904223) >>> 0
-    return state / 4294967296
-  }
-}
 
 function glyphPoints(stage: HTMLElement, camera: THREE.Camera) {
   const bounds = stage.getBoundingClientRect()
@@ -133,12 +126,9 @@ export function createEntranceParticles() {
     samples.length = 0
     for (let index = 0; index < count; index++) {
       const end = index * 3
-      const angle = rand() * Math.PI * 2
-      const radius = Math.pow(rand(), 1.22)
-      const z = (rand() - 0.5) * 7.8
-      const x = Math.cos(angle) * radius
-      scatter.set([x * 7.1 + z * 0.16, Math.sin(angle) * radius * 3.35 + x * 0.52, z], end)
-      seeds[index] = rand()
+      const point = scatterPoint(rand)
+      scatter.set([point.x, point.y, point.z], end)
+      seeds[index] = point.seed
       if (index < glyphCount) continue
       const source = sources[rand() > 0.1 ? 0 : 1]
       const triangles = source.getIndex()!

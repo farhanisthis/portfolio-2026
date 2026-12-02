@@ -80,7 +80,8 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
       const sidestep = Math.sin(Math.PI * pose.travel) * 0.87
       const fitWindow = 1 - ease(0.13, 0.37, pose.progress) + ease(0.51, 0.66, pose.progress)
       const approachZ = mix(mix(10.1, 11.55, pose.opening), journeyDepth + 11.55, pose.travel)
-      const cameraZ = approachZ + (fit - 1) * 11.45 * fitWindow + pose.arrival * 1.75 + retreat
+      const passageClearance = Math.sin(Math.PI * pose.travel) ** 2 * 0.65
+      const cameraZ = approachZ + (fit - 1) * 11.45 * fitWindow + pose.arrival * 1.75 + passageClearance + retreat
       camera.position.set(
         mix(0.56, -0.06, pose.opening) + sidestep + 0.16 * pose.arrival,
         mix(0.55, 0.03, pose.opening) + 0.22 * pose.passage + 0.57 * pose.arrival,
@@ -95,9 +96,11 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
       }
       stage!.style.setProperty('--identity-distance', String(identityOpacity))
       stage!.style.setProperty('--atmosphere', String(pose.atmosphere))
-      shellMaterial.current!.roughness = mix(0.41, 0.56, pose.atmosphere)
-      shellMaterial.current!.metalness = mix(0.63, 0.16, pose.atmosphere)
-      foldMaterial.current!.metalness = mix(0.56, 0.23, pose.atmosphere)
+      shellMaterial.current!.roughness = mix(0.41, 0.73, pose.atmosphere)
+      shellMaterial.current!.metalness = mix(0.63, 0.09, pose.atmosphere)
+      shellMaterial.current!.clearcoat = mix(0.13, 0.01, pose.atmosphere)
+      foldMaterial.current!.roughness = mix(0.44, 0.66, pose.atmosphere)
+      foldMaterial.current!.metalness = mix(0.56, 0.18, pose.atmosphere)
       key.current!.color.setRGB(1, mix(0.95, 0.99, pose.atmosphere), mix(0.88, 0.95, pose.atmosphere))
       key.current!.target.position.z = journeyDepth * pose.arrival
       key.current!.position.z = 4 + journeyDepth * pose.arrival

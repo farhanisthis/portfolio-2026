@@ -69,3 +69,9 @@ This ribbon specification supersedes the fin and rail directions above. The earl
 | Unfold an exhibition screen | Project evidence, contribution and systems used | A recruiter can examine a project at a time | The selected HTML project and image occupy one articulated surface | The index stays actionable and the panel edges carry forward into the skills grid |
 | Connect skill groups | Current confidence and ongoing exploration | Connections organize what to use and what to learn | The grid and lines frame labeled groups and their skill lists | Its open right edge continues into the final form |
 | Expand an open structure | First role, future goals, résumé and contact | An incomplete perimeter expresses continuing growth | The last form borders the actual links and next steps | The final composition remains readable with a direct return link |
+
+## Unified prototype refinement
+
+The journey camera leaves more of the opening visible as it approaches the chronological path. The view still crosses the identity plane and arrives at the same reading hold. Matted surface finishes carry into the faceted approach surfaces and the edges of the exhibition. The exhibition orientation and persistent selector keep source evidence accessible while visitors examine images. The skills lattice opens into an incomplete frame around the final actions. Its right side stays open to express the next step. Use the same viewport-derived phase in both scroll directions.
+
+Before WebGL readiness, paint a sparse subset of the same deterministic scatter in the dark stage. These points preview the current formation and are replaced at the first correctly positioned GPU frame. Geometry and lettering still wait for real readiness. Deep links and the semantic fallback bypass the preview.

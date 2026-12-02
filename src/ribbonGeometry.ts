@@ -8,7 +8,7 @@ const SIDES = 28
 const titanium = new THREE.Color('#abbac4')
 const innerTitanium = new THREE.Color('#8195a1')
 const porcelain = new THREE.Color('#e2dfd5')
-const innerPorcelain = new THREE.Color('#c7c5bd')
+const innerPorcelain = new THREE.Color('#acb3ad')
 
 function spinePoint(u: number, pose: Pose, out: THREE.Vector3) {
   const p = uncoil(u, pose)
@@ -120,21 +120,29 @@ function makeMesh() {
   return { geometry, positions, colors }
 }
 
-function refresh(mesh: ReturnType<typeof makeMesh>) {
+function refresh(mesh: ReturnType<typeof makeMesh>, colorChanged: boolean) {
   mesh.positions.needsUpdate = true
-  mesh.colors.needsUpdate = true
+  if (colorChanged) mesh.colors.needsUpdate = true
   mesh.geometry.computeVertexNormals()
 }
 
 export function createStructure() {
   const shell = makeMesh()
   const fold = makeMesh()
-  const tint = new THREE.Color()
+  const shellTint = new THREE.Color()
+  const foldTint = new THREE.Color()
+  let previousAtmosphere = -1
 
   return {
     shell: shell.geometry,
     fold: fold.geometry,
     update(pose: Pose) {
+      const colorChanged = previousAtmosphere !== pose.atmosphere
+      if (colorChanged) {
+        shellTint.copy(titanium).lerp(porcelain, pose.atmosphere)
+        foldTint.copy(innerTitanium).lerp(innerPorcelain, pose.atmosphere)
+        previousAtmosphere = pose.atmosphere
+      }
       let vertex = 0
       for (let index = 0; index <= SECTIONS; index++) {
         const u = index / SECTIONS
@@ -147,19 +155,18 @@ export function createStructure() {
           const height = Math.sin(phase)
           ribbonPoint(lateral, frame, point).addScaledVector(across, height * 0.078)
           shell.positions.setXYZ(vertex, point.x, point.y, point.z)
-          tint.copy(titanium).lerp(porcelain, pose.atmosphere)
-          shell.colors.setXYZ(vertex, tint.r, tint.g, tint.b)
+          if (colorChanged) shell.colors.setXYZ(vertex, shellTint.r, shellTint.g, shellTint.b)
 
           ribbonPoint(ribbonCenter + lateral * mix(0.69, 0.52, frame.unfold), frame, point)
           point.addScaledVector(across, gap + height * 0.057)
           point.y -= frame.unfold * 0.28
           fold.positions.setXYZ(vertex, point.x, point.y, point.z)
-          tint.copy(innerTitanium).lerp(innerPorcelain, pose.atmosphere)
-          fold.colors.setXYZ(vertex++, tint.r, tint.g, tint.b)
+          if (colorChanged) fold.colors.setXYZ(vertex, foldTint.r, foldTint.g, foldTint.b)
+          vertex++
         }
       }
-      refresh(shell)
-      refresh(fold)
+      refresh(shell, colorChanged)
+      refresh(fold, colorChanged)
     },
   }
 }

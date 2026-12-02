@@ -20,7 +20,7 @@
 - [x] Complete journey and build mindset
 - [x] Build the evidence-led project exhibition
 - [x] Build skills, future, résumé and contact
-- [ ] Unify the portfolio's artistic direction
+- [x] Perform the first unified portfolio art pass
 - [ ] Establish a distinctive sculptural identity
 - [ ] Refine the journey surface to remove the melted-plastic appearance
 - [ ] Integrate milestone typography more closely with its geometry

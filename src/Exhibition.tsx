@@ -45,6 +45,10 @@ export default function Exhibition({ animated }: { animated: boolean }) {
               <p className="eyebrow">{project.category}</p>
               <h3>{project.name}</h3>
               <p>{project.context}</p>
+              <div className="exhibit__links">
+                <a className="text-link" href={project.repository}>View source</a>
+                {project.demo && <a className="text-link" href={project.demo}>Open demo</a>}
+              </div>
               {project.image && <figure>
                 <img src={`${import.meta.env.BASE_URL}projects/${project.image.src}`} alt={project.image.alt}
                   width="1008" height={project.image.height ?? 520} loading="lazy" />
@@ -54,10 +58,6 @@ export default function Exhibition({ animated }: { animated: boolean }) {
                 <h4>In the source</h4>
                 <p>{project.evidence}</p>
                 <ul aria-label="Technologies">{project.stack.map(technology => <li key={technology}>{technology}</li>)}</ul>
-              </div>
-              <div className="exhibit__links">
-                <a className="text-link" href={project.repository}>View source</a>
-                {project.demo && <a className="text-link" href={project.demo}>Open demo</a>}
               </div>
             </article>
           ))}

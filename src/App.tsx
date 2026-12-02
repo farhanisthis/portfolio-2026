@@ -7,6 +7,7 @@ import { Approach, JourneyContinuation } from './Chapters'
 import Exhibition from './Exhibition'
 import { Learning, NextChapter } from './NextChapter'
 import { githubProfile } from './profile'
+import ScatterPreview from './ScatterPreview'
 import './styles.css'
 
 const Sculpture = lazy(() => import('./Sculpture'))
@@ -129,63 +130,64 @@ export default function App() {
         </nav>
       </header>
       <main>
-      <div ref={motion.track} className={`experience${animated ? ' experience--animated' : ''}`}>
-        {animated && (
-          <>
-            <div id="arrival" tabIndex={-1} className="scroll-stop" style={{ '--stop': introductionStop } as CSSProperties} />
-            <div id="beginnings" tabIndex={-1} className="scroll-stop" style={{ '--stop': journeyStop } as CSSProperties} />
-          </>
-        )}
-        <div ref={motion.stage} className={`stage${ready ? ' stage--ready' : ''}`}>
-          <section className="identity" id={animated ? undefined : 'arrival'} aria-labelledby="name">
-            <p className="eyebrow">Developer portfolio</p>
-            <h1 id="name" tabIndex={-1}>Farhan Ali<span>.</span></h1>
-            <p className="identity__lead">A developer in the making.</p>
-            <p className="identity__detail">Computer applications graduate in New Delhi, looking for my first developer role.</p>
-            <a className="text-link continue" href="#beginnings" onClick={focusChapter}>Explore my journey</a>
-          </section>
+        <div ref={motion.track} className={`experience${animated ? ' experience--animated' : ''}`}>
           {animated && (
-            <div className="sculpture" aria-hidden="true">
-              <SceneBoundary onFail={unavailable}>
-                <Suspense fallback={null}>
-                  <Sculpture motion={motion} ready={markReady} unavailable={unavailable} />
-                </Suspense>
-              </SceneBoundary>
-            </div>
+            <>
+              <div id="arrival" tabIndex={-1} className="scroll-stop" style={{ '--stop': introductionStop } as CSSProperties} />
+              <div id="beginnings" tabIndex={-1} className="scroll-stop" style={{ '--stop': journeyStop } as CSSProperties} />
+            </>
           )}
-          <section id={animated ? undefined : 'beginnings'} aria-labelledby="journey" className="journey">
-            <div className="journey__heading">
-              <p className="eyebrow">Beginnings</p>
-              <h2 id="journey" tabIndex={-1}>The learning path<span>.</span></h2>
-            </div>
-            <div className="stations">
-              {milestones.map(({ year, title, description }, index) => (
-                <article key={year} className={`station station--${index}`} aria-labelledby={`milestone-${year}`} style={{
-                  '--x': `var(--station-${index}-x, 50%)`,
-                  '--y': `var(--station-${index}-y, 60%)`,
-                  '--leader': `var(--station-${index}-leader, 0px)`,
-                } as CSSProperties}>
-                  <time dateTime={year}>{year}</time>
-                  <h3 id={`milestone-${year}`}>{title}</h3>
-                  <p>{description}</p>
-                </article>
-              ))}
-            </div>
-            <a className="text-link back" href="#recent" onClick={focusChapter}>Continue the journey</a>
-          </section>
-          {animated && <div className="scroll-guide" aria-hidden="true"><span />Scroll to unfold</div>}
-          {animated && !ready && (
-            <button className="skip-entrance" type="button" onClick={() => {
-              if (!motion.skipEntrance.current?.()) unavailable()
-            }}>Skip intro animation</button>
-          )}
+          <div ref={motion.stage} className={`stage${ready ? ' stage--ready' : ''}`}>
+            {animated && !ready && <ScatterPreview />}
+            <section className="identity" id={animated ? undefined : 'arrival'} aria-labelledby="name">
+              <p className="eyebrow">Developer portfolio</p>
+              <h1 id="name" tabIndex={-1}>Farhan Ali<span>.</span></h1>
+              <p className="identity__lead">A developer in the making.</p>
+              <p className="identity__detail">Computer applications graduate in New Delhi, looking for my first developer role.</p>
+              <a className="text-link continue" href="#beginnings" onClick={focusChapter}>Explore my journey</a>
+            </section>
+            {animated && (
+              <div className="sculpture" aria-hidden="true">
+                <SceneBoundary onFail={unavailable}>
+                  <Suspense fallback={null}>
+                    <Sculpture motion={motion} ready={markReady} unavailable={unavailable} />
+                  </Suspense>
+                </SceneBoundary>
+              </div>
+            )}
+            <section id={animated ? undefined : 'beginnings'} aria-labelledby="journey" className="journey">
+              <div className="journey__heading">
+                <p className="eyebrow">Beginnings</p>
+                <h2 id="journey" tabIndex={-1}>The learning path<span>.</span></h2>
+              </div>
+              <div className="stations">
+                {milestones.map(({ year, title, description }, index) => (
+                  <article key={year} className={`station station--${index}`} aria-labelledby={`milestone-${year}`} style={{
+                    '--x': `var(--station-${index}-x, 50%)`,
+                    '--y': `var(--station-${index}-y, 60%)`,
+                    '--leader': `var(--station-${index}-leader, 0px)`,
+                  } as CSSProperties}>
+                    <time dateTime={year}>{year}</time>
+                    <h3 id={`milestone-${year}`}>{title}</h3>
+                    <p>{description}</p>
+                  </article>
+                ))}
+              </div>
+              <a className="text-link back" href="#recent" onClick={focusChapter}>Continue the journey</a>
+            </section>
+            {animated && <div className="scroll-guide" aria-hidden="true"><span />Scroll to unfold</div>}
+            {animated && !ready && (
+              <button className="skip-entrance" type="button" onClick={() => {
+                if (!motion.skipEntrance.current?.()) unavailable()
+              }}>Skip intro animation</button>
+            )}
+          </div>
         </div>
-      </div>
-      <JourneyContinuation animated={animated} />
-      <Approach animated={animated} />
-      <Exhibition animated={animated} />
-      <Learning animated={animated} />
-      <NextChapter animated={animated} />
+        <JourneyContinuation animated={animated} />
+        <Approach animated={animated} />
+        <Exhibition animated={animated} />
+        <Learning animated={animated} />
+        <NextChapter animated={animated} />
       </main>
     </div>
   )
