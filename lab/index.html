@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:," />
+    <title>Creative Motion Lab</title>
+  </head>
+  <body>
+    <div class="lab">
+      <header class="lab-header">
+        <a class="portfolio-link" href="/">← Portfolio</a>
+        <h1>Creative Motion Lab<span>.</span></h1>
+        <button type="button" id="environment" aria-pressed="false">Ivory lighting</button>
+      </header>
+      <nav class="studies" aria-label="Studies">
+        <button type="button" data-study="A"><b>A</b> Parametric folding</button>
+        <button type="button" data-study="B"><b>B</b> Particle intelligence</button>
+        <button type="button" data-study="C"><b>C</b> Mathematical surfaces</button>
+        <button type="button" data-study="D"><b>D</b> Computational origami</button>
+      </nav>
+      <main>
+        <div class="stage" id="stage" data-phase="0">
+          <div id="canvas-host" aria-hidden="true"></div>
+          <div class="stage-label" aria-live="polite">
+            <span id="study-label"></span>
+            <strong id="phase-label"></strong>
+          </div>
+          <section class="lockup" data-content="1" aria-labelledby="identity-title" hidden>
+            <h2 id="identity-title">Farhan Ali<span>.</span></h2>
+            <p>A developer in the making.</p>
+          </section>
+          <ol class="stations" data-content="2" hidden>
+            <li><span>01</span><strong>Understand the cause</strong><p>Ask why the problem occurs.</p></li>
+            <li><span>02</span><strong>Break it down</strong><p>Split the problem into smaller pieces.</p></li>
+            <li><span>03</span><strong>Solve one piece at a time</strong><p>Work through the pieces step by step.</p></li>
+          </ol>
+          <div class="exhibit" data-content="3" hidden>
+            <section class="exhibit-copy" aria-labelledby="project-title">
+              <p class="project-type">Personal tool</p>
+              <h2 id="project-title">ClipMe<span>.</span></h2>
+              <p id="project-context"></p>
+              <a id="project-source" href="https://github.com/farhanisthis/ClipMe">View source ↗</a>
+            </section>
+            <figure class="exhibit-image">
+              <img id="project-image" width="1008" height="482" alt="ClipMe landing page with ClipTag entry fields and a Create Room control" />
+              <figcaption>Local render of the audited frontend</figcaption>
+            </figure>
+          </div>
+          <p class="fallback" id="fallback" hidden>WebGL is unavailable. Chapter controls still reveal the study’s content.</p>
+          <aside id="camera-panel" class="camera-panel" hidden aria-label="Camera inspector">
+            <label for="orbit">Orbit offset <output id="orbit-value">0°</output></label>
+            <input id="orbit" type="range" min="-25" max="25" step="1" value="0" />
+            <output id="camera-position"></output>
+            <button type="button" id="reset-camera">Reset angle</button>
+          </aside>
+        </div>
+        <div class="transport">
+          <div class="transport-actions">
+            <button id="play" type="button">▶ Play</button>
+            <button id="replay" type="button">Replay</button>
+          </div>
+          <label class="scrub">Progress <input type="range" id="progress" min="0" max="1000" value="0" /><output id="percent">0%</output></label>
+          <button id="inspect" type="button" aria-expanded="false" aria-controls="camera-panel">Inspect camera</button>
+        </div>
+        <nav class="phase-buttons" aria-label="Sequence">
+          <button type="button" data-stop="0">Sculpture</button>
+          <button type="button" data-stop=".25">Identity</button>
+          <button type="button" data-stop=".5">Three steps</button>
+          <button type="button" data-stop=".75">Project</button>
+          <button type="button" data-stop="1">Final hold</button>
+        </nav>
+      </main>
+    </div>
+    <script type="module" src="/lab/main.ts"></script>
+  </body>
+</html>

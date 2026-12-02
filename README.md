@@ -18,3 +18,7 @@ npm run build
 ```
 
 The development server prints [http://localhost:5173/](http://localhost:5173/) and uses HMR. The review build lives on `develop`. A visit at the top converges from points into a readable introduction at 0% scroll. Scroll forward to follow the same ribbon through the complete learning path, problem-solving sequence, exhibition, skills network and final aperture. Reverse scrolling retraces the same composition states. The compact form appears during the automatic entrance. The navigation reaches the journey, approach, interactive project exhibition, skills and contact directly. The final chapter links to the printable résumé draft. Reloading a scrolled page restores its position. See [the progress log](docs/PROGRESS.md) for checks and limitations.
+
+## Development-only lab
+
+Open [Creative Motion Lab](http://localhost:5173/lab) with the Vite dev server running. The four studies use the same identity, three problem-solving steps, and audited ClipMe screenshot for comparison. Use the playback controls or choose a phase to compare the reading holds. See [the choreography and references](docs/CREATIVE_MOTION_LAB.md).

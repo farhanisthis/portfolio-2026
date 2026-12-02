@@ -14,3 +14,7 @@ The latest review requires one persistent environment across both compositions. 
 ## Continuous sculpture across the portfolio
 
 The asset travels through the story as the visitor does. The existing ribbon is the interface from particle entrance to contact. Keep one persistent canvas, one physical asset and a native vertical timeline. Chapter-specific deformation creates the complete 2021–2026 journey, the disassembly and reconstruction of the approach, project display surfaces, the skills network and an open-ended final form. [Continuous choreography](CONTINUOUS_CHOREOGRAPHY.md) supersedes the separate CSS chapter compositions.
+
+## Experimental direction
+
+The portfolio’s functional foundation remains provisionally approved at 045174b. The Creative Motion Lab compares four original alternatives in isolation. A selected study will require explicit artistic approval before any portfolio integration.

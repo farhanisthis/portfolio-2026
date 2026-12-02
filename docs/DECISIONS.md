@@ -69,3 +69,7 @@ The separate styled chapters are superseded in the animated desktop experience. 
 ## Unified artistic refinement
 
 The technical foundation at 375127a was provisionally approved and preserved by checkpoint/pre-unified-art. The art pass keeps the original topology, React Three Fiber canvas, chapter access and master scroll. It changes the material response and spatial composition inside that system. The updated motion table lives in CONTINUOUS_CHOREOGRAPHY.md.
+
+## Creative Motion Lab scope
+
+The user provisionally approved the functional baseline at 045174b and withheld artistic approval. The isolated /lab studies are review experiments. Keep experimental geometry and controls out of the production build. Integrate a study only after the user explicitly selects and approves it.

@@ -39,3 +39,7 @@
 - [x] Investigate and reduce the lazy WebGL chunk
 - [ ] Review the unified artistic refinement
 - [ ] Complete physical-device, Safari and production performance validation before deployment
+
+- [x] Preserve the functional baseline and build four isolated Creative Motion Lab studies
+- [x] Record and compare all four interactive studies
+- [ ] Obtain explicit selection and artistic approval before portfolio integration
