@@ -39,3 +39,9 @@ For new decisions record date, status, rationale, alternatives and approval.
 - Superseded the separate A/B/C studies for this review. The recurring problem was the exit from 3D into a separate static timeline. The compact helix and final path now share fin indices, cross sections, material and connecting spines on one canvas.
 - Used 48 fins as the initial density. Three gold marker fins define the 2021, 2023 and 2024 locations. Accessible HTML is projected from the corresponding 3D spine points. The quiet final introduction and final path are both directly addressable from the navigation.
 - Visual approval remains required before building the project exhibition or any other chapter.
+
+## Particle entrance — 2 December 2026
+
+- User direction supersedes any loading-screen concept. Use one dark stage and the same geometry for particle formation, the introductory reading hold and native scroll into the journey. No progress bar, percentage, spinner, separate branding or technical status is shown.
+- Use sampled glyphs and live fin triangles as point destinations. The 1.8-second entrance starts after real readiness and hands off at the existing introduction pose. Direct links, skip, restored scroll, reduced motion and renderer or asset failure have explicit paths.
+- Refine the same fins and reading bays rather than replacing the underlying system. Add subtle motion in camera depth and warm the atmosphere as the bays open. Later chapters remain gated on visual approval.

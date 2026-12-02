@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { ease, FIN_COUNT, mix, stations } from './path'
+import { ease, FIN_COUNT, mix, stationReveals, stations } from './path'
 import type { Pose } from './path'
 
 const TAU = 2 * Math.PI
@@ -24,8 +24,18 @@ function spinePoint(u: number, pose: Pose, out: THREE.Vector3) {
   const y = mix(1.22 * compact, 2.45, pose.opening) * Math.cos(a) + mix(0.56 * (u - 0.5), -0.08, pose.opening)
   const z = mix(3.35 * (u - 0.5) + 0.56 * Math.sin(2 * a), 0.42 * Math.sin(2 * a) - 0.3, pose.opening)
   const wave = 0.31 * Math.cos((u - stations[0]) * TAU / (stations[1] - stations[0]))
-  const pathX = (u - 0.5) * 13.15
-  const pathY = 0.36 - 1.65 * u + wave
+  let spread = 0
+  let rise = 0
+  stations.forEach((station, index) => {
+    const distance = u - station
+    const bay = ease(stationReveals[index] - 0.12, stationReveals[index] + 0.04, pose.progress)
+    if (Math.abs(distance) < 0.09) {
+      spread += Math.sin(distance / 0.09 * Math.PI) * 0.19 * bay
+      rise += Math.cos(distance / 0.09 * Math.PI / 2) * 0.132 * bay
+    }
+  })
+  const pathX = (u - 0.5) * 13.15 + spread
+  const pathY = 0.36 - 1.65 * u + wave + rise
   const pathZ = 0.8 * Math.sin(u * TAU - 0.35) - 1.12 + u * 0.7
   return out.set(
     mix(x, pathX, p),
@@ -54,7 +64,8 @@ function finFrame(u: number, pose: Pose) {
   span.addScaledVector(tangent, -span.dot(tangent)).normalize()
   across.crossVectors(tangent, span).normalize()
   const bay = stations.reduce((peak, station) => Math.max(peak, Math.exp(-Math.pow((u - station) / 0.066, 2))), 0)
-  const width = mix(mix(0.78 + 0.34 * Math.sin(u * Math.PI), 0.47, pose.opening), 0.64 + 0.53 * bay, unfold)
+  const rhythm = 0.055 * Math.sin(3 * TAU * u + 0.5)
+  const width = mix(mix(0.78 + 0.34 * Math.sin(u * Math.PI) + rhythm, 0.47 + rhythm, pose.opening), 0.64 + 0.56 * bay, unfold)
   return { width, unfold }
 }
 
@@ -124,8 +135,9 @@ export function createStructure() {
           const taper = 0.26 + 0.74 * Math.sqrt(Math.max(0, 1 - v * v))
           for (let side = 0; side < SIDES; side++) {
             const angle = side / SIDES * TAU
-            const axial = Math.cos(angle) * taper * mix(0.115, 0.103, unfold)
-            const thickness = Math.sin(angle) * (0.029 + 0.038 * taper)
+            const breadth = 1 + 0.06 * Math.sin(TAU * u * 3)
+            const axial = Math.cos(angle) * taper * mix(0.114, 0.104, unfold) * breadth
+            const thickness = Math.sin(angle) * (0.027 + 0.031 * taper) * breadth
             fins.positions.setXYZ(vertex,
               point.x + tangent.x * axial + across.x * thickness,
               point.y + tangent.y * axial + across.y * thickness,

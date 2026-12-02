@@ -64,11 +64,49 @@ export default function App() {
   useLayoutEffect(() => {
     if (mode === 'checking') return
     const id = location.hash.slice(1)
-    if (id === 'arrival' || id === 'beginnings') document.getElementById(id)?.scrollIntoView()
-  }, [mode])
+    if (id === 'arrival' || id === 'beginnings') {
+      document.getElementById(id)?.scrollIntoView()
+      motion.synchronize.current?.()
+      return
+    }
+    const entry = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+    const saved = history.state?.portfolioRestore
+    if (typeof saved === 'number' && saved > 0 && (entry?.type === 'reload' || entry?.type === 'back_forward')) {
+      const length = mode === 'animated'
+        ? motion.track.current!.clientHeight - motion.stage.current!.clientHeight
+        : document.documentElement.scrollHeight - innerHeight
+      window.scrollTo(0, saved * length)
+      motion.synchronize.current?.()
+    }
+  }, [mode, motion.stage, motion.synchronize, motion.track])
+
+  useEffect(() => {
+    if (mode === 'checking') return
+    const save = () => {
+      const progress = animated
+        ? motion.pose.current.progress
+        : window.scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)
+      if (history.state?.portfolioRestore !== progress) history.replaceState({ ...history.state, portfolioRestore: progress }, '')
+    }
+    const saveIfHidden = () => { if (document.hidden) save() }
+    window.addEventListener('scrollend', save)
+    window.addEventListener('pagehide', save)
+    document.addEventListener('visibilitychange', saveIfHidden)
+    return () => {
+      window.removeEventListener('scrollend', save)
+      window.removeEventListener('pagehide', save)
+      document.removeEventListener('visibilitychange', saveIfHidden)
+    }
+  }, [animated, mode, motion.pose])
+
+  useEffect(() => {
+    if (!animated || ready) return
+    const watchdog = window.setTimeout(unavailable, 15000)
+    return () => window.clearTimeout(watchdog)
+  }, [animated, ready, unavailable])
 
   return (
-    <div className="world">
+    <div className="world" data-mode={mode} data-ready={ready}>
       <a className="skip" href="#arrival" onClick={focusChapter}>Skip to introduction</a>
       <header className="site-header">
         <a className="wordmark" href="#arrival" aria-label="Farhan Ali, introduction" onClick={focusChapter}>FA<span>.</span></a>
@@ -122,6 +160,11 @@ export default function App() {
             <a className="text-link back" href="#arrival" onClick={focusChapter}>Back to introduction</a>
           </section>
           {animated && <div className="scroll-guide" aria-hidden="true"><span />Scroll to unfold</div>}
+          {animated && !ready && (
+            <button className="skip-entrance" type="button" onClick={() => {
+              if (!motion.skipEntrance.current?.()) unavailable()
+            }}>Skip intro animation</button>
+          )}
         </div>
       </main>
     </div>
