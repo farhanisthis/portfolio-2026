@@ -28,3 +28,8 @@ For new decisions record date, status, rationale, alternatives and approval.
 ## Visual refinement — 2 December 2026
 
 - User feedback. The integrated direction works, and the first pass covers too much of the viewing area. The same projected fold edges now define a wider opening, restrained framing bands, and thinner timeline rails. Facets use a quieter finish with fewer crease lines. The next chapter remains at the approval gate.
+
+## Corrective art-direction review — 2 December 2026
+
+- User feedback. The framed gallery, flat strips and timeline borders were rejected. Review three distinct full-viewport studies with actual surface deformation and foreground occlusion before any further chapter development.
+- Implemented for review. A is a variable-section swept ribbon, B consists of nested deforming layers, and C consists of two pleated membranes. Their perspective camera, generated studio reflections and cast shadows share the native scroll pose. A is the default entry point for review. It is not a final art selection.

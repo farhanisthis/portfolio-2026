@@ -1,12 +1,13 @@
 // @refresh reset
 import { Component, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import type { CSSProperties, MouseEvent, ReactNode } from 'react'
-import { introductionStop, journeyStop, landings } from './folds'
+import { introductionStop, studies } from './studies'
+import type { Study } from './studies'
 import { useMotion } from './motion'
 import './styles.css'
 
-const FoldSurface = lazy(() => import('./FoldSurface'))
-const Inspector = import.meta.env.DEV ? lazy(() => import('./Inspector')) : null
+const Sculpture = lazy(() => import('./Sculpture'))
+const ReviewControls = import.meta.env.DEV ? lazy(() => import('./ReviewControls')) : null
 
 const milestones = [
   { year: '2021', title: 'Started with Python', description: 'I began learning Python in school.' },
@@ -28,124 +29,115 @@ class SceneBoundary extends Component<{ children: ReactNode; onFail: () => void 
 }
 
 export default function App() {
-  const [mode, setMode] = useState<'checking' | 'enabled' | 'static' | 'unavailable'>('checking')
+  const [study, setStudy] = useState<Study>(() => {
+    if (!import.meta.env.DEV) return 'ribbon'
+    const query = new URLSearchParams(location.search).get('study')
+    return studies.find((value) => value === query) ?? 'ribbon'
+  })
+  const [mode, setMode] = useState<'checking' | 'animated' | 'static'>('checking')
   const [ready, setReady] = useState(false)
-  const animated = mode === 'enabled'
+  const animated = mode === 'animated'
   const motion = useMotion(animated)
   const markReady = useCallback(() => setReady(true), [])
   const unavailable = useCallback(() => {
     setReady(false)
-    setMode('unavailable')
+    setMode('static')
   }, [])
 
   useEffect(() => {
-    const compact = window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 650px), (max-height: 550px)')
-    let support: boolean | undefined
+    const media = matchMedia('(prefers-reduced-motion: reduce), (max-width: 650px), (max-height: 520px)')
+    let capable: boolean | undefined
     const check = () => {
-      if (compact.matches) {
-        setReady(false)
-        setMode('static')
+      if (media.matches) {
+        unavailable()
         return
       }
-      if (support === undefined) {
+      if (capable === undefined) {
         try {
           const probe = document.createElement('canvas').getContext('webgl2')
-          support = Boolean(probe)
+          capable = Boolean(probe)
           probe?.getExtension('WEBGL_lose_context')?.loseContext()
         } catch {
-          support = false
+          capable = false
         }
       }
-      setMode(support ? 'enabled' : 'unavailable')
+      setMode(capable ? 'animated' : 'static')
     }
     check()
-    compact.addEventListener('change', check)
-    return () => compact.removeEventListener('change', check)
-  }, [])
+    media.addEventListener('change', check)
+    return () => media.removeEventListener('change', check)
+  }, [unavailable])
 
   useLayoutEffect(() => {
     if (mode === 'checking') return
-    const id = window.location.hash.slice(1)
+    const id = location.hash.slice(1)
     if (id === 'arrival' || id === 'beginnings') document.getElementById(id)?.scrollIntoView()
   }, [mode])
 
+  function changeStudy(next: Study) {
+    setStudy(next)
+    const url = new URL(location.href)
+    url.searchParams.set('study', next)
+    url.hash = ''
+    history.replaceState(history.state, '', url)
+    window.scrollTo(0, 0)
+  }
+
   return (
-    <>
+    <div className={`world world--${study}`}>
       <a className="skip" href="#arrival" onClick={focusChapter}>Skip to introduction</a>
       <header className="site-header">
-        <a className="wordmark" href="#arrival" onClick={focusChapter} aria-label="Farhan Ali, introduction">
-          <span aria-hidden="true" className="wordmark__fold" />
-          Farhan Ali
-        </a>
+        <a className="wordmark" href="#arrival" aria-label="Farhan Ali, introduction" onClick={focusChapter}>FA<span>.</span></a>
         <nav aria-label="Portfolio">
           <a href="#arrival" onClick={focusChapter}>Introduction</a>
           <a href="#beginnings" onClick={focusChapter}>Journey</a>
-          <a className="source-link" href="https://github.com/farhanisthis">GitHub</a>
+          <a href="https://github.com/farhanisthis">GitHub</a>
         </nav>
       </header>
-
-      <main ref={motion.track} className={`experience${animated ? ' experience--animated' : ''}`}>
-        {animated && (
-          <>
-            <div id="arrival" className="scroll-stop" style={{ '--stop': introductionStop } as CSSProperties} tabIndex={-1} aria-label="Introduction" />
-            <div id="beginnings" className="scroll-stop" style={{ '--stop': journeyStop } as CSSProperties} tabIndex={-1} aria-label="Journey" />
-          </>
-        )}
-        <div className="stage" ref={motion.stage}>
-          <div className={`gallery${ready ? ' gallery--ready' : ''}`}>
+      <main>
+        <div ref={motion.track} className={`experience${animated ? ' experience--animated' : ''}`}>
+          {animated && <div id="arrival" tabIndex={-1} className="scroll-stop" style={{ '--arrival': introductionStop } as CSSProperties} />}
+          <div ref={motion.stage} className={`stage${ready ? ' stage--ready' : ''}`}>
+            <section className="identity" id={animated ? undefined : 'arrival'} aria-labelledby="name">
+              <p className="eyebrow">Developer portfolio</p>
+              <h1 id="name" tabIndex={-1}>Farhan Ali<span>.</span></h1>
+              <p className="identity__lead">A developer in the making.</p>
+              <p className="identity__detail">Computer applications graduate in New Delhi, looking for my first developer role.</p>
+              <a className="continue" href="#beginnings" onClick={focusChapter}>Explore my journey</a>
+            </section>
             {animated && (
               <>
-                <div className="fold-placeholder" aria-hidden="true" />
-                <div className="fold-canvas" aria-hidden="true">
+                <div className="sculpture" aria-hidden="true">
                   <SceneBoundary onFail={unavailable}>
                     <Suspense fallback={null}>
-                      <FoldSurface motion={motion} ready={markReady} unavailable={unavailable} />
+                      <Sculpture study={study} motion={motion} ready={markReady} unavailable={unavailable} />
                     </Suspense>
                   </SceneBoundary>
                 </div>
+                <div className="scroll-guide" aria-hidden="true"><span />Scroll to unfold</div>
               </>
-            )}
-            <section id={animated ? undefined : 'arrival'} aria-labelledby="name" className="identity" tabIndex={animated ? undefined : -1}>
-              <div className="identity__copy">
-                <p className="eyebrow">Developer portfolio</p>
-                <h1 id="name" tabIndex={-1}>Farhan Ali<span>.</span></h1>
-                <p className="identity__lead">A developer in the making.</p>
-                <p className="identity__detail">Computer applications graduate in New Delhi, looking for my first developer role.</p>
-                <a className="continue" href="#beginnings" onClick={focusChapter}>Explore my journey</a>
-              </div>
-            </section>
-            <section id={animated ? undefined : 'beginnings'} aria-labelledby="journey" className="path" tabIndex={animated ? undefined : -1}>
-              <div className="path__heading">
-                <p className="eyebrow">Beginnings</p>
-                <h2 id="journey" tabIndex={-1}>The learning path<span>.</span></h2>
-              </div>
-              <dl className="path__entries">
-                {milestones.map(({ year, title, description }, index) => (
-                  <div key={year} className="path__entry" style={{
-                    '--landing': `${landings[index] * 100}%`,
-                    '--row-clip': `var(--row-${index}-right, 100%)`,
-                    '--year-clip': `var(--year-${index}-right, 100%)`,
-                    '--year-x': `var(--year-${index}-x, 19%)`,
-                    '--year-y': `var(--year-${index}-y, 0%)`,
-                  } as CSSProperties}>
-                    <dt>{year}</dt>
-                    <dd><strong>{title}</strong><span>{description}</span></dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          </div>
-          <div className="stage__footer">
-            {animated && <p className="unfold"><span aria-hidden="true" /> Scroll to unfold</p>}
-            <a className="back" href="#arrival" onClick={focusChapter}>Back to introduction</a>
-            {Inspector && (
-              <Suspense fallback={null}>
-                <Inspector motion={motion} mode={ready ? 'WebGL' : mode} />
-              </Suspense>
             )}
           </div>
         </div>
+        <section id="beginnings" aria-labelledby="journey" className="journey">
+          <div className="journey__heading">
+            <p className="eyebrow">Beginnings</p>
+            <h2 id="journey" tabIndex={-1}>The learning path<span>.</span></h2>
+          </div>
+          <dl>
+            {milestones.map(({ year, title, description }) => (
+              <div key={year}>
+                <dt>{year}</dt>
+                <dd><strong>{title}</strong><span>{description}</span></dd>
+              </div>
+            ))}
+          </dl>
+          <a className="back" href="#arrival" onClick={focusChapter}>Back to introduction</a>
+        </section>
       </main>
-    </>
+      {ReviewControls && (
+        <Suspense fallback={null}><ReviewControls study={study} change={changeStudy} /></Suspense>
+      )}
+    </div>
   )
 }

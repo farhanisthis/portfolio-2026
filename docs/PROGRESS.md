@@ -34,3 +34,10 @@ Update after each milestone: implemented work, changed files, preview URL/proces
 
 - Narrowed and softened the folds, opened more of the first view, and reduced the weight of the timeline rails. The same panels still physically reveal the introduction and carry the dates into place.
 - In Chromium, visually inspected the opening, settled introduction and timeline at 1280 × 720. Captured gallery images and state matched at 38% and 80% scroll in both directions. The 390px static layout retained all three milestones without horizontal overflow. Build and type checks passed.
+
+## 2 December 2026 — Full-viewport sculptural studies
+
+- Replaced the framed stage with a full-viewport perspective scene. A is a continuous titanium ribbon, B is a set of six deforming bronze layers, and C is a pair of computationally pleated ceramic membranes. All three recompute surface vertices and normals with scroll. The foreground canvas physically occludes the shared introductory typography. Existing journey copy remains the destination.
+- The lower-right development selector switches studies and starts each at its initial pose. The default is A. No later chapters were added. See the [animation review table](ANIMATION_SPEC.md#full-viewport-material-and-motion-studies) for the reveal rationale and reference links.
+- In Chromium, inspected the opening and reading holds of all three at 1280 × 720. Captures matched in both directions at 30%, 55% and 88% progress for every study. Checked a narrow 718px hold, the 390px static layout, keyboard access to the existing journey, emulated reduced motion, and forced WebGL loss. A React Three Fiber clock deprecation remains. There are no performance benchmark results.
+- Typecheck and production build passed. The selector is excluded from the production assets. Vite reports its size warning for the lazy WebGL chunk. The existing localhost preview remains on port 5173, waiting for visual approval.

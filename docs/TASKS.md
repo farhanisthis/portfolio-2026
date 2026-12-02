@@ -10,4 +10,5 @@
 - [x] Test and record prototype results
 - [x] Commit/push validated prototype
 - [x] Build and verify the integrated introduction reveal and opening learning path
+- [x] Build and compare three full-viewport sculptural studies
 - [ ] Obtain user visual approval before expanding the integrated prototype
