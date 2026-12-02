@@ -18,4 +18,4 @@ npm run typecheck
 npm run build
 ```
 
-The development server prints [http://localhost:5173/](http://localhost:5173/) and uses HMR. Keep its terminal running while you review the prototype. Phase 1 lives on `develop`. The review covers three motion studies and the static fallback. See [the progress log](docs/PROGRESS.md) for checks and limitations.
+The development server prints [http://localhost:5173/](http://localhost:5173/) and uses HMR. Keep its terminal running while you review the prototype. Phase 1 lives on `develop`. Open the root URL to see the first fold, then scroll down into the learning path and back up to reverse it. Use Introduction or Journey to skip to a reading stop. See [the progress log](docs/PROGRESS.md) for checks and limitations.

@@ -18,3 +18,9 @@ For new decisions record date, status, rationale, alternatives and approval.
 
 - User feedback. The abstract rings did not connect the motion to the story. The prototype now uses a retro computer, drawing on the existing storyboard and the user-reported Python beginnings.
 - Proposed choreography. Scroll boots the Python example, assembles the workstation around the dated learning timeline, and opens it to reveal circuitry alongside the steps Farhan uses to solve problems. The computer settles back together. The hardware and sample code are illustrative. This is a revision within phase 1, with visual approval pending.
+
+## Integrated creative direction — 2 December 2026
+
+- Confirmed by user. Geometry is the portfolio interface. A continuous abstract system reveals and organizes the actual content. Literal objects and decorative scenes are superseded.
+- Implemented for review. Six panels project to the same coordinate space as the HTML. They form an aperture for the introduction, then carry years into a rail with three reading landings. A fixed orthographic projection preserves exact alignment. Motion is driven by native scroll, and WebGL renders on demand.
+- Review gate. The introduction and opening learning path are the only compositions in this prototype. The next chapter awaits visual approval.

@@ -9,4 +9,5 @@
 - [x] Audit accessible projects read-only
 - [x] Test and record prototype results
 - [x] Commit/push validated prototype
-- [ ] Obtain user visual approval before phase 2
+- [x] Build and verify the integrated introduction reveal and opening learning path
+- [ ] Obtain user visual approval before expanding the integrated prototype

@@ -24,3 +24,7 @@ Vite fingerprints the self-hosted WOFF2 subset assets. Font notices ship in `pub
 ## Revised prototype assets — 2 December 2026
 
 The retro computer supersedes the seven-ring sculpture. `src/Workstation.tsx` builds the monitor, circuit board, and keyboard in Three.js and draws the display, traces and keys with local canvas textures. The screen messages come from `src/terminal.ts` and the static version uses the same messages. The hardware is a procedural illustration and the Python snippet is a generic example. No assets were downloaded.
+
+## Integrated prototype — 2 December 2026
+
+The six faceted panels in `src/FoldSurface.tsx` supersede the workstation. The path positions in `src/folds.ts` drive both the WebGL meshes and the HTML clipping. Manrope and JetBrains Mono remain self-hosted. No model, image or texture assets were downloaded.
