@@ -1,0 +1,3 @@
+# Design system — proposed
+Minimal luxury; editorial composition; generous negative space. Palette: obsidian #101010, ivory #F4F2ED, titanium #A7ADB3, ice blue #B7C9D6. Candidate typefaces: Manrope, Inter, JetBrains Mono; verify licenses. Use chrome, brushed metal, glass and matte surfaces with soft studio lighting. Avoid neon overload, excessive particles, generic gradients and clutter.
+Use varying centered, vertical, depth-based and orbital compositions. Keep text legible over moving scenes; reserve clear reading zones. Navigation: Work, Journey, Skills, About, Résumé, Contact; adapt to mobile. No sound by default. Treat all values as initial proposals, not approved final visual design.

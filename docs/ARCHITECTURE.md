@@ -1,0 +1,4 @@
+# Architecture — proposed
+React/Vite/TypeScript; Three.js, React Three Fiber, Drei; GSAP/ScrollTrigger. Evaluate compatibility before install. Optional Lenis only if justified; no backend/database needed. Persistent canvas plus semantic HTML chapters; shared timeline controller with explicit animation ownership. Keep per-frame transforms in refs rather than React state. Use lazy assets, adaptive DPR, disposal, compressed textures/models where justified and fallback on WebGL failure.
+Suggested src/: components/, sections/, scenes/, animations/, hooks/, data/, styles/, utils/. public/: models/, textures/, projects/, fonts/, resume/. tests/ for regression checks.
+Local server localhost:5173 strict port, HMR, dedicated terminal. Git main/develop proposed. Private remote initially. Vercel deployment only after approval. Record actual versions, commands and architectural decisions after inspection.

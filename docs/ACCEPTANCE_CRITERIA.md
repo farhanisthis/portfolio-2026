@@ -1,0 +1,4 @@
+# Acceptance criteria
+Foundation: docs preserved; new remote confirmed or blocker reported; app runs locally; actual commands documented; build/typecheck pass or failures reported.
+Prototype: genuine WebGL 3D; distinct depth and vertical assembly reveals; separation/reassembly; smooth forward/reverse scroll; readable resting text; dark/light transition; no repetitive left-right pattern; mobile and reduced-motion fallback; no unexplained console errors; debug inspector excluded from production. Browser inspection required; record device/browser and observations.
+Final targets (not measured): 60 FPS on capable hardware, LCP <=2.5s, INP <=200ms, CLS <=0.1. Test keyboard, contrast, direct navigation, WebGL failure, mobile touch, resize, slow loading and production build. Never claim targets met without measurements. User visual approval is required before expanding beyond prototype.

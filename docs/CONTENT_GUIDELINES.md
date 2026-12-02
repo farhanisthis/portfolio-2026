@@ -1,0 +1,3 @@
+# Content guidelines
+First-person, grounded, concise, reflective. Show curiosity, learning and evidence rather than claiming exceptional talent. Avoid “hire me because I am an expert”, “let's turn your idea into reality”, client sales language and pleading. Proposed hero: “A developer in the making.” Proposed ending: “My journey is just beginning.” Prioritize résumé and work access.
+Clearly distinguish independently built Netflix/Spotify clones from AI-assisted projects. Describe personal contribution and lessons honestly. No invented user counts, technical architecture, testimonials, awards or metrics. Use authentic screenshots only; label mockups as concepts. Do not publish contact information until confirmed.

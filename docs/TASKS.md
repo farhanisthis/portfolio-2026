@@ -1,0 +1,12 @@
+# Tasks
+- [ ] Inspect environment and authentication
+- [ ] Create new repository and preserve documentation
+- [ ] Scaffold application and start live server
+- [ ] Build procedural sculpture and scroll timeline
+- [ ] Implement depth and vertical assembly reveals
+- [ ] Implement lighting transitions and readable HTML
+- [ ] Add development inspector and fallback
+- [ ] Audit accessible projects read-only
+- [ ] Test and record results
+- [ ] Commit/push validated prototype
+- [ ] Obtain user visual approval before phase 2

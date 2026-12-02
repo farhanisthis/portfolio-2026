@@ -1,0 +1,2 @@
+# Learning notes
+For each implementation milestone explain concepts in plain language, relevant files, why choices were made, trade-offs and a small exercise the owner can perform independently. Cover React rendering, TypeScript, WebGL scene/camera/materials, coordinate systems, scroll timelines, interpolation, accessibility, performance and Git workflow. Distinguish what the owner understands from what AI implemented. Do not claim mastery based on generated code.

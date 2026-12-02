@@ -1,0 +1,4 @@
+# Vision
+Confirmed: a personal interactive autobiography for recruiters, primarily entry-level frontend, backend, full-stack and MERN roles. The desired impression is a genuine curious candidate worth interviewing, not an expert or a freelancer selling services.
+Minimal luxury, mixed light/dark environments, experimental 3D, spacious typography. The entire experience evolves with scroll; objects travel, rotate, assemble, transform and settle to reveal information. Distinct spatial compositions, no repeated left-right loop. No portrait. Maintain direct access to work, résumé and contact; do not trap recruiters in a cinematic sequence.
+Proposed narrative: Learning. Building. Becoming. Six chapters: identity, beginnings, mindset, work, learning, next chapter. Final copy and art direction require visual review.
