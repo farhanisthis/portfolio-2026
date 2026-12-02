@@ -1,6 +1,6 @@
 # Progress
 Initial state: documentation prepared; no application code, repository creation, local server, asset acquisition, source audit or testing completed by this kit.
-Current milestone: complete private review build with final art and production validation pending.
+Current milestone: continuous sculpture review on develop. Final art and production validation are pending.
 Update after each milestone: implemented work, changed files, preview URL/process status, tests and evidence, performance, blockers, commit/push status, next review.
 
 ## 2 December 2026 — Foundation and motion prototype
@@ -93,3 +93,10 @@ Update after each milestone: implemented work, changed files, preview URL/proces
 - Compared desktop forward and reverse states at 20% intervals, inspected the settled screenshots and five neighboring chapter handoffs, and verified a hashless reload below the project exhibition restored exactly in the Chromium check. Build and type checks passed.
 - The 4× CPU and 5 Mbps / 145 ms software-rendered cold run was slow and a repeat timed out. The large lazy WebGL bundle warning persists. Final GPU, physical mobile and cross-browser measurements remain pending before public deployment.
 - The artistic issues requested by the user remain tracked in TASKS.md. The private preview contains a complete review build and the résumé is still marked as a draft.
+
+## Continuous desktop sculpture review
+
+- Preserved the prior review build with checkpoint/pre-continuous-choreography before writing the chapter-by-chapter choreography. Extended the existing React Three Fiber scene with six fixed segments per layer and one scroll coordinate. The same mesh pieces expose all five learning milestones, disassemble and rejoin for the approach, unfold for all six projects, organize the skill groups and open around contact.
+- Inspected desktop renders for the early and late journey, knot, separated and reconnecting states, six projects, skill network and contact. Also inspected the 718 px layouts for the later journey, work, skills and contact. A 390 px touch viewport retained the complete chronology and project selection without horizontal overflow in the HTML fallback.
+- Matched 14 sampled forward and reverse states with one persistent canvas. Verified keyboard project selection, direct work and contact navigation, keyboard destination focus, restoration after both hashless and anchored reloads, reduced motion and simulated WebGL loss. Typecheck and build passed. Vite continues to warn about the lazy WebGL bundle size. Physical devices and cross-browser production readiness remain open.
+- Captured a cache-disabled Chromium session from a dark page before navigation, through contact and back to the introduction, then decoded the exported MP4. The localhost HMR server remained available. Final visual approval and public deployment remain pending.

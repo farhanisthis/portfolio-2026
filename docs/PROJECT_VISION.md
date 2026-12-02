@@ -10,3 +10,7 @@ One abstract geometric system carries the narrative. Its folds first create a sp
 The user has provisionally approved the technical foundation and authorized the full portfolio on develop. Final art and deployment remain pending.
 
 The latest review requires one persistent environment across both compositions. Two rounded ribbon layers form the introductory aperture, turn through depth and unfold into an ivory learning path. Three local recesses make room for the milestone text. Later chapters take distinct forms connected by spatial alignments, continuous transformations and a shared palette.
+
+## Continuous sculpture across the portfolio
+
+The asset travels through the story as the visitor does. The existing ribbon is the interface from particle entrance to contact. Keep one persistent canvas, one physical asset and a native vertical timeline. Chapter-specific deformation creates the complete 2021–2026 journey, the disassembly and reconstruction of the approach, project display surfaces, the skills network and an open-ended final form. [Continuous choreography](CONTINUOUS_CHOREOGRAPHY.md) supersedes the separate CSS chapter compositions.

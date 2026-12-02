@@ -1,13 +1,13 @@
 // @refresh reset
 import { Component, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import type { CSSProperties, MouseEvent, ReactNode } from 'react'
-import { introductionStop, journeyStop } from './path'
 import { useMotion } from './motion'
-import { Approach, JourneyContinuation } from './Chapters'
+import { Approach } from './Chapters'
 import Exhibition from './Exhibition'
 import { Learning, NextChapter } from './NextChapter'
 import { githubProfile } from './profile'
 import ScatterPreview from './ScatterPreview'
+import { lastBeat, projectStops, stops } from './story'
 import './styles.css'
 
 const Sculpture = lazy(() => import('./Sculpture'))
@@ -16,13 +16,18 @@ const milestones = [
   { year: '2021', title: 'Started with Python', description: 'I began learning Python in school.' },
   { year: '2023', title: 'Started my BCA', description: 'During my degree, I became interested in web development.' },
   { year: '2024', title: 'Began building for the web', description: 'I learned HTML, CSS, JavaScript and React, and built Netflix and Spotify clones for practice.' },
+  { year: '2025', title: 'Explored data science', description: 'I started exploring data science and other areas of technology alongside web development.' },
+  { year: '2026', title: 'Graduated and explored AI-assisted development', description: 'I completed my BCA at Guru Gobind Singh Indraprastha University in July and began exploring how AI tools fit into my development work.' },
 ]
 
-function focusChapter(event: MouseEvent<HTMLAnchorElement>) {
+function focusChapter(event: MouseEvent<HTMLAnchorElement>, synchronize: () => void) {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
   const id = event.currentTarget.hash.slice(1)
-  const heading = id === 'arrival' ? 'name' : id === 'beginnings' ? 'journey' : `${id}-title`
-  requestAnimationFrame(() => document.getElementById(heading)?.focus({ preventScroll: true }))
+  const heading = id === 'arrival' ? 'name' : id === 'beginnings' || id === 'recent' ? 'journey' : `${id}-title`
+  requestAnimationFrame(() => {
+    synchronize()
+    document.getElementById(heading)?.focus({ preventScroll: true })
+  })
 }
 
 class SceneBoundary extends Component<{ children: ReactNode; onFail: () => void }, { failed: boolean }> {
@@ -35,8 +40,14 @@ class SceneBoundary extends Component<{ children: ReactNode; onFail: () => void 
 export default function App() {
   const [mode, setMode] = useState<'checking' | 'animated' | 'static'>('checking')
   const [ready, setReady] = useState(false)
+  const [selected, setSelected] = useState(0)
   const animated = mode === 'animated'
-  const motion = useMotion(animated)
+  const motion = useMotion(animated, setSelected)
+  const navigate = (event: MouseEvent<HTMLAnchorElement>) => focusChapter(event, () => motion.synchronize.current?.())
+  const selectProject = (index: number) => {
+    setSelected(index)
+    if (animated) motion.goToBeat(projectStops[index])
+  }
   const markReady = useCallback(() => setReady(true), [])
   const unavailable = useCallback(() => {
     setReady(false)
@@ -69,18 +80,18 @@ export default function App() {
 
   useLayoutEffect(() => {
     if (mode === 'checking') return
+    const entry = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+    const saved = history.state?.portfolioPagePosition
+    if (typeof saved === 'number' && (entry?.type === 'reload' || entry?.type === 'back_forward')) {
+      const length = document.documentElement.scrollHeight - innerHeight
+      window.scrollTo(0, saved * length)
+      motion.synchronize.current?.()
+      return
+    }
     const id = location.hash.slice(1)
     const destination = id && document.getElementById(id)
     if (destination) {
       destination.scrollIntoView()
-      motion.synchronize.current?.()
-      return
-    }
-    const entry = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
-    const saved = history.state?.portfolioPagePosition
-    if (typeof saved === 'number' && saved > 0 && (entry?.type === 'reload' || entry?.type === 'back_forward')) {
-      const length = document.documentElement.scrollHeight - innerHeight
-      window.scrollTo(0, saved * length)
       motion.synchronize.current?.()
     }
   }, [mode, motion.synchronize])
@@ -116,35 +127,33 @@ export default function App() {
 
   return (
     <div className="world" data-mode={mode} data-ready={ready}>
-      <a className="skip" href="#arrival" onClick={focusChapter}>Skip to introduction</a>
+      <a className="skip" href="#arrival" onClick={navigate}>Skip to introduction</a>
       <header className="site-header">
-        <a className="wordmark" href="#arrival" aria-label="Farhan Ali, introduction" onClick={focusChapter}>FA<span>.</span></a>
+        <a className="wordmark" href="#arrival" aria-label="Farhan Ali, introduction" onClick={navigate}>FA<span>.</span></a>
         <nav aria-label="Portfolio">
-          <a href="#arrival" onClick={focusChapter}>Introduction</a>
-          <a href="#beginnings" onClick={focusChapter}>Journey</a>
-          <a href="#approach" onClick={focusChapter}>Approach</a>
-          <a href="#work" onClick={focusChapter}>Work</a>
-          <a href="#learning" onClick={focusChapter}>Skills</a>
-          <a href="#contact" onClick={focusChapter}>Contact</a>
+          <a href="#arrival" onClick={navigate}>Introduction</a>
+          <a href="#beginnings" onClick={navigate}>Journey</a>
+          <a href="#approach" onClick={navigate}>Approach</a>
+          <a href="#work" onClick={navigate}>Work</a>
+          <a href="#learning" onClick={navigate}>Skills</a>
+          <a href="#contact" onClick={navigate}>Contact</a>
           <a className="site-header__github" href={githubProfile}>GitHub</a>
         </nav>
       </header>
       <main>
-        <div ref={motion.track} className={`experience${animated ? ' experience--animated' : ''}`}>
-          {animated && (
-            <>
-              <div id="arrival" tabIndex={-1} className="scroll-stop" style={{ '--stop': introductionStop } as CSSProperties} />
-              <div id="beginnings" tabIndex={-1} className="scroll-stop" style={{ '--stop': journeyStop } as CSSProperties} />
-            </>
-          )}
+        <div ref={motion.track} className={`experience${animated ? ' experience--animated' : ''}`}
+          style={animated ? { '--travel': `${lastBeat * 100}svh` } as CSSProperties : undefined}>
+          {animated && Object.entries(stops).map(([id, beat]) => (
+            <div key={id} id={id} className="scroll-stop" style={{ '--stop': beat / lastBeat } as CSSProperties} />
+          ))}
           <div ref={motion.stage} className={`stage${ready ? ' stage--ready' : ''}`}>
             {animated && !ready && <ScatterPreview />}
-            <section className="identity" id={animated ? undefined : 'arrival'} aria-labelledby="name">
+            <section className="identity" id={animated ? undefined : 'arrival'} data-story-panel="arrival" aria-labelledby="name">
               <p className="eyebrow">Developer portfolio</p>
               <h1 id="name" tabIndex={-1}>Farhan Ali<span>.</span></h1>
               <p className="identity__lead">A developer in the making.</p>
               <p className="identity__detail">Computer applications graduate in New Delhi, looking for my first developer role.</p>
-              <a className="text-link continue" href="#beginnings" onClick={focusChapter}>Explore my journey</a>
+              <a className="text-link continue" href="#beginnings" onClick={navigate}>Explore my journey</a>
             </section>
             {animated && (
               <div className="sculpture" aria-hidden="true">
@@ -155,14 +164,14 @@ export default function App() {
                 </SceneBoundary>
               </div>
             )}
-            <section id={animated ? undefined : 'beginnings'} aria-labelledby="journey" className="journey">
+            <section id={animated ? undefined : 'beginnings'} data-story-panel="beginnings" aria-labelledby="journey" className="journey">
               <div className="journey__heading">
                 <p className="eyebrow">Beginnings</p>
                 <h2 id="journey" tabIndex={-1}>The learning path<span>.</span></h2>
               </div>
               <div className="stations">
                 {milestones.map(({ year, title, description }, index) => (
-                  <article key={year} className={`station station--${index}`} aria-labelledby={`milestone-${year}`} style={{
+                  <article key={year} id={!animated && index === 3 ? 'recent' : undefined} className={`station station--${index}`} aria-labelledby={`milestone-${year}`} style={{
                     '--x': `var(--station-${index}-x, 50%)`,
                     '--y': `var(--station-${index}-y, 60%)`,
                     '--leader': `var(--station-${index}-leader, 0px)`,
@@ -173,8 +182,13 @@ export default function App() {
                   </article>
                 ))}
               </div>
-              <a className="text-link back" href="#recent" onClick={focusChapter}>Continue the journey</a>
+              {animated && <a className="text-link back journey__advance" href="#recent" onClick={navigate}>Continue the journey</a>}
+              <a className="text-link back journey__exit" href="#approach" onClick={navigate}>See how I work</a>
             </section>
+            <Approach animated={animated} />
+            <Exhibition animated={animated} selected={selected} select={selectProject} />
+            <Learning animated={animated} />
+            <NextChapter animated={animated} />
             {animated && <div className="scroll-guide" aria-hidden="true"><span />Scroll to unfold</div>}
             {animated && !ready && (
               <button className="skip-entrance" type="button" onClick={() => {
@@ -183,11 +197,6 @@ export default function App() {
             )}
           </div>
         </div>
-        <JourneyContinuation animated={animated} />
-        <Approach animated={animated} />
-        <Exhibition animated={animated} />
-        <Learning animated={animated} />
-        <NextChapter animated={animated} />
       </main>
     </div>
   )

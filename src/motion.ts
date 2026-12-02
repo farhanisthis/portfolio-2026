@@ -1,11 +1,12 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { getPose, stationReveals, uncoil } from './path'
+import { ease, getPose, stationReveals, uncoil } from './path'
+import { chapterAt, lastBeat, projectAt, projectStops } from './story'
 
 gsap.registerPlugin(ScrollTrigger)
 
-export function useMotion(animated: boolean) {
+export function useMotion(animated: boolean, selectProject: (index: number) => void) {
   const track = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const pose = useRef(getPose(0))
@@ -17,15 +18,46 @@ export function useMotion(animated: boolean) {
     if (!animated || !track.current || !stage.current) return
     const surface = stage.current
     const scroller = track.current
+    let lastProject = -1
+    const panels = surface.querySelectorAll<HTMLElement>('[data-story-panel]')
     function update(progress: number) {
-      pose.current = getPose(progress)
+      const current = getPose(progress)
+      pose.current = current
+      const { beat } = current
+      const chapter = chapterAt(beat)
       surface.dataset.progress = progress.toFixed(5)
-      surface.toggleAttribute('data-reading', progress <= 0.105)
-      surface.toggleAttribute('data-journey', uncoil(0.12, pose.current) > 0.8 && pose.current.atmosphere > 0.58)
-      surface.toggleAttribute('data-ivory', pose.current.atmosphere > 0.54)
-      stationReveals.forEach((reveal, index) => {
-        surface.toggleAttribute(`data-station-${index}`, progress >= reveal)
+      surface.dataset.chapter = chapter
+      surface.toggleAttribute('data-reading', current.progress <= 0.105)
+      surface.toggleAttribute('data-journey', chapter === 'beginnings' && uncoil(0.12, current) > 0.8 && current.atmosphere > 0.58)
+      surface.toggleAttribute('data-recent', beat >= 3.04)
+      surface.toggleAttribute('data-ivory', (current.atmosphere > 0.54 && beat < 6.36) || chapter === 'learning')
+      panels.forEach(panel => {
+        panel.inert = panel.dataset.storyPanel !== chapter
       })
+      stationReveals.forEach((reveal, index) => {
+        surface.toggleAttribute(`data-station-${index}`, chapter === 'beginnings' && beat < 3.04 && current.progress >= reveal)
+      })
+      surface.style.setProperty('--late-0', String(ease(3.05, 3.34, beat)))
+      surface.style.setProperty('--late-1', String(ease(3.27, 3.57, beat)))
+      const approach = 1 - ease(5.78, 6.34, beat)
+      const skills = 1 - ease(13.26, 13.75, beat)
+      for (let index = 0; index < 3; index++) {
+        surface.style.setProperty(`--step-${index}`, String(ease(4.55 + index * .15, 4.98 + index * .15, beat) * approach))
+        surface.style.setProperty(`--skill-${index}`, String(ease(12.06 + index * .15, 12.53 + index * .15, beat) * skills))
+      }
+      const project = projectAt(beat)
+      const distance = Math.abs(beat - projectStops[project])
+      const projectReveal = beat > projectStops.at(-1)! ? 1 : 1 - ease(.19, .47, distance)
+      const gallery = 1 - ease(11.50, 11.94, beat)
+      surface.style.setProperty('--project-reveal', String(projectReveal * gallery))
+      surface.style.setProperty('--approach-heading', String(ease(4.48, 4.74, beat) * approach))
+      surface.style.setProperty('--work-heading', String(ease(6.36, 6.62, beat) * gallery))
+      surface.style.setProperty('--learning-heading', String(ease(11.95, 12.23, beat) * skills))
+      surface.style.setProperty('--closing', String(ease(13.95, 14.76, beat)))
+      if (project !== lastProject) {
+        lastProject = project
+        selectProject(project)
+      }
       invalidate.current?.()
     }
     const trigger = ScrollTrigger.create({
@@ -41,14 +73,24 @@ export function useMotion(animated: boolean) {
       trigger.kill()
       synchronize.current = null
       delete surface.dataset.progress
+      delete surface.dataset.chapter
+      surface.removeAttribute('data-recent')
       surface.removeAttribute('data-reading')
       surface.removeAttribute('data-journey')
       surface.removeAttribute('data-ivory')
       stationReveals.forEach((_, index) => surface.removeAttribute(`data-station-${index}`))
+      panels.forEach(panel => { panel.inert = false })
     }
-  }, [animated])
+  }, [animated, selectProject])
 
-  return { track, stage, pose, invalidate, synchronize, skipEntrance }
+  function goToBeat(beat: number) {
+    if (!track.current || !stage.current) return
+    const distance = track.current.clientHeight - stage.current.clientHeight
+    scrollTo(0, beat / lastBeat * distance)
+    synchronize.current?.()
+  }
+
+  return { track, stage, pose, invalidate, synchronize, skipEntrance, goToBeat }
 }
 
 export type Motion = ReturnType<typeof useMotion>

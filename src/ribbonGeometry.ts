@@ -1,14 +1,17 @@
 import * as THREE from 'three'
 import { ease, journeyDepth, mix, readingBay, stations, uncoil } from './path'
 import type { Pose } from './path'
+import { pieceCount, shapePiece, storyShape } from './storyGeometry'
 
 const TAU = 2 * Math.PI
-const SECTIONS = 176
+const SECTIONS = 29
 const SIDES = 28
 const titanium = new THREE.Color('#abbac4')
 const innerTitanium = new THREE.Color('#8195a1')
 const porcelain = new THREE.Color('#e2dfd5')
 const innerPorcelain = new THREE.Color('#acb3ad')
+const bronze = new THREE.Color('#b5a28c')
+const deepBronze = new THREE.Color('#6d817e')
 
 function spinePoint(u: number, pose: Pose, out: THREE.Vector3) {
   const p = uncoil(u, pose)
@@ -95,24 +98,27 @@ function ribbonPoint(v: number, frame: ReturnType<typeof ribbonFrame>, out: THRE
 }
 
 function makeMesh() {
-  const vertices = (SECTIONS + 1) * SIDES
+  const vertices = pieceCount * (SECTIONS + 1) * SIDES
   const geometry = new THREE.BufferGeometry()
   const positions = new THREE.BufferAttribute(new Float32Array(vertices * 3), 3)
   const colors = new THREE.BufferAttribute(new Float32Array(vertices * 3), 3)
   positions.setUsage(THREE.DynamicDrawUsage)
   colors.setUsage(THREE.DynamicDrawUsage)
   const indices: number[] = []
-  for (let ring = 0; ring < SECTIONS; ring++) {
-    for (let side = 0; side < SIDES; side++) {
-      const next = (side + 1) % SIDES
-      const a = ring * SIDES + side
-      const b = ring * SIDES + next
-      indices.push(a, b, a + SIDES, b, b + SIDES, a + SIDES)
+  for (let piece = 0; piece < pieceCount; piece++) {
+    const start = piece * (SECTIONS + 1) * SIDES
+    for (let ring = 0; ring < SECTIONS; ring++) {
+      for (let side = 0; side < SIDES; side++) {
+        const next = (side + 1) % SIDES
+        const a = start + ring * SIDES + side
+        const b = start + ring * SIDES + next
+        indices.push(a, b, a + SIDES, b, b + SIDES, a + SIDES)
+      }
     }
-  }
-  const end = SECTIONS * SIDES
-  for (let side = 1; side < SIDES - 1; side++) {
-    indices.push(0, side + 1, side, end, end + side, end + side + 1)
+    const end = start + SECTIONS * SIDES
+    for (let side = 1; side < SIDES - 1; side++) {
+      indices.push(start, start + side + 1, start + side, end, end + side, end + side + 1)
+    }
   }
   geometry.setIndex(indices)
   geometry.setAttribute('position', positions)
@@ -132,20 +138,26 @@ export function createStructure() {
   const shellTint = new THREE.Color()
   const foldTint = new THREE.Color()
   let previousAtmosphere = -1
+  let previousStudio = -1
 
   return {
     shell: shell.geometry,
     fold: fold.geometry,
     update(pose: Pose) {
-      const colorChanged = previousAtmosphere !== pose.atmosphere
+      const shape = storyShape(pose.beat)
+      const studio = ease(5.9, 6.8, pose.beat) * (1 - ease(11.78, 12.67, pose.beat)) + ease(13.43, 14.4, pose.beat)
+      const colorChanged = previousAtmosphere !== pose.atmosphere || previousStudio !== studio
       if (colorChanged) {
-        shellTint.copy(titanium).lerp(porcelain, pose.atmosphere)
-        foldTint.copy(innerTitanium).lerp(innerPorcelain, pose.atmosphere)
+        shellTint.copy(titanium).lerp(porcelain, pose.atmosphere).lerp(bronze, studio)
+        foldTint.copy(innerTitanium).lerp(innerPorcelain, pose.atmosphere).lerp(deepBronze, studio)
         previousAtmosphere = pose.atmosphere
+        previousStudio = studio
       }
       let vertex = 0
-      for (let index = 0; index <= SECTIONS; index++) {
-        const u = index / SECTIONS
+      for (let ring = 0; ring < pieceCount * (SECTIONS + 1); ring++) {
+        const piece = Math.floor(ring / (SECTIONS + 1))
+        const t = (ring % (SECTIONS + 1)) / SECTIONS
+        const u = (piece + t) / pieceCount
         const frame = ribbonFrame(u, pose)
         const ribbonCenter = mix(0.12 * Math.sin(u * TAU), 0.39, frame.unfold)
         const gap = mix(0.33 + 0.13 * Math.cos(u * TAU * 2), 0.23, frame.unfold)
@@ -154,12 +166,14 @@ export function createStructure() {
           const lateral = Math.cos(phase)
           const height = Math.sin(phase)
           ribbonPoint(lateral, frame, point).addScaledVector(across, height * 0.078)
+          shapePiece(point, shape, piece, t, lateral, height, false)
           shell.positions.setXYZ(vertex, point.x, point.y, point.z)
           if (colorChanged) shell.colors.setXYZ(vertex, shellTint.r, shellTint.g, shellTint.b)
 
           ribbonPoint(ribbonCenter + lateral * mix(0.69, 0.52, frame.unfold), frame, point)
           point.addScaledVector(across, gap + height * 0.057)
           point.y -= frame.unfold * 0.28
+          shapePiece(point, shape, piece, t, lateral, height, true)
           fold.positions.setXYZ(vertex, point.x, point.y, point.z)
           if (colorChanged) fold.colors.setXYZ(vertex, foldTint.r, foldTint.g, foldTint.b)
           vertex++

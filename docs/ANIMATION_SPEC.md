@@ -75,3 +75,7 @@ This ribbon specification supersedes the fin and rail directions above. The earl
 The journey camera leaves more of the opening visible as it approaches the chronological path. The view still crosses the identity plane and arrives at the same reading hold. Matted surface finishes carry into the faceted approach surfaces and the edges of the exhibition. The exhibition orientation and persistent selector keep source evidence accessible while visitors examine images. The skills lattice opens into an incomplete frame around the final actions. Its right side stays open to express the next step. Use the same viewport-derived phase in both scroll directions.
 
 Before WebGL readiness, paint a sparse subset of the same deterministic scatter in the dark stage. These points preview the current formation and are replaced at the first correctly positioned GPU frame. Geometry and lettering still wait for real readiness. Deep links and the semantic fallback bypass the preview.
+
+## Current master timeline
+
+[Continuous choreography](CONTINUOUS_CHOREOGRAPHY.md) is the current motion contract. The scrolling scene uses authored viewport-distance beats for the journey, five chronological reveals, knot separation and reunion, six project holds, the skill network and final aperture. Each pose is calculated from the same scroll value in both directions. The existing entrance still runs on readiness before scroll takes over.

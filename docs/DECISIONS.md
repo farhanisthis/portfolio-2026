@@ -61,3 +61,7 @@ For new decisions record date, status, rationale, alternatives and approval.
 
 - The user provisionally approved the technical foundation at `abcca0e`, approved typography and the dark-to-ivory transition, and asked to preserve reversible scrolling.
 - Develop the remaining chapters individually. Distinct geometric forms inherit a shared spatial alignment, materials and motion cadence. Final art and public deployment await review.
+
+## Continuous choreography correction
+
+The separate styled chapters are superseded in the animated desktop experience. Preserve their semantic content as the fallback. Extend the original ribbon and camera with six fixed joints per layer and one master scroll coordinate. Checkpoint pre-continuous-choreography preserves the prior review build at 863fdb0. Final artistic approval remains open.

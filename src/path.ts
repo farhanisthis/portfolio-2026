@@ -1,8 +1,8 @@
+import { lastBeat, openingJourneyEnd } from './story'
+
 // Keep the existing milestone positions along the continuous path.
 export const stations = [7 / 47, 23 / 47, 39 / 47]
 export const stationReveals = [0.59, 0.73, 0.85]
-export const introductionStop = 0
-export const journeyStop = 1
 export const journeyDepth = -14.3
 
 export const mix = (a: number, b: number, amount: number) => a + (b - a) * amount
@@ -11,8 +11,12 @@ export function ease(start: number, end: number, value: number) {
   return t * t * (3 - 2 * t)
 }
 
-export function getPose(progress: number, opening = 1) {
+export function getPose(master: number, opening = 1) {
+  const beat = master * lastBeat
+  const progress = Math.min(1, beat / openingJourneyEnd)
   return {
+    master,
+    beat,
     progress,
     opening,
     passage: ease(0.07, 0.29, progress) * (1 - ease(0.42, 0.67, progress)),

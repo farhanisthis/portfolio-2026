@@ -8,6 +8,7 @@ import { createEntranceParticles } from './entranceParticles'
 import { ease, getPose, journeyDepth, mix, stations } from './path'
 import type { Pose } from './path'
 import type { Motion } from './motion'
+import { branchCenters, laterStations, storyShape } from './storyGeometry'
 
 interface SculptureProps {
   motion: Motion
@@ -71,23 +72,33 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
     const canEnter = () => !location.hash && window.scrollY <= 2
 
     function project(pose: Pose, retreat = 0) {
-      if (gate.lastPose !== pose.progress || gate.lastOpening !== pose.opening) {
+      if (gate.lastPose !== pose.master || gate.lastOpening !== pose.opening) {
         model.update(pose)
-        gate.lastPose = pose.progress
+        gate.lastPose = pose.master
         gate.lastOpening = pose.opening
       }
-      const fit = Math.max(1, mix(1.4, 1.64, pose.arrival) / (size.width / size.height))
+      const aspect = size.width / size.height
+      const fit = Math.max(1, mix(1.4, 1.64, pose.arrival) / aspect)
       const sidestep = Math.sin(Math.PI * pose.travel) * 0.87
       const fitWindow = 1 - ease(0.13, 0.37, pose.progress) + ease(0.51, 0.66, pose.progress)
       const approachZ = mix(mix(10.1, 11.55, pose.opening), journeyDepth + 11.55, pose.travel)
       const passageClearance = Math.sin(Math.PI * pose.travel) ** 2 * 0.65
+      const { beat } = pose
+      const { recent, knot, separate, gallery, focus, modules, closing } = storyShape(beat)
+      const workshop = gallery * (1 - modules)
+      const studio = ease(5.9, 6.8, beat) * (1 - ease(11.78, 12.67, beat)) + ease(13.43, 14.4, beat)
       const cameraZ = approachZ + (fit - 1) * 11.45 * fitWindow + pose.arrival * 1.75 + passageClearance + retreat
+        + recent * 1.26 - knot * (1 - separate) * 2.3 + workshop * 1.00 + modules * 1.22
       camera.position.set(
-        mix(0.56, -0.06, pose.opening) + sidestep + 0.16 * pose.arrival,
-        mix(0.55, 0.03, pose.opening) + 0.22 * pose.passage + 0.57 * pose.arrival,
+        mix(0.56, -0.06, pose.opening) + sidestep + 0.16 * pose.arrival + .72 * recent * (1 - gallery)
+          - 1.15 * knot * (1 - separate) + Math.sin(focus * .78) * workshop * .32,
+        mix(0.55, 0.03, pose.opening) + 0.22 * pose.passage + 0.57 * pose.arrival
+          + .36 * recent - .51 * workshop + .56 * modules - .78 * closing,
         cameraZ,
       )
-      camera.lookAt(sidestep * 0.27 + 0.2 * pose.arrival, 0.07 - 0.26 * pose.arrival, cameraZ - 11.71)
+      const compactNetwork = Math.max(0, 1.42 - aspect) * 6.1 * modules * (1 - closing)
+      camera.lookAt(sidestep * 0.27 + 0.2 * pose.arrival + .25 * workshop - .2 * closing,
+        0.07 - 0.26 * pose.arrival + .18 * workshop - .30 * modules + .4 * closing + compactNetwork, cameraZ - 11.71)
       camera.updateMatrixWorld()
       const identityOpacity = ease(5.7, 10.7, approachZ)
       if (identityOpacity > 0) {
@@ -95,9 +106,9 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
         stage!.style.setProperty('--identity-y', `${(0.5 - screenPoint.y / 2) * 100}%`)
       }
       stage!.style.setProperty('--identity-distance', String(identityOpacity))
-      stage!.style.setProperty('--atmosphere', String(pose.atmosphere))
-      shellMaterial.current!.roughness = mix(0.41, 0.73, pose.atmosphere)
-      shellMaterial.current!.metalness = mix(0.63, 0.09, pose.atmosphere)
+      stage!.style.setProperty('--atmosphere', String(pose.atmosphere * (1 - studio)))
+      shellMaterial.current!.roughness = mix(mix(0.41, 0.73, pose.atmosphere), .44, studio)
+      shellMaterial.current!.metalness = mix(mix(0.63, 0.09, pose.atmosphere), .52, studio)
       shellMaterial.current!.clearcoat = mix(0.13, 0.01, pose.atmosphere)
       foldMaterial.current!.roughness = mix(0.44, 0.66, pose.atmosphere)
       foldMaterial.current!.metalness = mix(0.56, 0.18, pose.atmosphere)
@@ -111,7 +122,7 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
       screenPoint.project(camera)
       stage!.style.setProperty('--journey-x', `${(0.5 + screenPoint.x / 2) * 100}%`)
       stage!.style.setProperty('--journey-y', `${(0.5 - screenPoint.y / 2) * 100}%`)
-      stations.forEach((u, index) => {
+      if (recent < 1) stations.forEach((u, index) => {
         // Keep the reading area clear of both shoulders around its ribbon recess.
         let crownX = 0
         let crownY = -Infinity
@@ -130,6 +141,23 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
         stage!.style.setProperty(`--station-${index}-y`, `${(0.5 - bayY / 2) * 100}%`)
         stage!.style.setProperty(`--station-${index}-leader`, `${Math.max(0, (bayY - crownY) * size.height / 2)}px`)
       })
+      function anchor(label: string, x: number, y: number, z: number) {
+        screenPoint.set(x, y, z).project(camera)
+        stage!.style.setProperty(`--${label}-x`, `${(0.5 + screenPoint.x / 2) * 100}%`)
+        stage!.style.setProperty(`--${label}-y`, `${(0.5 - screenPoint.y / 2) * 100}%`)
+      }
+      if (recent > 0 && beat < 4.48) {
+        laterStations.forEach((x, index) => anchor(`station-${index + 3}`, x, -.07, journeyDepth + .35))
+      }
+      if (beat >= 4.48 && beat < 6.36) {
+        branchCenters.forEach((x, index) => anchor(`part-${index}`, x, .15, journeyDepth + .62))
+      }
+      if (beat >= 6.36 && beat < 11.95) {
+        anchor('display', 3.46, -.11, journeyDepth + 1.61)
+      }
+      if (beat >= 11.95 && beat < 13.76) {
+        branchCenters.forEach((x, index) => anchor(`module-${index}`, x, .62, journeyDepth + .65))
+      }
     }
 
     function solid(opacity: number) {

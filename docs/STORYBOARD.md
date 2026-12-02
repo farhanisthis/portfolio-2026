@@ -9,3 +9,7 @@
 | Next chapter | An open architectural form frames future paths and links. | First professional opportunity, approved résumé and verified contact details |
 
 Each transition reuses geometry from the previous composition. Direct navigation and semantic fallbacks preserve reading order. The technical prototype covers the opening learning path. The full implementation continues into the remaining four chapters.
+
+## Current chapter choreography
+
+[Continuous choreography](CONTINUOUS_CHOREOGRAPHY.md) defines the incoming and resting states, camera, content, handoffs and interaction of every chapter. The 2025 and 2026 dates follow the first three dates on the same pathway. The approach uses a knot that separates and rejoins. Six project surfaces form from those pieces, become branches for skills and reconnect around the final actions.

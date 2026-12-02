@@ -1,10 +1,13 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import type { KeyboardEvent } from 'react'
 import { Chapter } from './Chapters'
 import { projects } from './projects'
 
-export default function Exhibition({ animated }: { animated: boolean }) {
-  const [selected, select] = useState(0)
+export default function Exhibition({ animated, selected, select }: {
+  animated: boolean
+  selected: number
+  select: (index: number) => void
+}) {
   const tabs = useRef<Array<HTMLButtonElement | null>>([])
 
   function move(event: KeyboardEvent<HTMLButtonElement>, index: number) {
@@ -27,7 +30,7 @@ export default function Exhibition({ animated }: { animated: boolean }) {
   return (
     <Chapter id="work" label="Project exhibition" title="Selected work" animated={animated}>
       <div className="exhibition">
-        <div className="exhibition__index" role="tablist" aria-label="Projects" aria-orientation="vertical">
+        <div className="exhibition__index" role="tablist" aria-label="Projects" aria-orientation={animated ? 'horizontal' : 'vertical'}>
           {projects.map((project, index) => (
             <button key={project.id} id={`tab-${project.id}`} role="tab" type="button"
               ref={element => { tabs.current[index] = element }}
@@ -51,7 +54,7 @@ export default function Exhibition({ animated }: { animated: boolean }) {
               </div>
               {project.image && <figure>
                 <img src={`${import.meta.env.BASE_URL}projects/${project.image.src}`} alt={project.image.alt}
-                  width="1008" height={project.image.height ?? 520} loading="lazy" />
+                  width="1008" height={project.image.height ?? 520} loading={selected === index ? 'eager' : 'lazy'} />
                 <figcaption>{project.image.caption}</figcaption>
               </figure>}
               <div className="exhibit__evidence">
