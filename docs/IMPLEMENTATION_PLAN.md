@@ -7,4 +7,4 @@
 5. Skills, future, résumé and contact.
 6. Mobile, accessibility, performance and cross-browser refinement.
 7. Final review, SEO and approved deployment/domain.
-Only 0–1 authorized by starter prompt. For each milestone define acceptance criteria, implement, visually inspect, test, document, commit/push and review. No fixed delivery dates assumed.
+The latest user decision authorizes implementation and unified art refinement through milestone 6 on develop. Public deployment requires separate approval. For each milestone define acceptance criteria, implement, visually inspect, test, document, commit/push and review. No fixed delivery dates assumed.

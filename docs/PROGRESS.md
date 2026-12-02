@@ -70,3 +70,8 @@ Update after each milestone: implemented work, changed files, preview URL/proces
 - Compared 21 desktop states at 10% intervals across both directions. Scroll offsets, visible state and projected content bounds matched at repeated positions. Captured review screenshots at 0%, 20%, 40%, 60%, 80% and 100%. Also checked the 718 px animated layout, 390 px semantic layout, cached reload, direct chapter navigation, keyboard focus, reduced motion, WebGL context loss, and a mid-journey reload without a hash.
 - Combined network and CPU throttling exceeded the browser test deadline. The page reached its readable animated state after lifting the throttle. Physical mobile devices and independent GPU throttling were not tested. The Vite build retains its large WebGL chunk warning.
 - Later chapters remain at the visual approval gate.
+
+## Full portfolio foundation and journey extension
+
+- The user provisionally approved the technical baseline at abcca0e. The browser showed the added 2025 and 2026 milestones and the approach facets at their direct anchors. Page Up and Page Down moved between the compositions. Preview remained on port 5173. Typecheck and production build passed.
+- Increased the initial density and contrast of the GPU particles without changing the timing, sampled destinations, or readiness fallback. Review the cold entrance again during the unified pass.

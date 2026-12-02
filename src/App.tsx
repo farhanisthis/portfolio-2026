@@ -3,6 +3,7 @@ import { Component, lazy, Suspense, useCallback, useEffect, useLayoutEffect, use
 import type { CSSProperties, MouseEvent, ReactNode } from 'react'
 import { introductionStop, journeyStop } from './path'
 import { useMotion } from './motion'
+import { Approach, JourneyContinuation } from './Chapters'
 import './styles.css'
 
 const Sculpture = lazy(() => import('./Sculpture'))
@@ -15,7 +16,8 @@ const milestones = [
 
 function focusChapter(event: MouseEvent<HTMLAnchorElement>) {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-  const heading = event.currentTarget.hash === '#arrival' ? 'name' : 'journey'
+  const id = event.currentTarget.hash.slice(1)
+  const heading = id === 'arrival' ? 'name' : id === 'beginnings' ? 'journey' : `${id}-title`
   requestAnimationFrame(() => document.getElementById(heading)?.focus({ preventScroll: true }))
 }
 
@@ -64,29 +66,28 @@ export default function App() {
   useLayoutEffect(() => {
     if (mode === 'checking') return
     const id = location.hash.slice(1)
-    if (id === 'arrival' || id === 'beginnings') {
-      document.getElementById(id)?.scrollIntoView()
+    const destination = id && document.getElementById(id)
+    if (destination) {
+      destination.scrollIntoView()
       motion.synchronize.current?.()
       return
     }
     const entry = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
-    const saved = history.state?.portfolioRestore
+    const saved = history.state?.portfolioPagePosition
     if (typeof saved === 'number' && saved > 0 && (entry?.type === 'reload' || entry?.type === 'back_forward')) {
-      const length = mode === 'animated'
-        ? motion.track.current!.clientHeight - motion.stage.current!.clientHeight
-        : document.documentElement.scrollHeight - innerHeight
+      const length = document.documentElement.scrollHeight - innerHeight
       window.scrollTo(0, saved * length)
       motion.synchronize.current?.()
     }
-  }, [mode, motion.stage, motion.synchronize, motion.track])
+  }, [mode, motion.synchronize])
 
   useEffect(() => {
     if (mode === 'checking') return
     const save = () => {
-      const progress = animated
-        ? motion.pose.current.progress
-        : window.scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)
-      if (history.state?.portfolioRestore !== progress) history.replaceState({ ...history.state, portfolioRestore: progress }, '')
+      const progress = window.scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)
+      if (history.state?.portfolioPagePosition !== progress) {
+        history.replaceState({ ...history.state, portfolioPagePosition: progress }, '')
+      }
     }
     const saveIfHidden = () => { if (document.hidden) save() }
     window.addEventListener('scrollend', save)
@@ -97,7 +98,7 @@ export default function App() {
       window.removeEventListener('pagehide', save)
       document.removeEventListener('visibilitychange', saveIfHidden)
     }
-  }, [animated, mode, motion.pose])
+  }, [mode])
 
   useEffect(() => {
     if (!animated || ready) return
@@ -117,10 +118,12 @@ export default function App() {
         <nav aria-label="Portfolio">
           <a href="#arrival" onClick={focusChapter}>Introduction</a>
           <a href="#beginnings" onClick={focusChapter}>Journey</a>
+          <a href="#approach" onClick={focusChapter}>Approach</a>
           <a href="https://github.com/farhanisthis">GitHub</a>
         </nav>
       </header>
-      <main ref={motion.track} className={`experience${animated ? ' experience--animated' : ''}`}>
+      <main>
+      <div ref={motion.track} className={`experience${animated ? ' experience--animated' : ''}`}>
         {animated && (
           <>
             <div id="arrival" tabIndex={-1} className="scroll-stop" style={{ '--stop': introductionStop } as CSSProperties} />
@@ -162,7 +165,7 @@ export default function App() {
                 </article>
               ))}
             </div>
-            <a className="text-link back" href="#arrival" onClick={focusChapter}>Back to introduction</a>
+            <a className="text-link back" href="#recent" onClick={focusChapter}>Continue the journey</a>
           </section>
           {animated && <div className="scroll-guide" aria-hidden="true"><span />Scroll to unfold</div>}
           {animated && !ready && (
@@ -171,6 +174,9 @@ export default function App() {
             }}>Skip intro animation</button>
           )}
         </div>
+      </div>
+      <JourneyContinuation animated={animated} />
+      <Approach animated={animated} />
       </main>
     </div>
   )

@@ -58,4 +58,14 @@ The automatic formation ends on the introduction at 0% native scroll. The compac
 | Converge into the sculpture | Name and introduction | A formed identity opens the portfolio | Sampled lettering and rounded satin surfaces resolve together on the existing canvas at zero scroll | Broad layers frame a readable opening. The link leads to the journey |
 | Turn and locally unfold | Three dated learning milestones | Each bend represents a distinct point on one path | Continuous profiles vary in width and lift into rounded shoulders around three projected reading recesses | The ivory journey holds the year, title and story together in each recess. Future forms may differ while retaining continuous movement |
 
-This ribbon specification supersedes the fin and rail directions above. The current scope ends at the journey. Assess the particle entrance in a separate cold-navigation recording that starts before the page initializes.
+This ribbon specification supersedes the fin and rail directions above. The earlier prototype scope ended at the journey. Assess the particle entrance in a separate cold-navigation recording that starts before the page initializes.
+
+## Full portfolio chapter handoffs
+
+| Movement | Information revealed | Narrative reason | Geometry and HTML | Rest and continuation |
+|---|---|---|---|---|
+| Extend the chronological axis | 2025 exploration and 2026 graduation and AI-assisted learning | The first three milestones connect to current interests | A shared line brings the later dates into the same reading order | Its endpoint feeds the facets of the approach chapter |
+| Separate three facets | Find the cause, break down the problem, solve each piece | The physical separation mirrors the method | Each facet is a surface of its own semantic step | The facets settle in order and flatten toward the project exhibition |
+| Unfold an exhibition screen | Project evidence, contribution and systems used | A recruiter can examine a project at a time | The selected HTML project and image occupy one articulated surface | The index stays actionable and the panel edges carry forward into the skills grid |
+| Connect skill groups | Current confidence and ongoing exploration | Connections organize what to use and what to learn | The grid and lines frame labeled groups and their skill lists | Its open right edge continues into the final form |
+| Expand an open structure | First role, future goals, résumé and contact | An incomplete perimeter expresses continuing growth | The last form borders the actual links and next steps | The final composition remains readable with a direct return link |

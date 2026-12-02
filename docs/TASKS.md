@@ -16,4 +16,16 @@
 - [x] Rebase the introduction to zero scroll, traverse the ivory passage, and record the complete forward and reverse sequence
 - [x] Checkpoint and replace fins with rounded ribbons and projected milestone recesses
 - [x] Record separate cold entrance and full forward/reverse movement
-- [ ] Obtain user visual approval before expanding the integrated prototype
+- [x] Obtain provisional technical approval for the complete portfolio
+- [x] Complete journey and build mindset
+- [ ] Build the evidence-led project exhibition
+- [ ] Build skills, future, résumé and contact
+- [ ] Unify the portfolio's artistic direction
+- [ ] Establish a distinctive sculptural identity
+- [ ] Refine the journey surface to remove the melted-plastic appearance
+- [ ] Integrate milestone typography more closely with its geometry
+- [ ] Give the camera passage a clearer narrative purpose
+- [ ] Refine particle visibility and convergence timing
+- [ ] Increase variation between chapter compositions
+- [ ] Complete production performance, mobile and browser validation
+- [ ] Obtain final visual and deployment approval

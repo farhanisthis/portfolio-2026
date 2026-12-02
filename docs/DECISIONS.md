@@ -56,3 +56,8 @@ For new decisions record date, status, rationale, alternatives and approval.
 
 - Replace repeated fins and exposed spines with two swept surfaces. Retain the camera, native scroll timeline and chapter anchors. Each recess opens around its milestone as the ribbon deforms.
 - Checkpoint before geometry work. The local tag `checkpoint/pre-ribbon-art-direction` identifies the previous implementation. Later chapters remain pending visual approval.
+
+## Full portfolio authorization
+
+- The user provisionally approved the technical foundation at `abcca0e`, approved typography and the dark-to-ivory transition, and asked to preserve reversible scrolling.
+- Develop the remaining chapters individually. Distinct geometric forms inherit a shared spatial alignment, materials and motion cadence. Final art and public deployment await review.
