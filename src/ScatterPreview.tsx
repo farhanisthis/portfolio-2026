@@ -17,15 +17,15 @@ export default function ScatterPreview() {
       const next = randomSequence()
       const focalLength = height / (2 * Math.tan(35 * Math.PI / 360))
       const cameraZ = 11.4 + (Math.max(1, 1.4 / (width / height)) - 1) * 11.45
-      for (let index = 0; index < 530; index++) {
+      for (let index = 0; index < 720; index++) {
         const { x, y, z, seed } = scatterPoint(next)
-        if (seed < 0.68) continue
+        if (seed < 0.61) continue
         const scale = focalLength / (cameraZ - z)
-        context!.fillStyle = `rgb(175 193 198 / ${0.17 + seed * 0.24})`
+        context!.fillStyle = `rgb(199 220 220 / ${0.21 + seed * 0.30})`
         context!.beginPath()
         const px = width / 2 + (x - z * 0.048) * scale
         const py = height / 2 - (y - 0.07 - z * 0.041) * scale
-        context!.arc(px, py, 0.67 + seed * 0.39, 0, Math.PI * 2)
+        context!.arc(px, py, (0.70 + seed * 0.46) * Math.min(1.4, scale / 85), 0, Math.PI * 2)
         context!.fill()
       }
     }

@@ -33,3 +33,9 @@
 - [x] Checkpoint the pre-continuous review build and document chapter choreography
 - [x] Extend the same canvas, ribbon pieces and master timeline through final contact
 - [ ] Obtain visual approval for the continuous sculpture
+
+- [x] Preserve the continuous build at 375127a and document the unified art pass
+- [x] Refine the geometry, camera, environment and content composition across all six chapters
+- [x] Investigate and reduce the lazy WebGL chunk
+- [ ] Review the unified artistic refinement
+- [ ] Complete physical-device, Safari and production performance validation before deployment

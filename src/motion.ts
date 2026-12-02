@@ -37,8 +37,9 @@ export function useMotion(animated: boolean, selectProject: (index: number) => v
       stationReveals.forEach((reveal, index) => {
         surface.toggleAttribute(`data-station-${index}`, chapter === 'beginnings' && beat < 3.04 && current.progress >= reveal)
       })
-      surface.style.setProperty('--late-0', String(ease(3.05, 3.34, beat)))
-      surface.style.setProperty('--late-1', String(ease(3.27, 3.57, beat)))
+      const lateHold = 1 - ease(3.78, 3.98, beat)
+      surface.style.setProperty('--late-0', String(ease(3.05, 3.34, beat) * lateHold))
+      surface.style.setProperty('--late-1', String(ease(3.27, 3.57, beat) * lateHold))
       const approach = 1 - ease(5.78, 6.34, beat)
       const skills = 1 - ease(13.26, 13.75, beat)
       for (let index = 0; index < 3; index++) {

@@ -65,3 +65,7 @@ For new decisions record date, status, rationale, alternatives and approval.
 ## Continuous choreography correction
 
 The separate styled chapters are superseded in the animated desktop experience. Preserve their semantic content as the fallback. Extend the original ribbon and camera with six fixed joints per layer and one master scroll coordinate. Checkpoint pre-continuous-choreography preserves the prior review build at 863fdb0. Final artistic approval remains open.
+
+## Unified artistic refinement
+
+The technical foundation at 375127a was provisionally approved and preserved by checkpoint/pre-unified-art. The art pass keeps the original topology, React Three Fiber canvas, chapter access and master scroll. It changes the material response and spatial composition inside that system. The updated motion table lives in CONTINUOUS_CHOREOGRAPHY.md.

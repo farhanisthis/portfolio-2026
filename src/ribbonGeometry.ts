@@ -8,18 +8,18 @@ const SECTIONS = 29
 const SIDES = 28
 const titanium = new THREE.Color('#abbac4')
 const innerTitanium = new THREE.Color('#8195a1')
-const porcelain = new THREE.Color('#e2dfd5')
-const innerPorcelain = new THREE.Color('#acb3ad')
-const bronze = new THREE.Color('#b5a28c')
-const deepBronze = new THREE.Color('#6d817e')
+const porcelain = new THREE.Color('#e0e4dd')
+const innerPorcelain = new THREE.Color('#91a5aa')
+const bronze = new THREE.Color('#cebc9b')
+const deepBronze = new THREE.Color('#7e9b9d')
 
 function spinePoint(u: number, pose: Pose, out: THREE.Vector3) {
   const p = uncoil(u, pose)
   const a = (u - .5) * mix(2.48 * Math.PI, 1.86 * Math.PI, pose.opening) + mix(0.27, -0.1, pose.opening)
   const compact = 0.83 + 0.17 * Math.sin(u * Math.PI)
-  const x = mix(2.29 * compact, 4.88, pose.opening) * Math.sin(a) + 0.31 * Math.sin(2 * a) + pose.passage * Math.sin(a) * 0.42
-  const y = mix(1.22 * compact, 2.76, pose.opening) * Math.cos(a) + mix(0.56 * (u - 0.5), -0.05, pose.opening) + Math.sin(a * 2 + 0.28) * 0.18 * pose.opening
-  const z = mix(3.35 * (u - 0.5) + 0.56 * Math.sin(2 * a), 0.52 * Math.sin(2 * a) - 0.3, pose.opening)
+  const x = mix(2.29 * compact, 4.88, pose.opening) * Math.sin(a) + 0.38 * Math.sin(2 * a + .2) + pose.passage * Math.sin(a) * 0.42
+  const y = mix(1.22 * compact, 2.76, pose.opening) * Math.cos(a) + mix(0.56 * (u - 0.5), -0.05, pose.opening) + Math.sin(a * 2 + 0.28) * 0.28 * pose.opening
+  const z = mix(3.35 * (u - 0.5) + 0.56 * Math.sin(2 * a), 0.61 * Math.sin(2 * a) - 0.3 + .30 * Math.cos(a * 3), pose.opening)
     + pose.passage * (2.7 * Math.sin(a + 0.24) + 1.2 * Math.cos(a))
   let spread = 0
   let rise = 0
@@ -33,8 +33,8 @@ function spinePoint(u: number, pose: Pose, out: THREE.Vector3) {
     bend += pocket * bay * [0.82, -0.39, 1.13][index]
   })
   const pathX = (u - 0.5) * 13.7 + spread
-  const pathY = -0.09 - 1.45 * u + Math.sin((u + 0.08) * TAU) * 0.25 + rise
-  const pathZ = journeyDepth + 0.89 * Math.sin(u * TAU - 0.35) - 1.18 + u * 0.72 + bend
+  const pathY = -0.60 - .52 * u + .24 * Math.tanh((u - .34) * 10) - .26 * Math.tanh((u - .72) * 12) + rise
+  const pathZ = journeyDepth - 1.5 + u * 2.0 + .34 * Math.sin(u * TAU) + bend
   return out.set(
     mix(x, pathX, p),
     mix(y, pathY, p),
@@ -78,7 +78,7 @@ function ribbonFrame(u: number, pose: Pose) {
   const roundedEnd = 0.28 + 0.72 * ease(0, 0.085, Math.min(u, 1 - u))
   const width = mix(
     mix(0.93 + 0.43 * Math.sin(u * Math.PI) + rhythm, 0.54 + 1.45 * rhythm, pose.opening),
-    0.82 + 0.54 * bay + rhythm - 0.35 * recess,
+    0.73 + 0.44 * bay + rhythm - 0.35 * recess,
     unfold,
   ) * roundedEnd
   return { width, unfold, shoulder, recess, splay }
@@ -87,12 +87,12 @@ function ribbonFrame(u: number, pose: Pose) {
 function ribbonPoint(v: number, frame: ReturnType<typeof ribbonFrame>, out: THREE.Vector3) {
   const { width, unfold, shoulder, recess, splay } = frame
   const curve = Math.sin(v * 1.45) * width
-  const camber = (1 - Math.cos(v * Math.PI / 2)) * mix(0.28, 0.40, unfold) + v * v * v * 0.09
+  const camber = mix((1 - Math.cos(v * Math.PI / 2)) * .28, .14 * Math.abs(v) + .29 * v ** 6, unfold) + v * v * v * 0.09
   const rearEdge = Math.pow(Math.max(0, -v), 1.2) * unfold
   const liftedEdge = rearEdge * shoulder
   out.copy(center).addScaledVector(span, curve).addScaledVector(across, camber)
   out.x += rearEdge * splay * 0.48
-  out.y += liftedEdge * 0.61 - recess * unfold * 0.19
+  out.y += liftedEdge * 0.52 - recess * unfold * 0.29
   out.z -= liftedEdge * 0.58
   return out
 }
@@ -165,7 +165,7 @@ export function createStructure() {
           const phase = side / SIDES * TAU
           const lateral = Math.cos(phase)
           const height = Math.sin(phase)
-          ribbonPoint(lateral, frame, point).addScaledVector(across, height * 0.078)
+          ribbonPoint(lateral, frame, point).addScaledVector(across, height * mix(.078, .048, frame.unfold))
           shapePiece(point, shape, piece, t, lateral, height, false)
           shell.positions.setXYZ(vertex, point.x, point.y, point.z)
           if (colorChanged) shell.colors.setXYZ(vertex, shellTint.r, shellTint.g, shellTint.b)

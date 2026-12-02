@@ -1,6 +1,5 @@
 // @refresh reset
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Environment, Lightformer } from '@react-three/drei'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { createStructure, surfacePosition, stationPosition } from './ribbonGeometry'
@@ -8,7 +7,9 @@ import { createEntranceParticles } from './entranceParticles'
 import { ease, getPose, journeyDepth, mix, stations } from './path'
 import type { Pose } from './path'
 import type { Motion } from './motion'
-import { branchCenters, laterStations, storyShape } from './storyGeometry'
+import { branchCenters, exhibitPosition, lateBay, laterStations, skillAnchors, storyShape } from './storyGeometry'
+import { projectAt } from './story'
+import { createStudioLighting } from './studioLighting'
 
 interface SculptureProps {
   motion: Motion
@@ -30,6 +31,22 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
   })
   const canvas = useThree(({ gl }) => gl.domElement)
   const invalidate = useThree((state) => state.invalidate)
+  const renderer = useThree(({ gl }) => gl)
+  const scene = useThree((state) => state.scene)
+
+  useEffect(() => {
+    try {
+      const lights = createStudioLighting(renderer)
+      scene.environment = lights.texture
+      invalidate()
+      return () => {
+        scene.environment = null
+        lights.dispose()
+      }
+    } catch {
+      unavailable()
+    }
+  }, [renderer, scene, invalidate, unavailable])
 
   useEffect(() => {
     let mounted = true
@@ -87,18 +104,21 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
       const { recent, knot, separate, gallery, focus, modules, closing } = storyShape(beat)
       const workshop = gallery * (1 - modules)
       const studio = ease(5.9, 6.8, beat) * (1 - ease(11.78, 12.67, beat)) + ease(13.43, 14.4, beat)
+      const journeyTrack = ease(1.53, 3.56, beat) * (1 - ease(3.91, 4.49, beat))
+      const networkOrbit = Math.sin(Math.PI * ease(11.78, 13.79, beat)) * (1 - closing)
       const cameraZ = approachZ + (fit - 1) * 11.45 * fitWindow + pose.arrival * 1.75 + passageClearance + retreat
-        + recent * 1.26 - knot * (1 - separate) * 2.3 + workshop * 1.00 + modules * 1.22
+        + recent * 1.35 - knot * (1 - separate) * 2.1 + workshop * (1.08 - 1.32 * focus) + modules * 1.22
+        + closing * (3.50 + (fit - 1) * .84) - journeyTrack * .31
       camera.position.set(
-        mix(0.56, -0.06, pose.opening) + sidestep + 0.16 * pose.arrival + .72 * recent * (1 - gallery)
-          - 1.15 * knot * (1 - separate) + Math.sin(focus * .78) * workshop * .32,
+        mix(0.56, -0.06, pose.opening) + sidestep + 0.16 * pose.arrival + 1.10 * journeyTrack
+          - 1.44 * knot * (1 - separate) + Math.sin(focus * .84) * workshop * .58 - networkOrbit * .92 + closing * .43,
         mix(0.55, 0.03, pose.opening) + 0.22 * pose.passage + 0.57 * pose.arrival
-          + .36 * recent - .51 * workshop + .56 * modules - .78 * closing,
+          + .41 * recent - .47 * workshop + .61 * modules + .46 * networkOrbit - .62 * closing,
         cameraZ,
       )
-      const compactNetwork = Math.max(0, 1.42 - aspect) * 6.1 * modules * (1 - closing)
-      camera.lookAt(sidestep * 0.27 + 0.2 * pose.arrival + .25 * workshop - .2 * closing,
-        0.07 - 0.26 * pose.arrival + .18 * workshop - .30 * modules + .4 * closing + compactNetwork, cameraZ - 11.71)
+      const compactNetwork = Math.max(0, 1.42 - aspect) * 1.6 * modules * (1 - closing)
+      camera.lookAt(sidestep * 0.27 + .2 * pose.arrival + .49 * journeyTrack + .25 * workshop + .58 * closing,
+        .07 - .26 * pose.arrival + .18 * workshop - .30 * modules + .58 * closing + compactNetwork, cameraZ - 11.71)
       camera.updateMatrixWorld()
       const identityOpacity = ease(5.7, 10.7, approachZ)
       if (identityOpacity > 0) {
@@ -107,14 +127,14 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
       }
       stage!.style.setProperty('--identity-distance', String(identityOpacity))
       stage!.style.setProperty('--atmosphere', String(pose.atmosphere * (1 - studio)))
-      shellMaterial.current!.roughness = mix(mix(0.41, 0.73, pose.atmosphere), .44, studio)
-      shellMaterial.current!.metalness = mix(mix(0.63, 0.09, pose.atmosphere), .52, studio)
+      shellMaterial.current!.roughness = mix(mix(0.43, 0.52, pose.atmosphere), .48, studio)
+      shellMaterial.current!.metalness = mix(mix(0.65, 0.25, pose.atmosphere), .58, studio)
       shellMaterial.current!.clearcoat = mix(0.13, 0.01, pose.atmosphere)
       foldMaterial.current!.roughness = mix(0.44, 0.66, pose.atmosphere)
       foldMaterial.current!.metalness = mix(0.56, 0.18, pose.atmosphere)
       key.current!.color.setRGB(1, mix(0.95, 0.99, pose.atmosphere), mix(0.88, 0.95, pose.atmosphere))
-      key.current!.target.position.z = journeyDepth * pose.arrival
-      key.current!.position.z = 4 + journeyDepth * pose.arrival
+      key.current!.target.position.z = journeyDepth * pose.arrival - workshop * 1.32 * focus
+      key.current!.position.z = 4 + key.current!.target.position.z
       key.current!.target.updateMatrixWorld()
       stationPosition(0.117, pose, screenPoint)
       screenPoint.x -= 1.23
@@ -147,23 +167,27 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
         stage!.style.setProperty(`--${label}-y`, `${(0.5 - screenPoint.y / 2) * 100}%`)
       }
       if (recent > 0 && beat < 4.48) {
-        laterStations.forEach((x, index) => anchor(`station-${index + 3}`, x, -.07, journeyDepth + .35))
+        laterStations.forEach((x, index) => {
+          const bay = lateBay(x)
+          anchor(`station-${index + 3}`, x, bay.y + 1.14, bay.z)
+        })
       }
       if (beat >= 4.48 && beat < 6.36) {
         branchCenters.forEach((x, index) => anchor(`part-${index}`, x, .15, journeyDepth + .62))
       }
       if (beat >= 6.36 && beat < 11.95) {
-        anchor('display', 3.46, -.11, journeyDepth + 1.61)
+        const display = exhibitPosition(projectAt(beat))
+        anchor('display', display.x, display.y, display.z)
       }
       if (beat >= 11.95 && beat < 13.76) {
-        branchCenters.forEach((x, index) => anchor(`module-${index}`, x, .62, journeyDepth + .65))
+        skillAnchors.forEach(([x, y], index) => anchor(`module-${index}`, x, y, journeyDepth + .65))
       }
     }
 
     function solid(opacity: number) {
       shellMaterial.current!.opacity = opacity
       foldMaterial.current!.opacity = opacity
-      shadow.current!.opacity = opacity * 0.085
+      shadow.current!.opacity = opacity * 0.066
     }
 
     function finish() {
@@ -239,21 +263,14 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
 
   return (
     <>
-      <Environment frames={1} resolution={128}>
-        <color attach="background" args={['#374148']} />
-        <Lightformer color="#fff7ef" intensity={4.6} position={[-4, 4, 4]} rotation={[0.6, -0.45, 0.2]} scale={[8, 3.5, 1]} />
-        <Lightformer color="#cadbe7" intensity={3.1} position={[4.9, 1, 0]} rotation={[0, Math.PI / 2, 0.28]} scale={[5, 2.8, 1]} />
-        <Lightformer color="#e5e9ee" intensity={2.7} position={[0, 1.6, -5]} scale={[5.6, 2.6, 1]} />
-        <Lightformer color="#dedfd6" intensity={1.2} position={[0, -5, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[8, 5, 1]} />
-      </Environment>
       <ambientLight intensity={0.95} color="#d9e1ea" />
       <directionalLight ref={key} castShadow position={[-4, 7, 4]} color="#fff6ee" intensity={1.55}
         shadow-mapSize={[1024, 1024]} shadow-camera-left={-10} shadow-camera-right={10}
         shadow-camera-top={8} shadow-camera-bottom={-8} shadow-bias={-0.0003} shadow-normalBias={0.035} shadow-radius={6}
       />
       <directionalLight position={[4, 3, -6]} color="#c4d4e3" intensity={1.23} />
-      <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]} position={[0, -3.16, 0]}>
-        <planeGeometry args={[38, 40]} />
+      <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]} position={[0, -3.46, -8]}>
+        <planeGeometry args={[38, 64]} />
         <shadowMaterial ref={shadow} transparent opacity={0} depthWrite={false} />
       </mesh>
       <mesh castShadow receiveShadow geometry={model.shell} frustumCulled={false} onAfterRender={() => {

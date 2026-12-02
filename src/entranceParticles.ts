@@ -78,9 +78,9 @@ const vertexShader = `
     gl_Position = projectionMatrix * mv;
     gl_PointSize = (aGlyph > 0.5 ? 1.75 : 1.6 + aSeed * 0.9) * uRatio * clamp(10.8 / -mv.z, 0.65, 1.65);
     float resolve = aGlyph > 0.5 ? smoothstep(0.78, 0.98, uTime) : smoothstep(0.52, 0.91, uTime);
-    float scatter = mix(0.34 + aSeed * 0.2, aGlyph > 0.5 ? 0.97 : 0.81, gather);
-    float density = mix(step(0.68, aSeed), 1.0, smoothstep(0.03, 0.39, uTime));
-    vTint = mix(vec3(0.44, 0.53, 0.57), aTint, gather);
+    float scatter = mix(0.41 + aSeed * 0.22, aGlyph > 0.5 ? 0.99 : 0.86, gather);
+    float density = mix(step(0.61, aSeed), 1.0, smoothstep(0.07, 0.42, uTime));
+    vTint = mix(vec3(0.55, 0.66, 0.67), aTint, gather);
     vAlpha = scatter * density * (1.0 - resolve);
   }
 `
