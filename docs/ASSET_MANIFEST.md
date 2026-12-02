@@ -20,3 +20,7 @@ For every external asset record path, source URL, creator, license, attribution,
 | JetBrains Mono Variable | [JetBrains Mono Project Authors](https://github.com/JetBrains/JetBrainsMono) via Fontsource | SIL OFL 1.1 | `@fontsource-variable/jetbrains-mono`, Latin WOFF2 40,404 bytes. Used for study labels and the inspector. |
 
 Vite fingerprints the self-hosted WOFF2 subset assets. Font notices ship in `public/licenses/`. The prototype has no external image, model, project screenshot, or résumé assets.
+
+## Revised prototype assets — 2 December 2026
+
+The retro computer supersedes the seven-ring sculpture. `src/Workstation.tsx` builds the monitor, circuit board, and keyboard in Three.js and draws the display, traces and keys with local canvas textures. The screen messages come from `src/terminal.ts` and the static version uses the same messages. The hardware is a procedural illustration and the Python snippet is a generic example. No assets were downloaded.

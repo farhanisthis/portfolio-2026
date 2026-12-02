@@ -140,7 +140,7 @@ h2 { font-size: clamp(3.6rem, 6.55vw, 8rem); line-height: .91; margin: .29em 0 .
 }
 .portfolio--animated .chapter--dark { --muted: inherit; --accent: inherit; }
 .portfolio--animated .chapter__panel { position: sticky; top: var(--header); }
-.portfolio--animated .chapter__panel > .static-sculpture { display: none; }
+.portfolio--animated .chapter__panel > .static-workstation { display: none; }
 
 .stage { position: fixed; z-index: -1; inset: 0; background: var(--paper); pointer-events: none; overflow: hidden; }
 .stage__dark { position: absolute; inset: 0; background: radial-gradient(ellipse at 73% 46%, #343e4d, var(--night) 63%); opacity: var(--dark); }
@@ -166,7 +166,7 @@ h2 { font-size: clamp(3.6rem, 6.55vw, 8rem); line-height: .91; margin: .29em 0 .
 .stage__frame span:nth-child(2) { top: 0; right: 0; border-width: 1px 1px 0 0; }
 .stage__frame span:nth-child(3) { bottom: 0; left: 0; border-width: 0 0 1px 1px; }
 .stage__frame span:nth-child(4) { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
-.stage__art { position: absolute; inset: calc(var(--header) + 1.5rem) calc(var(--margin) + .5rem) 6rem 45%; }
+.stage__art { position: absolute; inset: calc(var(--header) + 1.5rem) calc(var(--margin) + .5rem) 6rem 47.5%; }
 .stage__canvas { position: absolute; inset: 0; }
 .stage__shadow {
   position: absolute;
@@ -175,28 +175,45 @@ h2 { font-size: clamp(3.6rem, 6.55vw, 8rem); line-height: .91; margin: .29em 0 .
   filter: blur(14px);
   transform: scaleY(.6) rotate(-9deg);
 }
-.stage__art > .static-sculpture { position: absolute; inset: 0; }
-.stage--ready .static-sculpture { visibility: hidden; }
+.stage__art > .static-workstation { position: absolute; inset: 0; }
+.stage--ready .static-workstation { visibility: hidden; }
 
-.static-sculpture { position: relative; min-height: 20rem; display: grid; place-items: center; }
-.static-sculpture__pieces {
-  width: min(75%, 26rem);
-  aspect-ratio: 1.35;
+.static-workstation { position: relative; min-height: 20rem; display: grid; place-items: center; padding: 2rem 0 2.6rem; }
+.static-workstation__computer {
+  width: min(80%, 24rem);
+  padding: 5% 5% 7%;
   position: relative;
-  filter: drop-shadow(0 17px 13px #34435a40);
+  background: linear-gradient(145deg, #e8e6d9, #b8bbaf);
+  border: 1px solid #9da398;
+  border-radius: 1.2rem;
+  box-shadow: 7px 9px 0 #8d978c, 9px 17px 23px #263d4852;
 }
-.static-sculpture i {
+.static-workstation__screen {
+  background: repeating-linear-gradient(#102a2e 0 2px, #0a2227 2px 4px);
+  border: .36rem solid #303f3e;
+  border-radius: .6rem;
+  color: #dcf9ed;
+  display: grid;
+  gap: .22rem;
+  padding: 7%;
+  line-height: 1.4;
+  font-family: var(--mono);
+  font-size: clamp(.55rem, 1.05vw, .85rem);
+}
+.static-workstation__screen strong { font-size: 1.2em; margin: .18rem 0; }
+.static-workstation__screen span:first-child { color: #90e6bd; font-size: .85em; letter-spacing: .05em; }
+.static-workstation__keyboard {
   position: absolute;
-  inset: 50% auto auto 50%;
-  width: 81%;
-  height: 56%;
-  border-radius: 24% / 38%;
-  border: clamp(.55rem, 1.35vw, 1.5rem) solid #a5b3c5;
-  border-color: #dce5ed #74889f #70859f #b7c8dc;
-  box-shadow: inset 0 -3px 4px #26354b9e, 0 3px 2px #4b5b74, 0 -1px 2px #eff7ff;
+  top: calc(100% + .75rem);
+  left: 4%;
+  right: 4%;
+  height: 1.4rem;
+  border: .28rem solid #dadcd0;
+  border-radius: .22rem;
+  background: repeating-linear-gradient(90deg, #a1aca8 0 9px, #e7e8d9 9px 12px);
+  transform: perspective(100px) rotateX(32deg);
+  box-shadow: 1px 4px 0 #8d978c, 4px 8px 11px #263d483f;
 }
-.static-sculpture--assembly .static-sculpture__pieces { transform: rotate(20deg) scale(.86); }
-.static-sculpture--separation .static-sculpture__pieces { transform: rotate(80deg) scale(.85); }
 .chapter-index {
   position: fixed;
   z-index: 2;
@@ -239,8 +256,9 @@ h2 { font-size: clamp(3.6rem, 6.55vw, 8rem); line-height: .91; margin: .29em 0 .
   h2 { font-size: clamp(3.1rem, 11vw, 5.4rem); }
   .chapter__foot { min-height: 63px; }
   .study-label { font-size: .65rem; letter-spacing: .07em; text-align: right; }
-  .static-sculpture { min-height: clamp(13.5rem, 49vw, 20rem); }
-  .static-sculpture__pieces { width: min(61%, 16.5rem); }
+  .static-workstation { min-height: 14rem; }
+  .static-workstation__computer { width: min(80%, 19rem); }
+  .static-workstation__screen { font-size: .68rem; }
   .inspector { position: absolute; top: auto; bottom: .12rem; right: var(--margin); transform: translateY(100%); }
 }
 
@@ -250,4 +268,9 @@ h2 { font-size: clamp(3.6rem, 6.55vw, 8rem); line-height: .91; margin: .29em 0 .
   h1 { font-size: clamp(4.6rem, 15vh, 8.5rem); }
   h2 { font-size: clamp(3.35rem, 11vh, 6.5rem); }
   .chapter__foot { min-height: 54px; }
+}
+
+@media (min-width: 701px) and (max-width: 900px) {
+  h1 { font-size: clamp(4.6rem, 10vw, 6rem); }
+  h2 { font-size: clamp(2.65rem, 6.25vw, 3.6rem); }
 }

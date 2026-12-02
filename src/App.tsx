@@ -1,9 +1,10 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useMotion } from './motion'
-import type { Telemetry } from './Sculpture'
+import type { Telemetry } from './Workstation'
+import { terminalFrames } from './terminal'
 
-const Sculpture = lazy(() => import('./Sculpture'))
+const Workstation = lazy(() => import('./Workstation'))
 const Inspector = import.meta.env.DEV ? lazy(() => import('./Inspector')) : null
 
 const chapters = [
@@ -18,13 +19,17 @@ class SceneBoundary extends Component<{ children: ReactNode; onFail: () => void 
   componentDidCatch() { this.props.onFail() }
   render() { return this.state.failed ? null : this.props.children }
 }
-function StaticSculpture({ variation = 'depth' }: { variation?: 'depth' | 'assembly' | 'separation' }) {
+function StaticWorkstation({ frame }: { frame: number }) {
+  const { label, heading, lines } = terminalFrames[frame]
   return (
-    <div className={`static-sculpture static-sculpture--${variation}`} aria-hidden="true">
-      <div className="static-sculpture__pieces">
-        {[-3, -2, -1, 0, 1, 2, 3].map((layer) => (
-          <i key={layer} style={{ transform: `translate(-50%, calc(-50% - ${layer * 13}px)) rotate(${layer * 7 - 22}deg) skewX(-12deg)` }} />
-        ))}
+    <div className="static-workstation" aria-hidden="true">
+      <div className="static-workstation__computer">
+        <div className="static-workstation__screen">
+          <span>{label}</span>
+          <strong>{heading}</strong>
+          {lines.map((line) => <span key={line}>{line}</span>)}
+        </div>
+        <div className="static-workstation__keyboard" />
       </div>
     </div>
   )
@@ -95,11 +100,11 @@ export default function App() {
           <div className="stage__frame"><span /><span /><span /><span /></div>
           <div className="stage__art">
             <div className="stage__shadow" />
-            <StaticSculpture />
+            <StaticWorkstation frame={0} />
             <div className="stage__canvas">
               <SceneBoundary onFail={unavailable}>
                 <Suspense fallback={null}>
-                  <Sculpture motion={motion} metrics={metrics} unavailable={unavailable} ready={markReady} />
+                  <Workstation motion={motion} metrics={metrics} unavailable={unavailable} ready={markReady} />
                 </Suspense>
               </SceneBoundary>
             </div>
@@ -116,10 +121,10 @@ export default function App() {
               <p className="chapter__lead">A developer in the making.</p>
               <p className="chapter__description">Computer applications graduate in New Delhi, looking for my first developer role.</p>
             </div>
-            <StaticSculpture />
+            <StaticWorkstation frame={1} />
             <div className="chapter__foot">
               <a className="read-next" href="#beginnings"><span aria-hidden="true" /> Explore my journey</a>
-              <span className="study-label">Depth study</span>
+              <span className="study-label">Python terminal</span>
             </div>
           </div>
         </section>
@@ -136,10 +141,10 @@ export default function App() {
                 <div><dt>2024</dt><dd>Began building for the web</dd></div>
               </dl>
             </div>
-            <StaticSculpture variation="assembly" />
+            <StaticWorkstation frame={2} />
             <div className="chapter__foot">
               <a className="read-next" href="#approach"><span aria-hidden="true" /> How I work</a>
-              <span className="study-label">Assembly study</span>
+              <span className="study-label">Learning timeline</span>
             </div>
           </div>
         </section>
@@ -151,10 +156,10 @@ export default function App() {
               <h2 id="approach-title">Start with<br />why<span className="accent">.</span></h2>
               <p className="chapter__description">When I get stuck, I try to understand what caused the problem. Then I break it into smaller pieces and solve them one at a time.</p>
             </div>
-            <StaticSculpture variation="separation" />
+            <StaticWorkstation frame={3} />
             <div className="chapter__foot">
               <a className="read-next" href="https://github.com/farhanisthis"><span aria-hidden="true" /> View my GitHub</a>
-              <span className="study-label">Separation study</span>
+              <span className="study-label">Inside the computer</span>
             </div>
           </div>
         </section>

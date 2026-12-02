@@ -13,3 +13,8 @@ For new decisions record date, status, rationale, alternatives and approval.
 - Proposed visual direction. Three chapters reuse one seven-ring sculpture to isolate depth travel, vertical assembly, and separation and reassembly. A shared sculpture was chosen over separate scene models for this motion study. Art direction and timing are pending visual approval.
 - Implemented local fallback. Touch-width and short viewports, reduced-motion requests, and WebGL failure use the same HTML with CSS sculptures. A simplified mobile WebGL scene remains an option for the later mobile milestone.
 - Implemented split theme treatment. The 3D stage blends between light and dark while the reading surface and ink switch together to preserve contrast. Final colors and typography remain provisional.
+
+## Prototype revision — 2 December 2026
+
+- User feedback. The abstract rings did not connect the motion to the story. The prototype now uses a retro computer, drawing on the existing storyboard and the user-reported Python beginnings.
+- Proposed choreography. Scroll boots the Python example, assembles the workstation around the dated learning timeline, and opens it to reveal circuitry alongside the steps Farhan uses to solve problems. The computer settles back together. The hardware and sample code are illustrative. This is a revision within phase 1, with visual approval pending.

@@ -14,3 +14,9 @@ Update after each milestone: implemented work, changed files, preview URL/proces
 - Chromium logged a `THREE.Clock` deprecation from React Three Fiber. Vite reports a roughly 980 kB minified lazy WebGL chunk (265 kB gzip). The inspector gives a live sample. No final FPS or Core Web Vitals targets were validated.
 - Reviewed six project repositories read-only. See [the audit](PROJECT_AUDIT.md) for source evidence and verification limits. No project assets are used in the motion prototype.
 - Review gate. Please review the three motion studies, the light/dark transition, and the static layout before approving phase 2.
+
+## 2 December 2026 — Story-driven motion revision
+
+- Replaced the rings with a procedural retro computer. Scrolling boots a labeled Python example, assembles the computer as the display changes to the 2021–2024 timeline, opens the computer to expose its circuit board while the display gives Farhan’s three problem-solving steps, and reassembles the machine.
+- Verified the display states, open and reassembled poses, reverse playback, chapter link focus, and keyboard skip navigation in the Chromium preview. Inspected the narrow live layout at 718px and the static layout at 390px with no horizontal overflow. Emulated reduced motion and forced a WebGL context loss, both of which restored the static workstation.
+- Type checking and the production build passed. Vite still reports its size warning for the lazy WebGL chunk. The prototype remains on `develop` for visual approval.

@@ -6,7 +6,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 export function useMotion(enabled: boolean) {
   const stage = useRef<HTMLDivElement>(null)
-  const scene = useRef({ pitch: -0.67, yaw: -0.38, roll: -0.28, depth: 8.9, spread: 0, lift: 0, turn: 0, shade: 0, phase: 0 })
+  const scene = useRef({ pitch: 0.17, yaw: -0.28, depth: 8.25, assembly: 0, open: 0, lift: -0.06, shade: 0, phase: 0, display: 0 })
   const progress = useRef(0)
 
   useEffect(() => {
@@ -18,13 +18,13 @@ export function useMotion(enabled: boolean) {
     let links: HTMLAnchorElement[] = []
     const timeline = gsap.timeline({ paused: true, defaults: { ease: 'sine.inOut' } })
     timeline
-      .to(scene.current, { depth: 7.85, pitch: -0.57, yaw: 0.06, roll: -0.18, turn: 0.21, duration: 0.5 }, 0.06)
-      .to(scene.current, { depth: 9.7, pitch: -0.19, yaw: 0.24, roll: 0.05, spread: 0.85, lift: -0.16, turn: 0.02, duration: 0.36 }, 0.62)
-      .to(scene.current, { shade: 1, duration: 0.32 }, 0.72)
-      .to(scene.current, { spread: 0, lift: 0, pitch: -0.34, yaw: -0.22, depth: 8.85, duration: 0.54 }, 1.06)
-      .to(scene.current, { spread: -0.75, depth: 9.5, pitch: -0.47, yaw: 0.36, roll: 0.7, turn: 0.29, duration: 0.42 }, 1.65)
+      .to(scene.current, { depth: 7.55, yaw: -0.09, pitch: 0.14, duration: 0.38 }, 0.07)
+      .to(scene.current, { assembly: 1, depth: 8.75, lift: 0.03, duration: 0.29 }, 0.65)
+      .to(scene.current, { shade: 1, duration: 0.33 }, 0.67)
+      .to(scene.current, { assembly: 0, depth: 7.8, yaw: 0, duration: 0.31 }, 0.96)
+      .to(scene.current, { open: 1, lift: -0.26, depth: 8.95, pitch: 0.29, yaw: -0.16, duration: 0.39 }, 1.61)
       .to(scene.current, { shade: 0, duration: 0.28 }, 1.73)
-      .to(scene.current, { spread: 0, roll: 0.89, yaw: 0.18, depth: 8.55, turn: 0.08, duration: 0.65 }, 2.05)
+      .to(scene.current, { open: 0, lift: -0.04, depth: 8.15, pitch: 0.19, yaw: -0.07, duration: 0.45 }, 2.23)
 
     const trigger = ScrollTrigger.create({
       trigger: chapters[0],
@@ -54,6 +54,7 @@ export function useMotion(enabled: boolean) {
       const time = index + fraction * (next === undefined ? 0.7 : 1)
       timeline.seek(time)
       scene.current.phase = index
+      scene.current.display = time < 0.23 ? 0 : time < 0.94 ? 1 : time < 1.83 ? 2 : 3
       progress.current = self.progress
       portfolio?.style.setProperty('--dark', String(scene.current.shade))
       if (portfolio) portfolio.dataset.tone = scene.current.shade >= 0.5 ? 'dark' : 'light'
