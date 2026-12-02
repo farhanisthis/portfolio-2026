@@ -80,3 +80,8 @@ Update after each milestone: implemented work, changed files, preview URL/proces
 
 - Added an articulated exhibition panel and six keyboard-selectable project entries. Source observations and reported personal context remain distinct. Captured the local ClipMe frontend at its audited revision and the public landing views of AttendEase and Spotify Clone.
 - Chromium displayed the work anchor and the selected AttendEase screenshot. Arrow Down selected the next project and moved visible focus with the selected tab. No public portfolio deployment was made.
+
+## Skills, next chapter and résumé
+
+- Grouped self-assessed skills into three visible learning levels. Added the first-role and longer-term aspirations from the approved narrative, direct LinkedIn and GitHub links, and a printable résumé draft. The LinkedIn URL is linked from the owner’s public GitHub social account and also appears in ClipMe source. Email remains pending confirmation.
+- Inspected browser renders of all chapter reading states and the résumé. On the production build, checked reversible scroll coordinates, keyboard project selection, destination heading focus, résumé screen and print controls, 390 px touch emulation, reduced motion and unavailable WebGL. No uncaught errors were observed by the browser test.

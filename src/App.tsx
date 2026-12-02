@@ -5,6 +5,8 @@ import { introductionStop, journeyStop } from './path'
 import { useMotion } from './motion'
 import { Approach, JourneyContinuation } from './Chapters'
 import Exhibition from './Exhibition'
+import { Learning, NextChapter } from './NextChapter'
+import { githubProfile } from './profile'
 import './styles.css'
 
 const Sculpture = lazy(() => import('./Sculpture'))
@@ -121,7 +123,9 @@ export default function App() {
           <a href="#beginnings" onClick={focusChapter}>Journey</a>
           <a href="#approach" onClick={focusChapter}>Approach</a>
           <a href="#work" onClick={focusChapter}>Work</a>
-          <a href="https://github.com/farhanisthis">GitHub</a>
+          <a href="#learning" onClick={focusChapter}>Skills</a>
+          <a href="#contact" onClick={focusChapter}>Contact</a>
+          <a className="site-header__github" href={githubProfile}>GitHub</a>
         </nav>
       </header>
       <main>
@@ -180,6 +184,8 @@ export default function App() {
       <JourneyContinuation animated={animated} />
       <Approach animated={animated} />
       <Exhibition animated={animated} />
+      <Learning animated={animated} />
+      <NextChapter animated={animated} />
       </main>
     </div>
   )

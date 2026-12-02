@@ -10,4 +10,4 @@ User-reported facts, not independently verified.
 - AI tools used: ChatGPT, Claude, GitHub Copilot, Codex.
 - Seeking first professional role; open to full-time and internships, remote/on-site/hybrid. Other opportunities secondary.
 - GitHub: https://github.com/farhanisthis
-- LinkedIn handle reported as farhanisthis; URL unverified. Email spelling needs confirmation; omit until verified. Résumé to be created and approved.
+- LinkedIn URL is linked from the owner’s public GitHub profile and the ClipMe source. Email spelling needs confirmation. The printable résumé is a draft pending approval.
