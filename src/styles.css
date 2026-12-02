@@ -9,7 +9,7 @@
   --pale: #d3dce1;
   --ice: #aacbe3;
   --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
-  --gutter: clamp(1.25rem, 4.15vw, 5rem);
+  --gutter: clamp(1.25rem, 5.2vw, 5.5rem);
   --header: 67px;
 }
 
@@ -75,7 +75,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
   isolation: isolate;
   color: var(--ivory);
   background-color: var(--gallery);
-  background-image: radial-gradient(ellipse at 50% 44%, #21323e 0%, transparent 79%);
+  background-image: radial-gradient(ellipse at 50% 44%, #1c2933 0%, transparent 78%);
 }
 .experience--animated .gallery { flex: 1; }
 .gallery::after {
@@ -84,18 +84,17 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
   z-index: 3;
   pointer-events: none;
   inset: 0;
-  border: 1px solid #526476;
+  border: 1px solid #35444f;
 }
 .fold-canvas, .fold-placeholder { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
 .fold-placeholder::before, .fold-placeholder::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: #314759;
-  opacity: .7;
+  background: #465962;
 }
-.fold-placeholder::before { clip-path: inset(3.7% 1.8% calc(100% - var(--fold-top, 37%)) 1.8%); }
-.fold-placeholder::after { clip-path: inset(calc(100% - var(--fold-bottom, 39.8%)) 1.8% 3.5% 1.8%); }
+.fold-placeholder::before { clip-path: inset(calc(var(--fold-top, 33.5%) - var(--fold-band, 11.2%)) var(--fold-inset, 11.5%) calc(100% - var(--fold-top, 33.5%)) var(--fold-inset, 11.5%)); }
+.fold-placeholder::after { clip-path: inset(calc(100% - var(--fold-bottom, 32%)) var(--fold-inset, 11.5%) calc(var(--fold-bottom, 32%) - var(--fold-band, 11.2%)) var(--fold-inset, 11.5%)); }
 .gallery--ready .fold-placeholder { display: none; }
 
 .identity {
@@ -110,7 +109,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
   min-height: 0;
   inset: 0;
   padding-block: 0;
-  clip-path: inset(var(--fold-top, 37%) var(--intro-right, 0%) var(--fold-bottom, 39.8%) 0);
+  clip-path: inset(var(--fold-top, 33.5%) var(--intro-right, 0%) var(--fold-bottom, 32%) 0);
   z-index: 1;
 }
 .identity__copy { width: 100%; }

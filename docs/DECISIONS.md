@@ -24,3 +24,7 @@ For new decisions record date, status, rationale, alternatives and approval.
 - Confirmed by user. Geometry is the portfolio interface. A continuous abstract system reveals and organizes the actual content. Literal objects and decorative scenes are superseded.
 - Implemented for review. Six panels project to the same coordinate space as the HTML. They form an aperture for the introduction, then carry years into a rail with three reading landings. A fixed orthographic projection preserves exact alignment. Motion is driven by native scroll, and WebGL renders on demand.
 - Review gate. The introduction and opening learning path are the only compositions in this prototype. The next chapter awaits visual approval.
+
+## Visual refinement — 2 December 2026
+
+- User feedback. The integrated direction works, and the first pass covers too much of the viewing area. The same projected fold edges now define a wider opening, restrained framing bands, and thinner timeline rails. Facets use a quieter finish with fewer crease lines. The next chapter remains at the approval gate.

@@ -29,3 +29,8 @@ Update after each milestone: implemented work, changed files, preview URL/proces
 - Verified the keyboard journey link focuses the destination heading, direct opening of the journey anchor reaches its reading stop, and reduced motion or forced WebGL loss shows the text in ordinary document flow. No horizontal overflow in the checked sizes. Comprehensive assistive technology, physical mobile and cross-browser tests remain pending.
 - Type checking and build passed. The inspector is absent from the production assets. Vite continues to warn about the size of the lazy WebGL chunk, and React Three Fiber emits its existing `THREE.Clock` deprecation. Stale workstation hot-update errors made the previous Vite process unresponsive during the replacement. Restarted Vite on the same localhost URL and verified the current preview.
 - Stopped at the integrated prototype for visual approval before further chapters.
+
+## 2 December 2026 — Lighter geometric framing
+
+- Narrowed and softened the folds, opened more of the first view, and reduced the weight of the timeline rails. The same panels still physically reveal the introduction and carry the dates into place.
+- In Chromium, visually inspected the opening, settled introduction and timeline at 1280 × 720. Captured gallery images and state matched at 38% and 80% scroll in both directions. The 390px static layout retained all three milestones without horizontal overflow. Build and type checks passed.

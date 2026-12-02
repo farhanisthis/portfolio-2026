@@ -21,6 +21,8 @@ export function useMotion(enabled: boolean) {
       pose.current = state
       surface.style.setProperty('--fold-top', `${state.top * 100}%`)
       surface.style.setProperty('--fold-bottom', `${(1 - state.bottom) * 100}%`)
+      surface.style.setProperty('--fold-inset', `${state.inset * 100}%`)
+      surface.style.setProperty('--fold-band', `${state.band * 100}%`)
       surface.style.setProperty('--intro-right', `${(1 - state.introRight) * 100}%`)
       landings.forEach((_, index) => {
         const row = journeyRow(state, index)

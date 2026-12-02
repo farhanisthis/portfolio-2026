@@ -16,8 +16,8 @@ type Corners = [number, number, number, number, number, number, number, number]
 export function readFolds(progress: number) {
   const opening = ease(0.035, 0.29, progress)
   const moveToPath = ease(0.48, 0.72, progress)
-  const top = mix(0.37, 0.121, opening)
-  const bottom = mix(0.602, 0.882, opening)
+  const top = mix(0.335, 0.155, opening)
+  const bottom = mix(0.68, 0.845, opening)
   const lengths = landings.map((_, index) => ease(0.61 + index * 0.045, 0.78 + index * 0.053, progress))
   const ends = lengths.map((length) => mix(0.174, journeyRight, length))
   return {
@@ -26,6 +26,8 @@ export function readFolds(progress: number) {
     moveToPath,
     top,
     bottom,
+    inset: mix(0.115, 0.235, opening),
+    band: mix(0.112, 0.04, opening),
     introRight: 1 - ease(0.495, 0.635, progress),
     ends,
     phase: progress < 0.29 ? 'Opening' : progress <= 0.48 ? 'Introduction' : progress < journeyStop ? 'Unfolding the path' : 'Learning path',
@@ -37,21 +39,22 @@ export type FoldState = ReturnType<typeof readFolds>
 export function foldPanel(state: FoldState, index: number): { corners: Corners; depth: number } {
   const segment = index % landings.length
   const upper = index < landings.length
-  const left = 0.038 + segment * 0.307
-  const right = left + 0.303
+  const span = (1 - 2 * state.inset) / landings.length
+  const left = state.inset + segment * span
+  const right = left + span - 0.004
   const edge = upper ? state.top : state.bottom
-  const outside = upper ? 0.037 : 0.965
-  const skew = upper ? 0.027 : -0.025
+  const outside = upper ? edge - state.band : edge + state.band
+  const skew = upper ? 0.012 : -0.012
   const start: Corners = [left + skew, outside, right + skew, outside, left, edge, right, edge]
   const landing = landings[segment]
   const spineEnd = landings[segment + 1] ?? 0.874
   const end = state.ends[segment]
   const settled: Corners = upper
-    ? [0.13, landing - 0.015, Math.max(0.16, end - 0.011), landing - 0.015, 0.153, landing + 0.016, end, landing + 0.016]
-    : [0.118, landing - 0.014, 0.118, spineEnd, 0.153, landing + 0.016, 0.153, spineEnd - 0.022]
+    ? [0.146, landing - 0.007, Math.max(0.16, end - 0.008), landing - 0.007, 0.159, landing + 0.007, end, landing + 0.007]
+    : [0.141, landing - 0.007, 0.141, spineEnd, 0.159, landing + 0.007, 0.159, spineEnd - 0.012]
 
   const corners = start.map((coordinate, corner) => mix(coordinate, settled[corner], state.moveToPath)) as Corners
-  const depth = mix(0.19 - state.opening * 0.045, upper ? 0.014 : 0.02, state.moveToPath)
+  const depth = mix(0.055 - state.opening * 0.029, 0.008, state.moveToPath)
   return { corners, depth }
 }
 
@@ -63,6 +66,6 @@ export function journeyRow(state: FoldState, index: number) {
     edge: mix(journeyLeft, Math.max(journeyLeft, corners[6]), aligned),
     label,
     x: mix(corners[4] + 0.013, journeyLeft, state.moveToPath),
-    y: corners[5] + 0.014,
+    y: corners[5] + 0.023,
   }
 }

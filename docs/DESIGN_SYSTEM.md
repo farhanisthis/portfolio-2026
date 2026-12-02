@@ -5,3 +5,5 @@ Use compositions dictated by the information. Keep text legible over moving scen
 ## Integrated prototype
 
 Set Manrope type inside the opening formed by folded graphite and titanium surfaces. Use ivory for high-contrast text and ice blue for alignment edges and dates. The outer light page frame holds stable navigation while the dark interior changes shape. The first resting composition frames a centered name. The second uses the same surfaces as a rail and landings for dated entries. Printed-style alignment marks should indicate an edge, a date or a control. Keep semantic layout, readable typography and direct links in the static fallback. Omit decorative side models, literal objects and generic cards.
+
+Keep the folds narrow and low in contrast so the name and milestones lead the composition. Leave clear space around the opening and compress the folded surfaces into thin rails when the content settles.
