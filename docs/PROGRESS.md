@@ -41,3 +41,10 @@ Update after each milestone: implemented work, changed files, preview URL/proces
 - The lower-right development selector switches studies and starts each at its initial pose. The default is A. No later chapters were added. See the [animation review table](ANIMATION_SPEC.md#full-viewport-material-and-motion-studies) for the reveal rationale and reference links.
 - In Chromium, inspected the opening and reading holds of all three at 1280 × 720. Captures matched in both directions at 30%, 55% and 88% progress for every study. Checked a narrow 718px hold, the 390px static layout, keyboard access to the existing journey, emulated reduced motion, and forced WebGL loss. A React Three Fiber clock deprecation remains. There are no performance benchmark results.
 - Typecheck and production build passed. The selector is excluded from the production assets. Vite reports its size warning for the lazy WebGL chunk. The existing localhost preview remains on port 5173, waiting for visual approval.
+
+## 2 December 2026 — Continuous introduction-to-journey transformation
+
+- Replaced the previous static handoff with one persistent canvas and scroll coordinate. Forty-eight connected curved fins open the introduction and deform into three gold-marked bends. The same projected spine coordinates position the 2021, 2023 and 2024 descriptions, and the final structure stays on screen.
+- At 1280 × 720 in Chromium, captured and inspected the six requested checkpoints. Browser-rendered frames matched pixel for pixel at 0%, 20%, 40%, 60%, 80% and 100% in both directions. Recorded both passes with 101 actual browser frames and exported a local animated WebP. Fixed text intersections in both reading holds before capturing.
+- Verified native keyboard traversal from the introduction link to the journey link and focus on the destination heading. Verified the direct journey URL, 718px animated view, 390px fallback without horizontal overflow, reduced motion and forced context loss. Typecheck and build passed. Vite still reports the lazy WebGL chunk size warning.
+- Left the preview running on port 5173 and stopped at the visual approval gate.

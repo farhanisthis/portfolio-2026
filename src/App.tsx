@@ -1,13 +1,11 @@
 // @refresh reset
 import { Component, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import type { CSSProperties, MouseEvent, ReactNode } from 'react'
-import { introductionStop, studies } from './studies'
-import type { Study } from './studies'
+import { introductionStop, journeyStop } from './path'
 import { useMotion } from './motion'
 import './styles.css'
 
 const Sculpture = lazy(() => import('./Sculpture'))
-const ReviewControls = import.meta.env.DEV ? lazy(() => import('./ReviewControls')) : null
 
 const milestones = [
   { year: '2021', title: 'Started with Python', description: 'I began learning Python in school.' },
@@ -17,8 +15,8 @@ const milestones = [
 
 function focusChapter(event: MouseEvent<HTMLAnchorElement>) {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-  const headingId = event.currentTarget.hash === '#arrival' ? 'name' : 'journey'
-  requestAnimationFrame(() => document.getElementById(headingId)?.focus({ preventScroll: true }))
+  const heading = event.currentTarget.hash === '#arrival' ? 'name' : 'journey'
+  requestAnimationFrame(() => document.getElementById(heading)?.focus({ preventScroll: true }))
 }
 
 class SceneBoundary extends Component<{ children: ReactNode; onFail: () => void }, { failed: boolean }> {
@@ -29,11 +27,6 @@ class SceneBoundary extends Component<{ children: ReactNode; onFail: () => void 
 }
 
 export default function App() {
-  const [study, setStudy] = useState<Study>(() => {
-    if (!import.meta.env.DEV) return 'ribbon'
-    const query = new URLSearchParams(location.search).get('study')
-    return studies.find((value) => value === query) ?? 'ribbon'
-  })
   const [mode, setMode] = useState<'checking' | 'animated' | 'static'>('checking')
   const [ready, setReady] = useState(false)
   const animated = mode === 'animated'
@@ -74,17 +67,8 @@ export default function App() {
     if (id === 'arrival' || id === 'beginnings') document.getElementById(id)?.scrollIntoView()
   }, [mode])
 
-  function changeStudy(next: Study) {
-    setStudy(next)
-    const url = new URL(location.href)
-    url.searchParams.set('study', next)
-    url.hash = ''
-    history.replaceState(history.state, '', url)
-    window.scrollTo(0, 0)
-  }
-
   return (
-    <div className={`world world--${study}`}>
+    <div className="world">
       <a className="skip" href="#arrival" onClick={focusChapter}>Skip to introduction</a>
       <header className="site-header">
         <a className="wordmark" href="#arrival" aria-label="Farhan Ali, introduction" onClick={focusChapter}>FA<span>.</span></a>
@@ -94,50 +78,52 @@ export default function App() {
           <a href="https://github.com/farhanisthis">GitHub</a>
         </nav>
       </header>
-      <main>
-        <div ref={motion.track} className={`experience${animated ? ' experience--animated' : ''}`}>
-          {animated && <div id="arrival" tabIndex={-1} className="scroll-stop" style={{ '--arrival': introductionStop } as CSSProperties} />}
-          <div ref={motion.stage} className={`stage${ready ? ' stage--ready' : ''}`}>
-            <section className="identity" id={animated ? undefined : 'arrival'} aria-labelledby="name">
-              <p className="eyebrow">Developer portfolio</p>
-              <h1 id="name" tabIndex={-1}>Farhan Ali<span>.</span></h1>
-              <p className="identity__lead">A developer in the making.</p>
-              <p className="identity__detail">Computer applications graduate in New Delhi, looking for my first developer role.</p>
-              <a className="continue" href="#beginnings" onClick={focusChapter}>Explore my journey</a>
-            </section>
-            {animated && (
-              <>
-                <div className="sculpture" aria-hidden="true">
-                  <SceneBoundary onFail={unavailable}>
-                    <Suspense fallback={null}>
-                      <Sculpture study={study} motion={motion} ready={markReady} unavailable={unavailable} />
-                    </Suspense>
-                  </SceneBoundary>
-                </div>
-                <div className="scroll-guide" aria-hidden="true"><span />Scroll to unfold</div>
-              </>
-            )}
-          </div>
+      <main ref={motion.track} className={`experience${animated ? ' experience--animated' : ''}`}>
+        {animated && (
+          <>
+            <div id="arrival" tabIndex={-1} className="scroll-stop" style={{ '--stop': introductionStop } as CSSProperties} />
+            <div id="beginnings" tabIndex={-1} className="scroll-stop" style={{ '--stop': journeyStop } as CSSProperties} />
+          </>
+        )}
+        <div ref={motion.stage} className={`stage${ready ? ' stage--ready' : ''}`}>
+          <section className="identity" id={animated ? undefined : 'arrival'} aria-labelledby="name">
+            <p className="eyebrow">Developer portfolio</p>
+            <h1 id="name" tabIndex={-1}>Farhan Ali<span>.</span></h1>
+            <p className="identity__lead">A developer in the making.</p>
+            <p className="identity__detail">Computer applications graduate in New Delhi, looking for my first developer role.</p>
+            <a className="text-link continue" href="#beginnings" onClick={focusChapter}>Explore my journey</a>
+          </section>
+          {animated && (
+            <div className="sculpture" aria-hidden="true">
+              <SceneBoundary onFail={unavailable}>
+                <Suspense fallback={null}>
+                  <Sculpture motion={motion} ready={markReady} unavailable={unavailable} />
+                </Suspense>
+              </SceneBoundary>
+            </div>
+          )}
+          <section id={animated ? undefined : 'beginnings'} aria-labelledby="journey" className="journey">
+            <div className="journey__heading">
+              <p className="eyebrow">Beginnings</p>
+              <h2 id="journey" tabIndex={-1}>The learning path<span>.</span></h2>
+            </div>
+            <div className="stations">
+              {milestones.map(({ year, title, description }, index) => (
+                <article key={year} className={`station station--${index}`} aria-labelledby={`milestone-${year}`} style={{
+                  '--x': `var(--station-${index}-x, 50%)`,
+                  '--y': `var(--station-${index}-y, 60%)`,
+                } as CSSProperties}>
+                  <time dateTime={year}>{year}</time>
+                  <h3 id={`milestone-${year}`}>{title}</h3>
+                  <p>{description}</p>
+                </article>
+              ))}
+            </div>
+            <a className="text-link back" href="#arrival" onClick={focusChapter}>Back to introduction</a>
+          </section>
+          {animated && <div className="scroll-guide" aria-hidden="true"><span />Scroll to unfold</div>}
         </div>
-        <section id="beginnings" aria-labelledby="journey" className="journey">
-          <div className="journey__heading">
-            <p className="eyebrow">Beginnings</p>
-            <h2 id="journey" tabIndex={-1}>The learning path<span>.</span></h2>
-          </div>
-          <dl>
-            {milestones.map(({ year, title, description }) => (
-              <div key={year}>
-                <dt>{year}</dt>
-                <dd><strong>{title}</strong><span>{description}</span></dd>
-              </div>
-            ))}
-          </dl>
-          <a className="back" href="#arrival" onClick={focusChapter}>Back to introduction</a>
-        </section>
       </main>
-      {ReviewControls && (
-        <Suspense fallback={null}><ReviewControls study={study} change={changeStudy} /></Suspense>
-      )}
     </div>
   )
 }

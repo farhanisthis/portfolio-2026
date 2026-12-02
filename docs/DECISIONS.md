@@ -33,3 +33,9 @@ For new decisions record date, status, rationale, alternatives and approval.
 
 - User feedback. The framed gallery, flat strips and timeline borders were rejected. Review three distinct full-viewport studies with actual surface deformation and foreground occlusion before any further chapter development.
 - Implemented for review. A is a variable-section swept ribbon, B consists of nested deforming layers, and C consists of two pleated membranes. Their perspective camera, generated studio reflections and cast shadows share the native scroll pose. A is the default entry point for review. It is not a final art selection.
+
+## Continuous introduction and journey — 2 December 2026
+
+- Superseded the separate A/B/C studies for this review. The recurring problem was the exit from 3D into a separate static timeline. The compact helix and final path now share fin indices, cross sections, material and connecting spines on one canvas.
+- Used 48 fins as the initial density. Three gold marker fins define the 2021, 2023 and 2024 locations. Accessible HTML is projected from the corresponding 3D spine points. The quiet final introduction and final path are both directly addressable from the navigation.
+- Visual approval remains required before building the project exhibition or any other chapter.

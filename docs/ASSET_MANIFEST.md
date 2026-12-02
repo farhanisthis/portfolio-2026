@@ -30,3 +30,5 @@ The retro computer supersedes the seven-ring sculpture. `src/Workstation.tsx` bu
 The six faceted panels in `src/FoldSurface.tsx` supersede the workstation. The path positions in `src/folds.ts` drive both the WebGL meshes and the HTML clipping. Manrope and JetBrains Mono remain self-hosted. No model, image or texture assets were downloaded.
 
 The latest studies replace these panels with original indexed procedural meshes from `src/studyGeometry.ts`. Their beveled or rounded profiles and changing normals are computed in WebGL scene code. Reflections use an in-app studio environment generated from light panels. Reference imagery was used for direction only and is not included in the project.
+
+The continuous prototype supersedes those three studies. `src/finGeometry.ts` generates 48 curved fins and two connected spines with persistent topology. `src/Sculpture.tsx` supplies procedural studio lighting and camera projection. No external asset is bundled. The six validation captures and an animated WebP recording are local review artifacts.

@@ -8,3 +8,5 @@ Proposed narrative: Learning. Building. Becoming. Six chapters: identity, beginn
 One abstract geometric system carries the narrative. Its folds first create a space to read the name and introduction, then reuse those surfaces to organize a chronological journey. The design draws from parametric architecture, mathematical patterns, computational origami and kinetic sculpture. Literal objects, decorative side scenes and disconnected fades are excluded. When the geometry comes to rest, visitors should be able to tell what reading or navigation task it supports.
 
 The immediate scope is the introduction reveal and the opening learning-path composition. Mindset, authentic work exhibitions, skills and future chapters await visual approval.
+
+The latest review requires one persistent environment across both compositions. The same 48 fins and connecting spines become the learning path. Its dated locations stay attached to the geometry as it moves. The scaffold remains visible in the final journey view and available for a later exhibition transformation after approval.

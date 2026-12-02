@@ -11,4 +11,5 @@
 - [x] Commit/push validated prototype
 - [x] Build and verify the integrated introduction reveal and opening learning path
 - [x] Build and compare three full-viewport sculptural studies
+- [x] Deform the same connected fins into the milestone path and capture all six review checkpoints
 - [ ] Obtain user visual approval before expanding the integrated prototype

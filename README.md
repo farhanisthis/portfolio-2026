@@ -18,4 +18,4 @@ npm run typecheck
 npm run build
 ```
 
-The development server prints [http://localhost:5173/](http://localhost:5173/) and uses HMR. Keep its terminal running while you review the prototype. Phase 1 lives on `develop`. Choose A, B, or C using the Visual study selector at the lower right. Each choice starts at the first pose. Scroll to reveal the introduction, then continue toward the existing learning path or scroll back to reverse the transformation. Introduction jumps to the reading hold. The selector is available in development. See [the progress log](docs/PROGRESS.md) for checks and limitations.
+The development server prints [http://localhost:5173/](http://localhost:5173/) and uses HMR. Keep its terminal running while you review the prototype. Phase 1 lives on `develop`. Scroll through the compact sculpture, open introduction and three bends of the learning path on one stage. Scroll backward to reverse the same deformation. Introduction and Journey jump to the two reading holds. See [the progress log](docs/PROGRESS.md) for checks and limitations.

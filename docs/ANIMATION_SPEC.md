@@ -20,3 +20,14 @@ The following studies supersede the flat panels for visual review. The same intr
 | C · Origami | The same introduction | A closed folded surface becomes a reading space | Two pleated membranes change fold amplitude and bend away from each other | The open canopy and base leave the title and link clear | The pleats extend forward into an open passage while the next section scrolls into view |
 
 The development selector exposes alternatives for review. No new chapters are authorized. Use [Lusion’s Max Mara case study](https://v2.lusion.co/work/maxmara-bearing-gifts/) for environment and lighting economy, [Active Theory’s XR reflections study](https://xr.activetheory.net/) for selective highlights, and [Chiro Visuals’ Codrops procedural studies](https://tympanus.net/codrops/2026/08/11/exploring-procedural-geometry-with-three-js-and-webgpu/) for the relationship between surface deformation and material response. The procedural designs are original.
+
+## Continuous fin structure
+
+This direction supersedes the three separate studies. The inspiration is the repetition and changing orientation of [Jennifer Townley’s Asinas](https://www.jennifertownley.com/node/13) and the continuous spatial organization in [BUREAU MACH’s Open Feedback](https://www.bureaumach.com/open-feedback). Geometry is original.
+
+| Movement | Information | Narrative reason | Geometry and HTML | Reading hold and continuation |
+|---|---|---|---|---|
+| Expand the compact helix | Name, role and first opportunity | The structure opens a space for the person whose path follows | The same 48 fins and their two spines widen around the projected introduction. Their opaque surfaces naturally clear the title | The whole introduction and journey link hold inside the opening before the right and left ends extend |
+| Uncoil into three bends | 2021 Python, 2023 BCA and 2024 web development | Three steps along a continuous spatial path express chronology | The same fin indices deform to an open path. Gold fins locate the milestones. Their exact 3D spine endpoints are projected to position the semantic HTML | The camera settles with all three milestones readable. The path remains visible, and its open end is available for a later chapter after approval |
+
+Review and capture 0%, 20%, 40%, 60%, 80% and 100% in both directions.
