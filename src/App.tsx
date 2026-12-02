@@ -4,6 +4,7 @@ import type { CSSProperties, MouseEvent, ReactNode } from 'react'
 import { introductionStop, journeyStop } from './path'
 import { useMotion } from './motion'
 import { Approach, JourneyContinuation } from './Chapters'
+import Exhibition from './Exhibition'
 import './styles.css'
 
 const Sculpture = lazy(() => import('./Sculpture'))
@@ -119,6 +120,7 @@ export default function App() {
           <a href="#arrival" onClick={focusChapter}>Introduction</a>
           <a href="#beginnings" onClick={focusChapter}>Journey</a>
           <a href="#approach" onClick={focusChapter}>Approach</a>
+          <a href="#work" onClick={focusChapter}>Work</a>
           <a href="https://github.com/farhanisthis">GitHub</a>
         </nav>
       </header>
@@ -177,6 +179,7 @@ export default function App() {
       </div>
       <JourneyContinuation animated={animated} />
       <Approach animated={animated} />
+      <Exhibition animated={animated} />
       </main>
     </div>
   )

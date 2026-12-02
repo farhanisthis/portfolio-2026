@@ -75,3 +75,8 @@ Update after each milestone: implemented work, changed files, preview URL/proces
 
 - The user provisionally approved the technical baseline at abcca0e. The browser showed the added 2025 and 2026 milestones and the approach facets at their direct anchors. Page Up and Page Down moved between the compositions. Preview remained on port 5173. Typecheck and production build passed.
 - Increased the initial density and contrast of the GPU particles without changing the timing, sampled destinations, or readiness fallback. Review the cold entrance again during the unified pass.
+
+## Project exhibition
+
+- Added an articulated exhibition panel and six keyboard-selectable project entries. Source observations and reported personal context remain distinct. Captured the local ClipMe frontend at its audited revision and the public landing views of AttendEase and Spotify Clone.
+- Chromium displayed the work anchor and the selected AttendEase screenshot. Arrow Down selected the next project and moved visible focus with the selected tab. No public portfolio deployment was made.

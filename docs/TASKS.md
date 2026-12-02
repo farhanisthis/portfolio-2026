@@ -18,7 +18,7 @@
 - [x] Record separate cold entrance and full forward/reverse movement
 - [x] Obtain provisional technical approval for the complete portfolio
 - [x] Complete journey and build mindset
-- [ ] Build the evidence-led project exhibition
+- [x] Build the evidence-led project exhibition
 - [ ] Build skills, future, résumé and contact
 - [ ] Unify the portfolio's artistic direction
 - [ ] Establish a distinctive sculptural identity

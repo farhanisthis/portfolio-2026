@@ -22,3 +22,9 @@ All six repositories were accessible. The observations below describe checked-in
 | Netflix-Clone-Project | `fb7aa766cf8ad0045f446eab411f428a79029f23` | `index.html` includes video elements and the tree contains a stylesheet. The first-pass evidence is for a static UI practice project. |
 | Spotify-Clone | `572a9014e883f7241246e8bae83f23acb832f766` | `index.html` and `script.js` are present. The script contains audio handling and the tree includes local audio files. |
 | recomp | `b2d4825cb9c014b3d30bc33f14689f16bf25dab1` | `frontend/package.json` lists Expo and React. The checked-in app includes food and workout tabs. A `backend/` tree is present. |
+
+## Project screenshot verification
+
+- ClipMe. Captured the public-facing landing interface from a local Vite render of the audited frontend revision. The bookmarked public domain did not resolve. No room or backend operation was exercised.
+- AttendEase and Spotify Clone. Viewed the public deployment landing pages and captured the actual browser viewport. No sign-in or audio workflow was exercised.
+- SmartCollege, Netflix Clone and recomp. Source evidence only in the exhibition. Chrome blocked navigation to the Netflix deployment. No screenshot from that deployment is included.

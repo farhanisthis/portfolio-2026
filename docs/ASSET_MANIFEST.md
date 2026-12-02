@@ -38,3 +38,7 @@ The entrance samples glyph pixels from the existing DOM typography and barycentr
 ## Current procedural geometry
 
 `src/ribbonGeometry.ts` generates two indexed ribbon surfaces. The entrance samples their live triangles and the rendered HTML glyph layout. Lighting and reflection maps are generated locally. The recordings and screenshot sheets are local review artifacts.
+
+## Project exhibition evidence
+
+The three WebP files in public/projects are cropped browser captures of ClipMe, AttendEase and Spotify Clone. See PROJECT_AUDIT.md for origin and verification limits.
