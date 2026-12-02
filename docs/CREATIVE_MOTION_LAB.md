@@ -22,3 +22,33 @@ All four studies use the same real typography and evidence. The sequence holds a
 - Active Theory’s environment-driven portfolio informed the use of camera passages between distinct visual arrangements. [Webby Awards interview with Active Theory](https://www.webbyawards.com/crafted-with-code/active-theory/)
 
 The lab uses original procedural geometry and the existing repository’s audited ClipMe capture. Reference sites supply design principles. Their visuals, assets, and code are absent from the lab.
+
+## Study E · Living Geometry
+
+The fifth study starts from the curved layering of A and the corresponding GPU targets of B. C contributes the idea of negative spaces as usable passages. The earlier studies and the portfolio remain available at their existing routes. Commit `47ca21c` is the baseline. Review Study E at `/lab?study=E`.
+
+| Beat | Information and reason for movement | Geometry and HTML at rest | Continuation |
+|---|---|---|---|
+| Formation | Quietly scattered material finds the identity. Glyphs and surfaces give the particles specific destinations before the first reading hold. | Shaped points resolve into the actual name and introduction. Rounded lobes converge outside the text bounds to hold an open reading space. | The outer layers release along their sweep while a small part of the assembly carries forward in solid form. |
+| Transformation | Material advances along a backbone in chronological order. The camera tracks into the turn. | One continuous spine traces two levels on wide screens and follows five stacked descriptions on narrow screens. Local deposition opens each milestone without covering its copy. | The path gathers into a three-lobed particle crossing before redistributing into three banks. |
+| Organization | A compact convergence separates into three reading recesses, expressing how a problem becomes manageable. | Rounded saddle-like forms cradling Understand, Break down and Solve give each step its own space. | The recesses release their outer surfaces toward the exhibition. |
+| Exhibition | Material gathers into a sill as the ClipMe capture opens. | The sculpture stays underneath the audited image. ClipMe keeps its source aspect ratio, caption and source action. | The sill's outer surfaces release and flow toward the open end. |
+| Resolution | The open shape carries the already revealed work forward into an unfinished form. | The exposed outer sweep extends past the exhibit while the capture remains readable. The user can inspect the camera or replay any beat. | Deterministic scrubbing returns through the same material paths. |
+
+Desktop and narrow screens use the same phase model with stage-specific placement for legible reading holds. Camera position, formation, clipping and lighting derive from timeline position. The lab controls expose the experiment for review. The opening itself contains no loading UI.
+
+The main surface and its nested layers leave the identity opening to the right. The same six parameter domains form each scene. Five sheets exchange material with GPU points, and the solid backbone keeps its vertex correspondence while changing shape. The point shader and solid cut use the same release and deposition thresholds. The first phase also samples the current HTML typography using the loaded font and the identity camera. Autoplay includes reading pauses and runs about 27 seconds. Reduced-motion playback uses direct reading stops. The HTML phase controls remain available if WebGL is unavailable.
+
+The browser ChatGPT critique used actual lab renders of the settled poses and selected transitions. The first round focused the opening, linked the chronology, and quieted the ClipMe exhibit. The second round identified late milestone legibility as the remaining composition problem. The recordings accompany the stills for reviewing motion.
+
+### Local performance comparison
+
+Chromium at 1280 × 900 with SwiftShader and 151 warmed scrub samples per study. Input work is synchronous time spent dispatching the scrub event, updating the scene and submitting the render. The frame interval measures browser callback cadence. Neither metric isolates GPU frame time.
+
+| Study | Mean frame interval | Mean sync input | p95 sync input | Settled organization |
+|---|---:|---:|---:|---|
+| A | 16.66 ms | 3.46 ms | 4.60 ms | 5,400 triangles |
+| B | 16.67 ms | 1.37 ms | 2.00 ms | 10,500 points |
+| E | 16.67 ms | 2.59 ms | 4.00 ms | 20,736 triangles |
+
+E submitted 3,456 triangles and 10,300 points at the sampled midpoint between the journey and organization. This comparison covers one local software-rendered configuration. Safari and physical-device performance remain unmeasured.

@@ -73,3 +73,7 @@ The technical foundation at 375127a was provisionally approved and preserved by 
 ## Creative Motion Lab scope
 
 The user provisionally approved the functional baseline at 045174b and withheld artistic approval. The isolated /lab studies are review experiments. Keep experimental geometry and controls out of the production build. Integrate a study only after the user explicitly selects and approves it.
+
+## Living Geometry direction
+
+The user selected a hybrid of A's parametric surfaces and B's particle correspondence as a fifth experiment. Preserve 47ca21c as the four-study baseline. Keep E on the lab route and reserve integration for explicit visual approval. Camera, solid-to-particle handoffs and semantic HTML reveals use one reversible phase model. A solid backbone links the successive forms. The wide journey routes around dedicated text areas, and the narrow version follows the milestones down the page.

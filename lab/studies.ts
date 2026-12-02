@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js'
 
-export type StudyId = 'A' | 'B' | 'C' | 'D'
+export type StudyId = 'A' | 'B' | 'C' | 'D' | 'E'
 export type Theme = 'dark' | 'ivory'
 export const stops = [0, .25, .5, .75, 1]
 export const phaseNames = ['Sculpture', 'Identity', 'Three steps', 'Project', 'Final hold']
@@ -21,6 +21,7 @@ export function sequence(progress: number) {
 export type Study = {
   root: THREE.Group
   update: (progress: number) => void
+  layout?: (host: HTMLElement, lockup: HTMLElement, camera: THREE.Camera) => void
   theme: (theme: Theme) => void
   dispose: () => void
 }

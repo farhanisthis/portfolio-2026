@@ -5,12 +5,20 @@ import { projects } from '../src/projects'
 import { phaseNames, smooth, stops } from './studies'
 import type { StudyId, Theme } from './studies'
 import { createViewport } from './viewport'
+import { livingPhases, livingStops, livingTime, localReveal, playbackProgress, playbackTime } from './livingTimeline'
 
 const stage = document.querySelector<HTMLElement>('#stage')!
 const host = document.querySelector<HTMLElement>('#canvas-host')!
 const chapters = document.querySelectorAll<HTMLElement>('[data-content]')
 const studies = document.querySelectorAll<HTMLButtonElement>('[data-study]')
+const standard = document.querySelector<HTMLElement>('#standard-sequence')!
+const living = document.querySelector<HTMLElement>('#living-sequence')!
 const jumps = document.querySelectorAll<HTMLButtonElement>('[data-stop]')
+const livingLockup = document.querySelector<HTMLElement>('[data-living="1"]')!
+const journey = document.querySelector<HTMLElement>('[data-living="2"]')!
+const milestones = journey.querySelectorAll('li')
+const exhibit = document.querySelector<HTMLElement>('.exhibit')!
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 const play = document.querySelector<HTMLButtonElement>('#play')!
 const replay = document.querySelector<HTMLButtonElement>('#replay')!
 const scrub = document.querySelector<HTMLInputElement>('#progress')!
@@ -32,7 +40,7 @@ document.querySelector<HTMLAnchorElement>('#project-source')!.href = clipme.repo
 
 const query = new URLSearchParams(location.search)
 const requested = query.get('study')
-let active: StudyId = requested === 'B' || requested === 'C' || requested === 'D' ? requested : 'A'
+let active: StudyId = requested === 'B' || requested === 'C' || requested === 'D' || requested === 'E' ? requested : 'A'
 let theme: Theme = query.get('theme') === 'ivory' ? 'ivory' : 'dark'
 let progress = 0
 let frame = 0
@@ -41,21 +49,41 @@ let viewport: ReturnType<typeof createViewport> | undefined
 let lastPhase = -1
 
 function render() {
-  const phase = Math.min(4, Math.round(progress * 4))
+  const isLiving = active === 'E'
+  const phase = isLiving ? livingTime(progress).hold : Math.min(4, Math.round(progress * 4))
   if (phase !== lastPhase) {
     stage.dataset.phase = String(phase)
-    phaseLabel.textContent = phaseNames[phase]
-    chapters.forEach(chapter => { chapter.hidden = Number(chapter.dataset.content) !== Math.min(3, phase) })
-    jumps.forEach((button, index) => button.toggleAttribute('aria-current', index === phase))
+    phaseLabel.textContent = (isLiving ? livingPhases : phaseNames)[phase]
+    chapters.forEach(chapter => {
+      const key = Number(chapter.dataset.content)
+      chapter.hidden = isLiving ? !(key === 2 && phase === 3 || key === 3 && phase >= 4) : key !== Math.min(3, phase)
+    })
+    livingLockup.hidden = !isLiving || phase !== 1
+    journey.hidden = !isLiving || phase !== 2
+    const controls = isLiving ? living : standard
+    controls.querySelectorAll('button').forEach((button, index) => {
+      if (index === phase) button.setAttribute('aria-current', 'step')
+      else button.removeAttribute('aria-current')
+    })
     lastPhase = phase
   }
-  const open = viewport ? progress >= .75 ? 1 : phase === 0 ? 0
+  const open = viewport ? isLiving ? livingReveal(phase) : progress >= .75 ? 1 : phase === 0 ? 0
     : smooth(.13, .245, 0.25 - Math.abs(progress - stops[phase])) : 1
   stage.style.setProperty('--reveal', open.toFixed(3))
+  if (isLiving) {
+    stage.dataset.layout = host.clientWidth < 660 ? 'narrow' : 'wide'
+    milestones.forEach((item, index) => item.style.setProperty('--bay-open', viewport ? String(localReveal(progress, 2, index)) : '1'))
+    exhibit.inert = open < .28
+  }
   scrub.value = String(Math.round(progress * 1000))
   count.value = `${Math.round(progress * 100)}%`
   const value = viewport?.draw(progress, Number(orbit.value))
   if (!panel.hidden) cameraPosition.value = value || 'No WebGL camera'
+}
+
+function livingReveal(phase: number) {
+  if (phase >= 4) return smooth(.69, .985, progress * 5 - 3)
+  return localReveal(progress, phase)
 }
 
 function pause() {
@@ -73,12 +101,15 @@ function seek(value: number) {
 function run(reset: boolean) {
   pause()
   if (reset || progress === 1) progress = 0
+  if (active === 'E' && reducedMotion.matches) {
+    seek(reset ? livingStops[1] : livingStops.find(stop => stop > progress) ?? livingStops[1])
+    return
+  }
   playing = true
   play.textContent = 'Ⅱ Pause'
-  const duration = 15500
-  const start = performance.now() - progress * duration
+  const start = performance.now() - (active === 'E' ? playbackTime(progress) : progress * 15500)
   function tick(now: number) {
-    progress = Math.min(1, (now - start) / duration)
+    progress = active === 'E' ? playbackProgress(now - start) : Math.min(1, (now - start) / 15500)
     render()
     if (progress < 1) frame = requestAnimationFrame(tick)
     else pause()
@@ -95,12 +126,16 @@ function address() {
 function select(id: StudyId) {
   active = id
   stage.dataset.study = id
+  standard.hidden = id === 'E'
+  living.hidden = id !== 'E'
+  lastPhase = -1
+  exhibit.inert = false
   studies.forEach(button => {
     button.setAttribute('aria-pressed', String(button.dataset.study === active))
     if (button.dataset.study === active) studyLabel.textContent = button.textContent?.trim() ?? ''
   })
   viewport?.select(id)
-  seek(0)
+  seek(id === 'E' && reducedMotion.matches ? .2 : 0)
 }
 
 function lighting() {
@@ -143,6 +178,7 @@ function unavailable() {
   viewport?.dispose()
   viewport = undefined
   fallback.hidden = false
+  if (active === 'E' && progress === 0) progress = livingStops[1]
   render()
 }
 

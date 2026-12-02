@@ -19,6 +19,7 @@
         <button type="button" data-study="B"><b>B</b> Particle intelligence</button>
         <button type="button" data-study="C"><b>C</b> Mathematical surfaces</button>
         <button type="button" data-study="D"><b>D</b> Computational origami</button>
+        <button type="button" data-study="E"><b>E</b> Living Geometry</button>
       </nav>
       <main>
         <div class="stage" id="stage" data-phase="0">
@@ -30,6 +31,20 @@
           <section class="lockup" data-content="1" aria-labelledby="identity-title" hidden>
             <h2 id="identity-title">Farhan Ali<span>.</span></h2>
             <p>A developer in the making.</p>
+          </section>
+          <section class="lockup living-lockup" data-living="1" aria-labelledby="living-name" hidden>
+            <h2 id="living-name" data-glyph>Farhan Ali</h2>
+            <p data-glyph>A developer in the making.</p>
+            <p data-glyph>Computer applications graduate in New Delhi.</p>
+          </section>
+          <section class="living-journey" data-living="2" aria-label="Learning journey" hidden>
+            <ol>
+              <li><time datetime="2021">2021</time><h2>Started with Python</h2><p>I began learning Python in school.</p></li>
+              <li><time datetime="2023">2023</time><h2>Started my BCA</h2><p>During my degree, I became interested in web development.</p></li>
+              <li><time datetime="2024">2024</time><h2>Began building for the web</h2><p>I learned HTML, CSS, JavaScript and React, and built Netflix and Spotify clones for practice.</p></li>
+              <li><time datetime="2025">2025</time><h2>Explored data science</h2><p>I started exploring data science and other areas of technology alongside web development.</p></li>
+              <li><time datetime="2026">2026</time><h2>Graduated and explored AI-assisted development</h2><p>I completed my BCA at Guru Gobind Singh Indraprastha University in July and began exploring how AI tools fit into my development work.</p></li>
+            </ol>
           </section>
           <ol class="stations" data-content="2" hidden>
             <li><span>01</span><strong>Understand the cause</strong><p>Ask why the problem occurs.</p></li>
@@ -64,12 +79,20 @@
           <label class="scrub">Progress <input type="range" id="progress" min="0" max="1000" value="0" /><output id="percent">0%</output></label>
           <button id="inspect" type="button" aria-expanded="false" aria-controls="camera-panel">Inspect camera</button>
         </div>
-        <nav class="phase-buttons" aria-label="Sequence">
+        <nav class="phase-buttons" id="standard-sequence" aria-label="Sequence">
           <button type="button" data-stop="0">Sculpture</button>
           <button type="button" data-stop=".25">Identity</button>
           <button type="button" data-stop=".5">Three steps</button>
           <button type="button" data-stop=".75">Project</button>
           <button type="button" data-stop="1">Final hold</button>
+        </nav>
+        <nav class="phase-buttons" id="living-sequence" aria-label="Living Geometry sequence" hidden>
+          <button type="button" data-stop="0">Scatter</button>
+          <button type="button" data-stop=".2">Formation</button>
+          <button type="button" data-stop=".4">Transformation</button>
+          <button type="button" data-stop=".6">Organization</button>
+          <button type="button" data-stop=".8">Exhibition</button>
+          <button type="button" data-stop="1">Resolution</button>
         </nav>
       </main>
     </div>

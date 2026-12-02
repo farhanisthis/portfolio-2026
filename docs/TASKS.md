@@ -42,4 +42,6 @@
 
 - [x] Preserve the functional baseline and build four isolated Creative Motion Lab studies
 - [x] Record and compare all four interactive studies
+- [x] Build Study E Living Geometry as an isolated fifth experiment
+- [x] Use review feedback to refine the opening, reading spaces and exhibit
 - [ ] Obtain explicit selection and artistic approval before portfolio integration
