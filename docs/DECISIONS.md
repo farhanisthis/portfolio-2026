@@ -6,3 +6,10 @@ portfolio-2026 private repo; main/develop; Vite/React/TypeScript/R3F/GSAP; palet
 ## Pending
 Contact verification, résumé, project audit, authentic screenshots, domain, final choreography and visual approval.
 For new decisions record date, status, rationale, alternatives and approval.
+
+## 2 December 2026
+
+- Verified environment and repository. The approved private repository name was available and GitHub CLI authenticated as the owner. `main` holds the supplied documentation and typed Vite foundation. `develop` holds the prototype for review. Repository-local commits use the account’s GitHub noreply identity because the configured local email is unverified.
+- Proposed visual direction. Three chapters reuse one seven-ring sculpture to isolate depth travel, vertical assembly, and separation and reassembly. A shared sculpture was chosen over separate scene models for this motion study. Art direction and timing are pending visual approval.
+- Implemented local fallback. Touch-width and short viewports, reduced-motion requests, and WebGL failure use the same HTML with CSS sculptures. A simplified mobile WebGL scene remains an option for the later mobile milestone.
+- Implemented split theme treatment. The 3D stage blends between light and dark while the reading surface and ink switch together to preserve contrast. Final colors and typography remain provisional.

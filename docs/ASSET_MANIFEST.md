@@ -9,3 +9,14 @@
 | Fonts/icons | Licensed libraries | Pending |
 | Résumé PDF | User-approved content | Pending |
 For every external asset record path, source URL, creator, license, attribution, file size, optimization and usage. Verify license before committing. No bulk downloads. Blender optional; inspect availability. Do not fabricate app screenshots.
+
+## Prototype assets — 2 December 2026
+
+| Asset | Source and creator | License | Path, size and use |
+|---|---|---|---|
+| Seven-ring sculpture, core and studio lights | Procedurally generated in the project | Project source | `src/Sculpture.tsx`. Extruded rings share geometry and materials. The 128px reflection environment is generated once per mount. No model or texture download. |
+| Static sculpture | Drawn in project CSS | Project source | `src/styles.css`. Used on narrow or short viewports, for reduced motion, and when WebGL is unavailable. |
+| Manrope Variable | [Manrope Project Authors](https://github.com/sharanda/manrope) via Fontsource | SIL OFL 1.1 | `@fontsource-variable/manrope`, Latin WOFF2 24,836 bytes. Used for the main typography. |
+| JetBrains Mono Variable | [JetBrains Mono Project Authors](https://github.com/JetBrains/JetBrainsMono) via Fontsource | SIL OFL 1.1 | `@fontsource-variable/jetbrains-mono`, Latin WOFF2 40,404 bytes. Used for study labels and the inspector. |
+
+Vite fingerprints the self-hosted WOFF2 subset assets. Font notices ship in `public/licenses/`. The prototype has no external image, model, project screenshot, or résumé assets.

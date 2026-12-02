@@ -1,12 +1,12 @@
 # Tasks
-- [ ] Inspect environment and authentication
-- [ ] Create new repository and preserve documentation
-- [ ] Scaffold application and start live server
-- [ ] Build procedural sculpture and scroll timeline
-- [ ] Implement depth and vertical assembly reveals
-- [ ] Implement lighting transitions and readable HTML
-- [ ] Add development inspector and fallback
-- [ ] Audit accessible projects read-only
-- [ ] Test and record results
-- [ ] Commit/push validated prototype
+- [x] Inspect environment and authentication
+- [x] Create new repository and preserve documentation
+- [x] Scaffold application and start live server
+- [x] Build procedural sculpture and scroll timeline
+- [x] Implement depth and vertical assembly reveals
+- [x] Implement lighting transitions and readable HTML
+- [x] Add development inspector and fallback
+- [x] Audit accessible projects read-only
+- [x] Test and record prototype results
+- [x] Commit/push validated prototype
 - [ ] Obtain user visual approval before phase 2

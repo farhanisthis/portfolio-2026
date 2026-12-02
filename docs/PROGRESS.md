@@ -2,3 +2,15 @@
 Initial state: documentation prepared; no application code, repository creation, local server, asset acquisition, source audit or testing completed by this kit.
 Current milestone: foundation and prototype pending.
 Update after each milestone: implemented work, changed files, preview URL/process status, tests and evidence, performance, blockers, commit/push status, next review.
+
+## 2 December 2026 — Foundation and motion prototype
+
+- Created private `farhanisthis/portfolio-2026`. The supplied specifications were committed before scaffolding. `main` contains the foundation, and `develop` is the review branch.
+- Implemented the semantic chapters in `src/App.tsx`, procedural geometry and lighting in `src/Sculpture.tsx`, and a single reversible GSAP track in `src/motion.ts`. `src/styles.css` includes static sculptures for small screens, reduced motion, and WebGL failure. The development-only inspector reports scene, scroll, camera, yaw, FPS and pixel ratio.
+- Windows environment used Node.js 24.21.0, npm 12.2.0, Git 2.55.0.windows.5, and GitHub CLI 2.103.3. Dependencies include Vite 8.4.1, TypeScript 6.0.3, React 19.2.9, Three.js 0.187.0, React Three Fiber 9.8.2, Drei 10.7.9, and GSAP 3.15.1. Blender was absent from PATH and the standard install location checked. The sculpture uses procedural geometry.
+- Installed with `npm install` and committed the lockfile. Repeat installs use `npm ci`. Verified the detached `npm run dev` server on localhost port 5173 and confirmed an HTTP 200 response. Ran `npm run typecheck`, `npm run build`, and a local production preview. Inspector strings were absent from the generated production assets.
+- Inspected the Chromium preview at 1440 × 900. Verified the depth pose, dark vertical assembly, light separated pose, native forward and reverse scroll, and chapter navigation. Returning to the top restored the arrival scene and light theme. Keyboard Tab reached the skip link, and Enter focused the introduction. A fresh production link to `#approach` landed below the sticky header.
+- Inspected the 390 × 844 mobile-width layout during browser resize, with no horizontal overflow. Tested reduced motion in Chromium emulation and triggered context loss with `WEBGL_lose_context` on the local production page. Both conditions displayed the static fallback. Physical mobile touch, slow-network behavior, other browser engines, and comprehensive accessibility checks remain unverified.
+- Chromium logged a `THREE.Clock` deprecation from React Three Fiber. Vite reports a roughly 980 kB minified lazy WebGL chunk (265 kB gzip). The inspector gives a live sample. No final FPS or Core Web Vitals targets were validated.
+- Reviewed six project repositories read-only. See [the audit](PROJECT_AUDIT.md) for source evidence and verification limits. No project assets are used in the motion prototype.
+- Review gate. Please review the three motion studies, the light/dark transition, and the static layout before approving phase 2.
