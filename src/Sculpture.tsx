@@ -1,10 +1,11 @@
+// @refresh reset
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Environment, Lightformer } from '@react-three/drei'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
-import { createStructure, stationPosition } from './finGeometry'
+import { createStructure, finPosition, stationPosition } from './finGeometry'
 import { createEntranceParticles } from './entranceParticles'
-import { ease, getPose, introductionStop, mix, stations } from './path'
+import { ease, getPose, journeyDepth, mix, stations } from './path'
 import type { Pose } from './path'
 import type { Motion } from './motion'
 
@@ -24,7 +25,7 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
   const key = useRef<THREE.DirectionalLight>(null)
   const state = useRef({
     fonts: false, compiling: false, compiled: false, frame: false, finished: false, particlesReady: false,
-    start: null as number | null, skip: false, width: 0, height: 0, lastPose: -1,
+    start: null as number | null, skip: false, width: 0, height: 0, lastPose: -1, lastOpening: -1,
   })
   const canvas = useThree(({ gl }) => gl.domElement)
   const invalidate = useThree((state) => state.invalidate)
@@ -65,34 +66,67 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
 
   useFrame(({ camera, size, scene, gl }) => {
     const stage = motion.stage.current
-    const track = motion.track.current
-    if (!stage || !track || !fins.current || !rails.current || !shadow.current || !key.current) return
+    if (!stage || !fins.current || !rails.current || !shadow.current || !key.current) return
     const gate = state.current
     const canEnter = () => !location.hash && window.scrollY <= 2
 
     function project(pose: Pose, retreat = 0) {
-      if (gate.lastPose !== pose.progress) {
+      if (gate.lastPose !== pose.progress || gate.lastOpening !== pose.opening) {
         model.update(pose)
         gate.lastPose = pose.progress
+        gate.lastOpening = pose.opening
       }
-      const fit = Math.max(1, 1.4 / (size.width / size.height))
-      const inspection = Math.sin(Math.PI * pose.advance) * 0.84
+      const fit = Math.max(1, mix(1.4, 1.64, pose.arrival) / (size.width / size.height))
+      const sidestep = Math.sin(Math.PI * pose.travel) * 0.87
+      const fitWindow = 1 - ease(0.13, 0.37, pose.progress) + ease(0.51, 0.66, pose.progress)
+      const approachZ = mix(mix(10.1, 11.55, pose.opening), journeyDepth + 11.55, pose.travel)
+      const cameraZ = approachZ + (fit - 1) * 11.45 * fitWindow + pose.arrival * 1.75 + retreat
       camera.position.set(
-        mix(0.56, -0.06, pose.opening) + inspection,
-        mix(0.55, 0.03, pose.opening) + 0.58 * pose.path,
-        (mix(mix(10.1, 11.55, pose.opening), 13.55, pose.path) - inspection * 0.82) * fit + retreat,
+        mix(0.56, -0.06, pose.opening) + sidestep + 0.16 * pose.arrival,
+        mix(0.55, 0.03, pose.opening) + 0.22 * pose.passage + 0.57 * pose.arrival,
+        cameraZ,
       )
-      camera.lookAt(mix(0, 0.23, pose.path), 0.07 - 0.18 * pose.path, -0.16)
+      camera.lookAt(sidestep * 0.27 + 0.2 * pose.arrival, 0.07 - 0.26 * pose.arrival, cameraZ - 11.71)
       camera.updateMatrixWorld()
-      screenPoint.set(0, pose.identityDeparture * 6.85, 0).project(camera)
-      stage!.style.setProperty('--identity-y', `${(0.5 - screenPoint.y / 2) * 100}%`)
-      stage!.style.setProperty('--atmosphere', String(pose.path))
-      fins.current!.roughness = mix(0.34, 0.47, pose.path)
-      key.current!.color.setRGB(1, mix(0.88, 0.95, pose.path), mix(0.74, 0.88, pose.path))
+      const identityOpacity = ease(5.7, 10.7, approachZ)
+      if (identityOpacity > 0) {
+        screenPoint.set(0, 0, 0).project(camera)
+        stage!.style.setProperty('--identity-y', `${(0.5 - screenPoint.y / 2) * 100}%`)
+      }
+      stage!.style.setProperty('--identity-distance', String(identityOpacity))
+      stage!.style.setProperty('--atmosphere', String(pose.atmosphere))
+      fins.current!.roughness = mix(0.35, 0.56, pose.atmosphere)
+      fins.current!.metalness = mix(0.77, 0.30, pose.atmosphere)
+      rails.current!.metalness = mix(0.81, 0.39, pose.atmosphere)
+      key.current!.color.setRGB(1, mix(0.88, 0.97, pose.atmosphere), mix(0.74, 0.89, pose.atmosphere))
+      key.current!.target.position.z = journeyDepth * pose.arrival
+      key.current!.position.z = 4 + journeyDepth * pose.arrival
+      key.current!.target.updateMatrixWorld()
+      stationPosition(0.117, pose, screenPoint)
+      screenPoint.x -= 1.23
+      screenPoint.y += 2.28
+      screenPoint.project(camera)
+      stage!.style.setProperty('--journey-x', `${(0.5 + screenPoint.x / 2) * 100}%`)
+      stage!.style.setProperty('--journey-y', `${(0.5 - screenPoint.y / 2) * 100}%`)
       stations.forEach((u, index) => {
-        stationPosition(u, pose, screenPoint).project(camera)
-        stage!.style.setProperty(`--station-${index}-x`, `${(0.5 + screenPoint.x / 2) * 100}%`)
-        stage!.style.setProperty(`--station-${index}-y`, `${(0.5 - screenPoint.y / 2) * 100}%`)
+        // Anchor each label to the visible crown of its gold fin. Neighboring
+        // fins can rise into the bay, so their projected tops set its clearance.
+        let crownX = 0
+        let crownY = -Infinity
+        let bayY = -Infinity
+        for (const offset of [-0.047, -0.023, 0, 0.023, 0.047]) {
+          for (const side of [-0.98, -0.66, -0.32, 0, 0.32, 0.66, 0.98]) {
+            finPosition(u + offset, side, pose, screenPoint).project(camera)
+            bayY = Math.max(bayY, screenPoint.y)
+            if (offset === 0 && screenPoint.y > crownY) {
+              crownX = screenPoint.x
+              crownY = screenPoint.y
+            }
+          }
+        }
+        stage!.style.setProperty(`--station-${index}-x`, `${(0.5 + crownX / 2) * 100}%`)
+        stage!.style.setProperty(`--station-${index}-y`, `${(0.5 - bayY / 2) * 100}%`)
+        stage!.style.setProperty(`--station-${index}-leader`, `${Math.max(0, (bayY - crownY) * size.height / 2)}px`)
       })
     }
 
@@ -102,9 +136,8 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
       shadow.current!.opacity = opacity * 0.21
     }
 
-    function finish(jump: boolean) {
+    function finish() {
       gate.finished = true
-      if (jump) window.scrollTo(0, introductionStop * (track!.clientHeight - stage!.clientHeight))
       motion.synchronize.current?.()
       project(motion.pose.current)
       solid(1)
@@ -131,10 +164,10 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
       gate.height = size.height
       try {
         if (canEnter()) {
-          project(getPose(introductionStop))
+          project(getPose(0))
           particles.initialize(stage, camera, [model.fins, model.rails])
           gate.particlesReady = true
-          project(getPose(0), 1.3)
+          project(getPose(0, 0), 1.3)
           particles.update(0, gl.getPixelRatio())
         }
         const compilation = gl.compileAsync ? gl.compileAsync(scene, camera) : Promise.resolve(gl.compile(scene, camera))
@@ -150,11 +183,11 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
     }
     if (!gate.compiled || !gate.frame) return
     if (!canEnter() || !gate.particlesReady) {
-      finish(false)
+      finish()
       return
     }
     if (gate.skip || size.width !== gate.width || size.height !== gate.height) {
-      finish(true)
+      finish()
       return
     }
     const now = performance.now()
@@ -165,11 +198,11 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
     }
     const time = Math.min(1, (now - gate.start) / 1800)
     const advance = ease(0.29, 0.9, time)
-    project(getPose(introductionStop * advance), (1 - ease(0, 0.66, time)) * 1.3)
+    project(getPose(0, advance), (1 - ease(0, 0.66, time)) * 1.3)
     solid(ease(0.45, 0.9, time))
     particles.update(time, gl.getPixelRatio())
     stage.style.setProperty('--intro-alpha', String(ease(0.78, 0.985, time)))
-    if (time === 1) finish(true)
+    if (time === 1) finish()
     else invalidate()
   })
 

@@ -150,6 +150,7 @@ export default function App() {
                 <article key={year} className={`station station--${index}`} aria-labelledby={`milestone-${year}`} style={{
                   '--x': `var(--station-${index}-x, 50%)`,
                   '--y': `var(--station-${index}-y, 60%)`,
+                  '--leader': `var(--station-${index}-leader, 0px)`,
                 } as CSSProperties}>
                   <time dateTime={year}>{year}</time>
                   <h3 id={`milestone-${year}`}>{title}</h3>

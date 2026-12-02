@@ -18,4 +18,4 @@ npm run typecheck
 npm run build
 ```
 
-The development server prints [http://localhost:5173/](http://localhost:5173/) and uses HMR. Keep its terminal running while you review the prototype. Phase 1 lives on `develop`. A visit at the top converges from points into the introduction, then hands off to the path on the same stage. Scroll backward to revisit the compact form. Introduction and Journey jump to the reading holds, and reloading a scrolled page restores its position. See [the progress log](docs/PROGRESS.md) for checks and limitations.
+The development server prints [http://localhost:5173/](http://localhost:5173/) and uses HMR. Phase 1 lives on `develop`. A visit at the top converges from points into a readable introduction at 0% scroll. Scroll forward to travel through the fin passage and into the ivory learning path, or reverse to return to the introduction. The compact form appears during the automatic entrance. Introduction and Journey jump to the reading holds. Reloading a scrolled page restores its position. See [the progress log](docs/PROGRESS.md) for checks and limitations.

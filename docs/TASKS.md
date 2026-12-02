@@ -13,4 +13,5 @@
 - [x] Build and compare three full-viewport sculptural studies
 - [x] Deform the same connected fins into the milestone path and capture all six review checkpoints
 - [x] Build the particle convergence entrance and record the introduction-to-journey sequence at 10% intervals
+- [x] Rebase the introduction to zero scroll, traverse the ivory passage, and record the complete forward and reverse sequence
 - [ ] Obtain user visual approval before expanding the integrated prototype

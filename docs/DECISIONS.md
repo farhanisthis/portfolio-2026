@@ -45,3 +45,9 @@ For new decisions record date, status, rationale, alternatives and approval.
 - User direction supersedes any loading-screen concept. Use one dark stage and the same geometry for particle formation, the introductory reading hold and native scroll into the journey. No progress bar, percentage, spinner, separate branding or technical status is shown.
 - Use sampled glyphs and live fin triangles as point destinations. The 1.8-second entrance starts after real readiness and hands off at the existing introduction pose. Direct links, skip, restored scroll, reduced motion and renderer or asset failure have explicit paths.
 - Refine the same fins and reading bays rather than replacing the underlying system. Add subtle motion in camera depth and warm the atmosphere as the bays open. Later chapters remain gated on visual approval.
+
+## Introduction at zero and ivory passage — 2 December 2026
+
+- Separate the automatic compact-to-open formation from the scroll track. The handoff leaves the browser at 0% scroll with the full introduction readable.
+- Use the same persistent camera and fins for the passage. The viewpoint advances past the original aperture plane and pulls back in the warmer learning environment. The introduction recedes at its reading plane. The journey heading and milestone leaders are projected from the unfolding geometry.
+- Shape the side fins of each milestone bay outward and sample projected fin crowns for text clearance. The late journey uses warm ivory, darker typography and a softer material on the same connected fins.

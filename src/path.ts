@@ -1,8 +1,9 @@
 export const FIN_COUNT = 48
 export const stations = [7, 23, 39].map((fin) => fin / (FIN_COUNT - 1))
-export const stationReveals = [0.65, 0.745, 0.83]
-export const introductionStop = 0.365
+export const stationReveals = [0.59, 0.73, 0.85]
+export const introductionStop = 0
 export const journeyStop = 1
+export const journeyDepth = -14.3
 
 export const mix = (a: number, b: number, amount: number) => a + (b - a) * amount
 export function ease(start: number, end: number, value: number) {
@@ -10,14 +11,23 @@ export function ease(start: number, end: number, value: number) {
   return t * t * (3 - 2 * t)
 }
 
-export function getPose(progress: number) {
+export function getPose(progress: number, opening = 1) {
   return {
     progress,
-    opening: ease(0.025, 0.315, progress),
-    path: ease(0.435, 0.92, progress),
-    identityDeparture: ease(0.425, 0.58, progress),
-    advance: Math.max(0, Math.min(1, (progress - 0.54) / 0.41)),
+    opening,
+    passage: ease(0.07, 0.29, progress) * (1 - ease(0.42, 0.67, progress)),
+    travel: ease(0.10, 0.51, progress),
+    arrival: ease(0.42, 0.61, progress),
+    atmosphere: ease(0.34, 0.59, progress),
   }
+}
+
+export function uncoil(u: number, pose: Pose) {
+  return ease(0.265 + u * 0.125, 0.54 + u * 0.14, pose.progress)
+}
+
+export function readingBay(index: number, pose: Pose) {
+  return ease(stationReveals[index] - 0.15, stationReveals[index] + 0.055, pose.progress)
 }
 
 export type Pose = ReturnType<typeof getPose>

@@ -39,4 +39,14 @@ Review and capture 0%, 20%, 40%, 60%, 80% and 100% in both directions.
 | Converge and open | Name, role, first opportunity and journey link | Each point forms part of the person’s introduction or the structure carrying it | Seeded points travel to sampled glyphs or sampled triangles on the existing fins and spines. The solid aperture and text resolve over the corresponding points | The camera stops at the existing introduction reading coordinate. Native scroll takes over at that pose. Links, skip, and scroll can bypass the entrance |
 | Advance through the path | Python, BCA and the move into web development | A modest advance brings the visitor toward each learning step | Neighboring fins pivot away around each dated gold fin, creating progressively opened reading bays. The years and text remain projected from matching 3D positions | Camera motion eases into the full path and leaves all three bays in view |
 
-No visible loading interface or simulated progress. The entrance begins on genuine readiness and lasts about 1.8 seconds. The same renderer draws scatter, convergence and the scroll-controlled work. Direct chapter links and restored nonzero positions skip the entrance. Use short, controlled camera moves and a gradual shift from obsidian toward warm titanium. Stop after this existing journey.
+No visible loading interface or simulated progress. The entrance begins on genuine readiness and lasts about 1.8 seconds. The same renderer draws scatter, convergence and the scroll-controlled work. Direct chapter links and restored nonzero positions skip the entrance.
+
+## Zero-position introduction and passage
+
+The automatic formation ends on the introduction at 0% native scroll. The compact sculpture is an entrance pose, independent of the scroll track.
+
+| Movement | Information | Narrative reason | Geometry and HTML | Reading hold and continuation |
+|---|---|---|---|---|
+| Form the open introduction | Name, role and journey link | Identity precedes exploration | The existing particle targets resolve into the open fin structure and centered type before scroll begins | The complete introduction holds at native scroll zero |
+| Open and traverse the passage | The threshold between introduction and journey | The visitor moves into the structure that carries the story | As asymmetric fins turn toward depth, the viewpoint crosses their original plane. The introduction stays centered and recedes in contrast as the camera leaves its reading plane | Camera motion resolves into a warm ivory space where the opening path anchors the heading |
+| Open the reading bays | 2021, 2023 and 2024 | Chronology follows the continuous ribbon of fins | Local fins fold and separate to give each projected milestone its own reading opening. Three distinct depth levels remain attached to the two continuous spines | The final view holds all milestones and remains reversible, pending approval |
