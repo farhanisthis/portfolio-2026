@@ -160,3 +160,9 @@ Update after each milestone: implemented work, changed files, preview URL/proces
 - Built the separate `/prototype/` route from particle entrance through the opening journey, three approach steps, ClipMe, the 22 technology labels and contact. The existing portfolio is recoverable at `checkpoint/pre-reference-redesign`.
 - Chromium matched 21 forward/reverse screenshots pixel for pixel. Keyboard navigation, fresh chapter links, hard reload to 0%, skip, reduced motion, mobile layout and simulated context loss passed. The production build passed and excluded the prototype route.
 - In a 240-frame software-rendered Chromium run at 1440 × 900, p95 browser callback interval was 16.8 ms and p95 CPU update plus renderer submission was 9.8 ms. These values characterize this test, with hardware GPU timing, Safari and physical devices still unverified.
+
+## Peel master sculpture review
+
+- Audited the previous geometry and sampled the original motion reference at four frames per second. Built one baked mesh from an authored periodic cubic lattice. The mesh has 14,336 vertices and 28,672 triangles. The baker verified positive signed volume, two incident faces per edge and agreement between face and vertex normals.
+- Captured 27 full-resolution views covering both studio setups, front, rear, side, three-quarter and two close-ups. The diagnostic sets include neutral clay, a sampled quad lattice and view-space normals. The clay and optical 360° recordings both decoded. Verified keyboard controls and the 390 px review layout in Chromium. The build excluded the review route.
+- Neither the scrolling prototype nor the existing portfolio imports the master. Geometry, material and inspection evidence are pending owner approval. See [the master review notes](MASTER_SCULPTURE.md).

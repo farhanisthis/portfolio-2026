@@ -53,3 +53,7 @@
 - [x] Preserve the Living Water baseline and analyze the supplied motion reference
 - [x] Build the continuous reference-driven prototype from entrance to closing
 - [ ] Obtain owner approval before turning the slice into the complete portfolio
+
+- [x] Audit the rejected geometry and build one isolated master sculpture
+- [x] Capture neutral clay, optical, wireframe and normal views, and slow rotations
+- [ ] Obtain visual approval of the master sculpture before authoring transformations

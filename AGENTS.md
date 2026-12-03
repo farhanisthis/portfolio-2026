@@ -21,3 +21,5 @@ Use one persistent asset, camera and native-scroll coordinate from the particle 
 ## Reference-driven prototype
 
 For the separate `/prototype/` route, follow [the reference analysis and storyboard](docs/REFERENCE_REDESIGN.md). The owner approved the supplied clip as the primary visual reference for this route. Keep one visible entity throughout, using persistent internal surfaces where needed. Scroll controls their actual deformation and the corresponding HTML boundaries. Inspect intermediate compositions in both directions. The prototype covers the whole sequence with two journey milestones and ClipMe. Expanding the content or replacing the existing portfolio requires explicit owner approval.
+
+The current approval gate is the isolated master sculpture. Follow [the master-asset audit and review](docs/MASTER_SCULPTURE.md). Defer new sculpture transformations and portfolio integration until the owner approves the static form, clay, material and inspection evidence.

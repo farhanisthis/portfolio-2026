@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Peel — Master sculpture review</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23c8c2f1' stroke-width='4'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <main class="review">
+    <header>
+      <p>Master sculpture review</p>
+      <h1>Peel</h1>
+    </header>
+    <figure class="viewport">
+      <canvas id="sculpture" aria-label="Interactive render of the Peel master sculpture"></canvas>
+      <figcaption id="pose" aria-live="polite"></figcaption>
+    </figure>
+    <aside class="controls" aria-label="Sculpture inspection">
+      <fieldset><legend>Surface</legend>
+        <button data-mode="optical" type="button">Optical</button>
+        <button data-mode="clay" type="button">Clay</button>
+        <button data-mode="wire" type="button">Wireframe</button>
+        <button data-mode="normals" type="button">Normals</button>
+      </fieldset>
+      <fieldset><legend>View</legend>
+        <button data-view="front" type="button">Front</button>
+        <button data-view="side" type="button">Side</button>
+        <button data-view="rear" type="button">Rear</button>
+        <button data-view="quarter" type="button">Three-quarter</button>
+        <button data-view="close" type="button">Lower detail</button>
+        <button data-view="upper" type="button">Upper detail</button>
+      </fieldset>
+      <fieldset><legend>Studio</legend>
+        <button data-studio="neutral" type="button">Neutral light</button>
+        <button data-studio="split" type="button">Split light</button>
+      </fieldset>
+      <button class="play" id="orbit" type="button" aria-pressed="false">Play 360° inspection</button>
+    </aside>
+    <p id="failure" hidden>The interactive render is unavailable in this browser.</p>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

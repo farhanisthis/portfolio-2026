@@ -23,6 +23,8 @@ The development server prints [http://localhost:5173/](http://localhost:5173/) a
 
 ## Development-only lab
 
+Open the [Peel master sculpture review](http://localhost:5173/sculpture-review/) to inspect the same mesh in clay, optical, wireframe and normal modes. The [audit and asset notes](docs/MASTER_SCULPTURE.md) document its construction and approval gate.
+
 The [reference-driven portfolio prototype](http://localhost:5173/prototype/) is a separate review route. See the [reference analysis and storyboard](docs/REFERENCE_REDESIGN.md).
 
 Open [Creative Motion Lab](http://localhost:5173/lab) with the Vite dev server running. The four studies use the same identity, three problem-solving steps, and audited ClipMe screenshot for comparison. Use the playback controls or choose a phase to compare the reading holds. See [the choreography and references](docs/CREATIVE_MOTION_LAB.md).
