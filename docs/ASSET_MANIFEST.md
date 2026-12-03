@@ -42,3 +42,6 @@ The entrance samples glyph pixels from the existing DOM typography and barycentr
 ## Project exhibition evidence
 
 The three WebP files in public/projects are cropped browser captures of ClipMe, AttendEase and Spotify Clone. See PROJECT_AUDIT.md for origin and verification limits.
+# Technology icons
+
+The skills lists use local SVG marks from [Devicon 2.18.0](https://github.com/devicons/devicon/tree/v2.18.0). The accompanying MIT license is stored in `public/icons/skills/LICENSE-devicon.txt`. The portfolio uses its own simple symbols for SQL, REST APIs, JWT, deployment and hosting, WebSockets and data science. HTML text provides each skill name.

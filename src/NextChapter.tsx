@@ -1,4 +1,5 @@
 import { Chapter } from './Chapters'
+import { SkillIcon } from './SkillIcon'
 import { githubProfile, linkedInProfile, skills } from './profile'
 
 export function Learning({ animated }: { animated: boolean }) {
@@ -6,10 +7,14 @@ export function Learning({ animated }: { animated: boolean }) {
     <Chapter id="learning" label="Skills and ongoing learning" title="What I’m learning" animated={animated}>
       <p className="learning__intro">These levels reflect how comfortable I am using each technology today.</p>
       <div className="skill-network">
-        {skills.map(({ label, tools }) => (
+        {skills.map(({ label, tools }, group) => (
           <section className="skill-group" key={label} aria-labelledby={`skill-${label}`}>
             <h3 id={`skill-${label}`}>{label}</h3>
-            <ul>{tools.map(tool => <li key={tool}>{tool}</li>)}</ul>
+            <ul>{tools.map(tool => (
+              <li key={tool}><span className="skill-token" data-skill-token={group}>
+                <SkillIcon tool={tool} /><span>{tool}</span>
+              </span></li>
+            ))}</ul>
           </section>
         ))}
       </div>

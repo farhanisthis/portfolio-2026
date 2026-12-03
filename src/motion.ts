@@ -2,8 +2,8 @@ import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ease, getPose, stationReveals, uncoil } from './path'
-import { chapterAt, lastBeat, projectAt, projectStops } from './story'
-import { storyShape } from './storyTiming'
+import { chapterAt, lastBeat, projectAt } from './story'
+import { exhibitOpening, storyShape } from './storyTiming'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -49,10 +49,8 @@ export function useMotion(animated: boolean, selectProject: (index: number) => v
         surface.style.setProperty(`--skill-${index}`, String(ease(.23 + index * .13, .66 + index * .13, shape.modules) * skills))
       }
       const project = projectAt(beat)
-      const distance = Math.abs(beat - projectStops[project])
-      const projectReveal = beat > projectStops.at(-1)! ? 1 : 1 - ease(.19, .47, distance)
       const gallery = 1 - ease(11.50, 11.94, beat)
-      surface.style.setProperty('--project-reveal', String(projectReveal * gallery))
+      surface.style.setProperty('--project-reveal', String(exhibitOpening(beat)))
       surface.style.setProperty('--approach-heading', String(ease(4.48, 4.74, beat) * approach))
       surface.style.setProperty('--work-heading', String(ease(6.36, 6.62, beat) * gallery))
       surface.style.setProperty('--learning-heading', String(ease(11.95, 12.23, beat) * skills))
@@ -86,11 +84,11 @@ export function useMotion(animated: boolean, selectProject: (index: number) => v
     }
   }, [animated, selectProject])
 
-  function goToBeat(beat: number) {
+  function goToBeat(beat: number, animate: boolean) {
     if (!track.current || !stage.current) return
     const distance = track.current.clientHeight - stage.current.clientHeight
-    scrollTo(0, beat / lastBeat * distance)
-    synchronize.current?.()
+    scrollTo({ top: beat / lastBeat * distance, behavior: animate ? 'smooth' : 'instant' })
+    if (!animate) synchronize.current?.()
   }
 
   return { track, stage, pose, invalidate, synchronize, skipEntrance, goToBeat }

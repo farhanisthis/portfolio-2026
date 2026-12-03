@@ -44,9 +44,9 @@ export default function App() {
   const animated = mode === 'animated'
   const motion = useMotion(animated, setSelected)
   const navigate = (event: MouseEvent<HTMLAnchorElement>) => focusChapter(event, () => motion.synchronize.current?.())
-  const selectProject = (index: number) => {
-    setSelected(index)
-    if (animated) motion.goToBeat(projectStops[index])
+  const selectProject = (index: number, animate = false) => {
+    if (animated) motion.goToBeat(projectStops[index], animate)
+    else setSelected(index)
   }
   const markReady = useCallback(() => setReady(true), [])
   const unavailable = useCallback(() => {

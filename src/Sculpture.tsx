@@ -7,9 +7,8 @@ import { createEntranceParticles } from './entranceParticles'
 import { ease, getPose, journeyDepth, mix, stations } from './path'
 import type { Pose } from './path'
 import type { Motion } from './motion'
-import { branchCenters, exhibitPosition, lateBay, laterStations, skillAnchors } from './storyGeometry'
-import { storyShape } from './storyTiming'
-import { projectAt } from './story'
+import { branchCenters, flowingCenter, lateBay, laterStations, skillAnchors } from './storyGeometry'
+import { exhibitOpening, storyShape } from './storyTiming'
 import { createStudioLighting } from './studioLighting'
 
 interface SculptureProps {
@@ -22,13 +21,16 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
   const model = useMemo(createStructure, [])
   const particles = useMemo(createEntranceParticles, [])
   const screenPoint = useMemo(() => new THREE.Vector3(), [])
+  const frame = useMemo(() => ({
+    center: new THREE.Vector3(), horizontal: new THREE.Vector3(), vertical: new THREE.Vector3(),
+  }), [])
   const shellMaterial = useRef<THREE.MeshPhysicalMaterial>(null)
   const foldMaterial = useRef<THREE.MeshStandardMaterial>(null)
   const shadow = useRef<THREE.ShadowMaterial>(null)
   const key = useRef<THREE.DirectionalLight>(null)
   const state = useRef({
     fonts: false, compiling: false, compiled: false, frame: false, finished: false, particlesReady: false,
-    start: null as number | null, skip: false, width: 0, height: 0, lastPose: -1, lastOpening: -1,
+    start: null as number | null, skip: false, width: 0, height: 0, lastPose: -1, lastOpening: -1, lastAspect: 0,
   })
   const canvas = useThree(({ gl }) => gl.domElement)
   const invalidate = useThree((state) => state.invalidate)
@@ -90,11 +92,6 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
     const canEnter = () => !location.hash && window.scrollY <= 2
 
     function project(pose: Pose, retreat = 0) {
-      if (gate.lastPose !== pose.master || gate.lastOpening !== pose.opening) {
-        model.update(pose)
-        gate.lastPose = pose.master
-        gate.lastOpening = pose.opening
-      }
       const aspect = size.width / size.height
       const fit = Math.max(1, mix(1.4, 1.64, pose.arrival) / aspect)
       const sidestep = Math.sin(Math.PI * pose.travel) * 0.87
@@ -102,7 +99,8 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
       const approachZ = mix(mix(10.1, 11.55, pose.opening), journeyDepth + 11.55, pose.travel)
       const passageClearance = Math.sin(Math.PI * pose.travel) ** 2 * 0.65
       const { beat } = pose
-      const { recent, gather, approach, gallery, focus, modules, closing } = storyShape(beat)
+      const shape = storyShape(beat)
+      const { recent, gather, approach, gallery, focus, modules, closing } = shape
       const contraction = gather * (1 - approach)
       const workshop = gallery * (1 - modules)
       const studio = ease(5.9, 6.8, beat) * (1 - ease(11.78, 12.67, beat)) + ease(13.43, 14.4, beat)
@@ -122,6 +120,19 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
       camera.lookAt(sidestep * 0.27 + .2 * pose.arrival + .49 * journeyTrack + .25 * workshop + .58 * closing,
         .07 - .26 * pose.arrival + .18 * workshop - .30 * modules + .58 * closing + compactNetwork, cameraZ - 11.71)
       camera.updateMatrixWorld()
+      if (gate.lastPose !== pose.master || gate.lastOpening !== pose.opening || gate.lastAspect !== aspect) {
+        const halfWidth = Math.min(size.width * .396, size.height * .75) / 2
+        const halfHeight = halfWidth / 1.95
+        const opening = exhibitOpening(beat)
+        const depth = screenPoint.set(0, 0, journeyDepth + 1.25 - focus * 1.32).project(camera).z
+        frame.center.set(.441, -.02, depth).unproject(camera)
+        frame.horizontal.set(.441 + 2 * (halfWidth * opening + 11) / size.width, -.02, depth).unproject(camera).sub(frame.center)
+        frame.vertical.set(.441, -.02 + 2 * (halfHeight + 10) / size.height, depth).unproject(camera).sub(frame.center)
+        model.update(pose, gallery > 0 && modules < 1 ? frame : undefined)
+        gate.lastPose = pose.master
+        gate.lastOpening = pose.opening
+        gate.lastAspect = aspect
+      }
       const identityOpacity = ease(5.7, 10.7, approachZ)
       if (identityOpacity > 0) {
         screenPoint.set(0, 0, 0).project(camera)
@@ -177,12 +188,23 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
       if (beat >= 4.48 && beat < 6.36) {
         branchCenters.forEach((x, index) => anchor(`part-${index}`, x, -.48, journeyDepth + .54))
       }
-      if (beat >= 6.36 && beat < 11.95) {
-        const display = exhibitPosition(projectAt(beat))
-        anchor('display', display.x, display.y, display.z)
-      }
       if (beat >= 11.95 && beat < 13.76) {
         skillAnchors.forEach(([x, y], index) => anchor(`module-${index}`, x, y, journeyDepth + .65))
+        const icons = Array.from(stage!.querySelectorAll<HTMLElement>('[data-skill-token]'),
+          token => ({ token, box: token.parentElement!.getBoundingClientRect() }))
+        icons.forEach(({ token, box }, index) => {
+          const delay = index / icons.length * .30
+          const travel = ease(.20 + delay, .80 + delay * .42, modules)
+          const settled = ease(.51 + delay, .86 + delay * .45, modules)
+          const stop = token.dataset.skillToken === '0' ? .22 : token.dataset.skillToken === '1' ? .87 : .48
+          flowingCenter(mix(.016, stop, travel), shape, screenPoint).project(camera)
+          const x = (screenPoint.x + 1) / 2 * size.width - box.left - 9
+          const y = (1 - screenPoint.y) / 2 * size.height - box.top - box.height / 2
+          token.style.setProperty('--token-x', `${mix(x, 0, settled)}px`)
+          token.style.setProperty('--token-y', `${mix(y, 0, settled)}px`)
+          token.style.setProperty('--token-label', String(settled))
+          token.style.setProperty('--token-visibility', String(ease(.20 + delay, .28 + delay, modules) * (1 - ease(.04, .32, closing))))
+        })
       }
     }
 

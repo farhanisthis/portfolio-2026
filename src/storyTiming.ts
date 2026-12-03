@@ -1,5 +1,11 @@
 import { ease } from './path'
-import { galleryEnd, projectSpacing, projectStops, stops } from './story'
+import { galleryEnd, projectAt, projectSpacing, projectStops, stops } from './story'
+
+export function exhibitOpening(beat: number) {
+  const distance = Math.abs(beat - projectStops[projectAt(beat)])
+  return (beat > projectStops.at(-1)! ? 1 : 1 - ease(.10, .41, distance))
+    * (1 - ease(11.50, 11.94, beat))
+}
 
 export function storyShape(beat: number) {
   const galleryProgress = Math.max(0, Math.min(projectStops.length - 1, (beat - stops.work) / projectSpacing))

@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { ease, journeyDepth, mix, readingBay, stations, uncoil } from './path'
 import type { Pose } from './path'
 import { lateBay, pieceCount, prepareFlow, shapePiece } from './storyGeometry'
+import type { ExhibitFrame } from './storyGeometry'
 import { storyShape } from './storyTiming'
 
 const TAU = 2 * Math.PI
@@ -162,7 +163,7 @@ export function createStructure() {
   return {
     shell: shell.geometry,
     fold: fold.geometry,
-    update(pose: Pose) {
+    update(pose: Pose, exhibit?: ExhibitFrame) {
       const shape = storyShape(pose.beat)
       const studio = ease(5.9, 6.8, pose.beat) * (1 - ease(11.78, 12.67, pose.beat)) + ease(13.43, 14.4, pose.beat)
       const colorChanged = previousAtmosphere !== pose.atmosphere || previousStudio !== studio
@@ -178,7 +179,7 @@ export function createStructure() {
         const t = (ring % (SECTIONS + 1)) / SECTIONS
         const u = (piece + t) / pieceCount
         const frame = shape.gather < 1 ? ribbonFrame(u, pose) : undefined
-        const flow = shape.gather > 0 ? prepareFlow(u, shape) : undefined
+        const flow = shape.gather > 0 ? prepareFlow(u, shape, exhibit) : undefined
         const bay = frame && shape.recent > 0 ? lateBay((u - .5) * 14.1) : undefined
         const unfold = frame?.unfold ?? 0
         const ribbonCenter = mix(0.12 * Math.sin(u * TAU), 0.39, unfold)

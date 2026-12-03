@@ -6,20 +6,6 @@ export const pieceCount = 6
 export const branchCenters = [-4.35, 0, 4.35]
 export const laterStations = [-3.4, 3.05] as const
 export const skillAnchors = [[-4.35, .70], [3.65, 1.03], [-1.85, -1.53]] as const
-const exhibits = [
-  [3.35, .02, 1.38],
-  [3.15, .21, 1.30],
-  [3.28, -.13, 1.34],
-  [3.20, .10, 1.38],
-  [2.82, .42, 1.29],
-  [3.21, .15, 1.28],
-] as const
-
-export function exhibitPosition(index: number) {
-  const [x, y, depth] = exhibits[index]
-  return { x, y, z: journeyDepth + depth - index * 1.32 }
-}
-
 export function lateBay(x: number) {
   const left = Math.exp(-(((x - laterStations[0]) / 1.13) ** 2))
   const right = Math.exp(-(((x - laterStations[1]) / 1.32) ** 2))
@@ -49,13 +35,20 @@ const sill = spine([
   [-3.84, -3.31, -1.19], [-2.44, -3.12, -.80], [-.75, -2.96, -.22], [1.18, -2.75, .34],
   [3.42, -2.58, 1.02], [5.69, -2.46, .34], [6.74, -1.35, -.73],
 ])
+const aperture = spine([
+  [-.72, -1, .20], [.72, -1, .12], [.98, -.92, .01], [1, -.62, -.12],
+  [1, .66, -.07], [.98, .93, .03], [.73, 1, .12], [-.73, 1, .18],
+  [-.98, .93, .11], [-1, .63, -.05], [-1, -.68, -.11], [-.98, -.94, .04], [-.61, -1, .12],
+])
+export type ExhibitFrame = { center: Vector3; horizontal: Vector3; vertical: Vector3 }
 const contour = spine([
   [-6.16, -.44, -.64], [-4.29, -1.22, .19], [-2.67, -1.10, .27], [-.58, -.48, -.75],
   [1.28, -1.21, .38], [3.26, -1.51, .24], [5.64, -1.08, -.63],
 ])
 const canopy = spine([
-  [-5.10, -2.64, .15], [-6.01, -1.81, .85], [-6.22, -.48, 1.39], [-5.40, 1.52, 1.56],
-  [-3.67, 2.74, 1.35], [-1.14, 3.53, .54], [1.59, 3.53, -.09], [4.54, 3.05, -1.07],
+  [5.88, -3.16, -.92], [3.79, -3.65, -.35], [.03, -3.70, .48], [-3.71, -3.22, 1.09],
+  [-6.28, -1.45, 1.81], [-6.42, .42, 1.64], [-4.93, 2.49, 1.26],
+  [-1.28, 3.38, .69], [2.88, 3.19, -.32], [5.54, 1.89, -1.05],
 ])
 
 function journeyPoint(u: number, out: Vector3) {
@@ -70,14 +63,18 @@ const tangent = new Vector3()
 const span = new Vector3()
 const normal = new Vector3()
 
-function flowingCenter(u: number, shape: StoryShape, out: Vector3) {
+export function flowingCenter(u: number, shape: StoryShape, out: Vector3, exhibit?: ExhibitFrame) {
   gathering.getPoint(u, out)
   if (shape.approach > 0) out.lerp(pockets.getPoint(u, sample), shape.approach)
   if (shape.gallery > 0) {
-    sill.getPoint(u, sample)
-    sample.z -= shape.focus * 1.32
-    sample.x += .18 * Math.sin(shape.focus * .9)
-    sample.y += .25 * Math.sin(shape.focus * 1.35) * Math.sin(Math.PI * u)
+    if (exhibit) {
+      const { x, y, z } = aperture.getPoint(u, sample)
+      sample.copy(exhibit.center).addScaledVector(exhibit.horizontal, x).addScaledVector(exhibit.vertical, y)
+      sample.z += z - journeyDepth
+    } else {
+      sill.getPoint(u, sample)
+      sample.z -= shape.focus * 1.32
+    }
     out.lerp(sample, shape.gallery)
   }
   if (shape.modules > 0) out.lerp(contour.getPoint(u, sample), shape.modules)
@@ -87,21 +84,21 @@ function flowingCenter(u: number, shape: StoryShape, out: Vector3) {
   return out
 }
 
-export function prepareFlow(u: number, shape: StoryShape) {
-  flowingCenter(u, shape, center)
-  flowingCenter(Math.min(1, u + .001), shape, tangent)
-    .sub(flowingCenter(Math.max(0, u - .001), shape, normal)).normalize()
-  span.set(0, .18 + .50 * Math.sin((u - .12) * Math.PI * 1.65), 1)
+export function prepareFlow(u: number, shape: StoryShape, exhibit?: ExhibitFrame) {
+  const exhibition = shape.gallery * (1 - shape.modules)
+  flowingCenter(u, shape, center, exhibit)
+  flowingCenter(Math.min(1, u + .001), shape, tangent, exhibit)
+    .sub(flowingCenter(Math.max(0, u - .001), shape, normal, exhibit)).normalize()
+  span.set(0, mix(.18 + .50 * Math.sin((u - .12) * Math.PI * 1.65), .14, exhibition), 1)
     .addScaledVector(tangent, -span.dot(tangent)).normalize()
   normal.crossVectors(tangent, span).normalize()
 
   const main = Math.sin(Math.PI * u) ** .58
   const pooling = mix(1, .81 + .19 * Math.sin(Math.PI * u * 3) ** 2, shape.approach)
-  const exhibition = shape.gallery * (1 - shape.modules)
   return {
     width: (.035 + main * (1.03 + .22 * Math.sin(Math.PI * u * 1.55))) * pooling
-      * mix(1, .65 + .34 * ease(.32, .72, u), exhibition) * mix(1, 1.06, shape.closing),
-    thickness: (.014 + .118 * main) * mix(1, .64, exhibition),
+      * mix(1, .32 + .17 * ease(.32, .72, u), exhibition) * mix(1, 1.06, shape.closing),
+    thickness: (.014 + .118 * main) * mix(1, .90, exhibition) * mix(1, 1.25, shape.closing),
     fork: shape.modules * (1 - shape.closing) * ease(.47, .75, u) * (1 - ease(.75, 1, u)),
   }
 }

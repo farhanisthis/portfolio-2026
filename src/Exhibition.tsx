@@ -6,7 +6,7 @@ import { projects } from './projects'
 export default function Exhibition({ animated, selected, select }: {
   animated: boolean
   selected: number
-  select: (index: number) => void
+  select: (index: number, animate?: boolean) => void
 }) {
   const tabs = useRef<Array<HTMLButtonElement | null>>([])
 
@@ -35,7 +35,7 @@ export default function Exhibition({ animated, selected, select }: {
             <button key={project.id} id={`tab-${project.id}`} role="tab" type="button"
               ref={element => { tabs.current[index] = element }}
               aria-controls={`exhibit-${project.id}`} aria-selected={selected === index}
-              tabIndex={selected === index ? 0 : -1} onClick={() => select(index)}
+              tabIndex={selected === index ? 0 : -1} onClick={event => select(index, event.detail > 0)}
               onKeyDown={event => move(event, index)}>
               {project.name}
             </button>

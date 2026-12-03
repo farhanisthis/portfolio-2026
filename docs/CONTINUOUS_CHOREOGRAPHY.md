@@ -40,3 +40,11 @@ The two existing surfaces carry the same material from the late learning path th
 | Exhibition | The sweep pools beneath the selected project and shifts in depth as the project selection changes. | The sill sits beneath the projected evidence and leaves its image, description, actions and project index legible. | The far end rises as the project evidence closes, opening a passage into the skills chapter. |
 | Skills | The sill curls into a continuous contour around the three levels, relating them through a shared surface. | The lists occupy separate clearings, with the contour defining the space between them. | The curve draws toward the left edge and lifts overhead. |
 | Contact | The rising curve opens a larger area for the closing statement and next actions. | The canopy stays along the left and upper edges of the content opening through the final hold. | The return link leads to the introduction. Reverse scrolling follows the same deformations. |
+
+## Project aperture, skills procession and finale
+
+| Chapter | Reveal and purpose | Reading hold and handoff |
+|---|---|---|
+| Work | The sculpture curls around the selected exhibit. Its side edges open horizontally and drive the same clipping applied to the image or source evidence. | The aperture holds around authentic project evidence, closes as the visitor moves to the next project, then unwinds toward Skills. |
+| Skills | Technology icons follow the projected sculpture in sequence. The same scroll coordinate sends each icon to its labeled skill group. | Icons settle alongside their names and leave as the sculpture gathers for Contact. |
+| Contact | The two surfaces sweep around an open center as the title and actions come into view. | The open form holds around the closing statement and the résumé and profile links. The return link reverses the journey. |
