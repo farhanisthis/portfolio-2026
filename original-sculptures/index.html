@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Original sculpture · Motion and light review</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='none' stroke='%23d5baf6' stroke-width='4' stroke-linecap='round' d='M5 9h8c2 0 4 2 4 4v6c0 5 5 6 9 1M13 12l7-7'/%3E%3C/svg%3E" />
+</head>
+<body>
+<main class="review">
+  <header>
+    <p>Original sculpture review</p>
+    <h1 id="name">Spur</h1>
+  </header>
+  <figure class="viewport">
+    <canvas id="sculpture" aria-label="Rendered sculpture with draggable camera orbit"></canvas>
+    <figcaption id="pose" aria-live="polite"></figcaption>
+    <p id="failure" role="status" hidden>The renderer is unavailable.</p>
+  </figure>
+  <aside class="controls" aria-label="Sculpture review controls">
+    <fieldset><legend>Concept</legend>
+      <button data-concept="a" type="button">Spur</button>
+      <button data-concept="b" type="button">Fold</button>
+      <button data-concept="c" type="button">Interlock</button>
+    </fieldset>
+    <fieldset><legend>Surface</legend>
+      <button data-mode="optical" type="button">Optical</button>
+      <button data-mode="clay" type="button">Clay</button>
+      <button data-mode="wire" type="button">Wireframe</button>
+      <button data-mode="normals" type="button">Normals</button>
+    </fieldset>
+    <fieldset><legend>View</legend>
+      <button data-view="front" type="button">Front</button>
+      <button data-view="side" type="button">Side</button>
+      <button data-view="rear" type="button">Rear</button>
+      <button data-view="quarter" type="button">Three-quarter</button>
+      <button data-view="under" type="button">Underside</button>
+      <label class="slider">Horizontal orbit<input id="horizontal" type="range" min="-180" max="180" value="32" /></label>
+      <label class="slider">Vertical orbit<input id="vertical" type="range" min="-75" max="75" value="16" /></label>
+    </fieldset>
+    <fieldset><legend>Object</legend>
+      <label class="slider">Object rotation<input id="rotation" type="range" min="-180" max="180" value="0" /></label>
+      <label class="slider">Bend<input id="bend" type="range" min="0" max="100" value="0" /></label>
+      <label class="slider">Compress or stretch<input id="stretch" type="range" min="-100" max="100" value="0" /></label>
+      <button id="turntable" type="button" aria-pressed="false">360° turntable</button>
+      <button id="reset" type="button">Reset object</button>
+    </fieldset>
+  </aside>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

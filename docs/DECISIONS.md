@@ -105,3 +105,7 @@ The owner declined Peel's silhouette and authorized three Blender candidates. Pr
 ## Static reference fidelity gate
 
 The owner declined the three candidates and moved approval to one static browser benchmark using the supplied opening frame. Preserve the candidates at `checkpoint/pre-fidelity-benchmark`. The [benchmark](REFERENCE_FIDELITY.md) uses a structured Blender extrusion, a Cycles study and an actual Three.js render. The original design proposal remains written while the benchmark awaits visual approval.
+
+## Original sculpture and dynamic material validation
+
+The owner conditionally approved the structured modelling direction and authorized the three original concepts in [the motion review](ORIGINAL_SCULPTURES.md). Preserve the static benchmark at `checkpoint/pre-original-sculptures`. The motion studies are limited to camera orbit, object rotation, bending, stretching and compression. Further transformations and portfolio integration still require approval.

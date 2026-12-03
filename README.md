@@ -23,6 +23,8 @@ The development server prints [http://localhost:5173/](http://localhost:5173/) a
 
 ## Development-only lab
 
+Open the [original sculpture motion review](http://localhost:5173/original-sculptures/) to compare Spur, Fold and Interlock under fixed studio lights. See the [geometry, optics and feasibility notes](docs/ORIGINAL_SCULPTURES.md).
+
 Open the [static reference-fidelity benchmark](http://localhost:5173/reference-benchmark/) to compare the dark base, coloured rims, optical studio and neutral clay on the same contour. See [the benchmark notes](docs/REFERENCE_FIDELITY.md).
 
 Open the [Blender master candidates](http://localhost:5173/sculpture-candidates/) to inspect Mantle, Crest and Tandem and scrub their isolated deformation studies. See the [candidate construction notes](docs/SCULPTURE_CANDIDATES.md).

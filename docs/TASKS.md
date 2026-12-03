@@ -64,4 +64,6 @@
 
 - [x] Build a structured static benchmark from the supplied opening pose
 - [x] Capture Cycles, browser, clay, lighting and silhouette comparisons
-- [ ] Obtain visual approval before building the original portfolio sculpture
+- [x] Obtain conditional approval to model original sculpture concepts
+- [x] Create three original concepts and compare the fixed studio response in motion
+- [ ] Obtain owner approval of a sculpture and its motion before portfolio integration

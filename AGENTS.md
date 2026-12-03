@@ -27,3 +27,5 @@ The current approval gate is the isolated master sculpture. Follow [the master-a
 The owner declined Peel and authorized three Blender-authored alternatives plus isolated deformation feasibility studies. Follow [the candidate review](docs/SCULPTURE_CANDIDATES.md) for this pass. Keep Peel and the portfolio on their existing routes. Candidate selection gates further choreography and integration.
 
 The owner declined the three candidates and requested one static reference-fidelity benchmark. Follow [the benchmark and approval gate](docs/REFERENCE_FIDELITY.md). The written original proposal is part of this milestone. Modelling the original sculpture, animation and integration require explicit visual approval first.
+
+The owner conditionally approved the benchmark direction and authorized three original sculptures with real-time optical and basic deformation tests. Follow [the original sculpture review](docs/ORIGINAL_SCULPTURES.md). Preserve the benchmark and existing portfolio. Candidate approval gates choreography, topology-changing transformations and integration.

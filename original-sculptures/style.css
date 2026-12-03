@@ -1,0 +1,12 @@
+
+.review { grid-template-columns:minmax(13rem,18rem) minmax(0,1fr); }
+header { padding-block:2rem .85rem; }
+h1 { font-size:clamp(2.1rem,4.2vw,4rem); }
+.controls { padding-top:.55rem; }
+fieldset { margin-bottom:1.23rem; }
+.slider { width:100%; display:grid; gap:.29rem; color:#e3dfed; margin:.3rem 0 .16rem; font-size:.72rem; }
+.slider input { width:100%; accent-color:#c3b2ee; }
+#sculpture { cursor:grab; touch-action:none; }
+#sculpture:active { cursor:grabbing; }
+body.capture .viewport { height:100svh; }
+body.capture #failure[hidden] { display:none; }

@@ -1,0 +1,26 @@
+{
+  "a": {
+    "parts": 1,
+    "vertices": 16096,
+    "triangles": 32188,
+    "nonmanifoldEdges": 0,
+    "nonAdjacentOverlaps": 0,
+    "interPartOverlaps": 0
+  },
+  "b": {
+    "parts": 1,
+    "vertices": 4762,
+    "triangles": 9520,
+    "nonmanifoldEdges": 0,
+    "nonAdjacentOverlaps": 0,
+    "interPartOverlaps": 0
+  },
+  "c": {
+    "parts": 3,
+    "vertices": 7086,
+    "triangles": 14160,
+    "nonmanifoldEdges": 0,
+    "nonAdjacentOverlaps": 0,
+    "interPartOverlaps": 0
+  }
+}

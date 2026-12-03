@@ -178,3 +178,10 @@ Update after each milestone: implemented work, changed files, preview URL/proces
 - Reconstructed the supplied 0.75-second opening pose with a Bézier contour, rounded extrusion and deeper upper side wall in Blender. Captured the neutral clay and Cycles optical renders and the actual Three.js render from matched 1200 × 750 framing.
 - Verified all four browser material settings, keyboard interaction and the 390 px review layout in Chromium. The production build excludes the benchmark route. The thresholded mask overlap was 0.8323; halo and highlight pixels affect that measurement.
 - Saved the editable Blender project, the build and comparison scripts, the browser benchmark and a written original sculpture proposal. The benchmark still differs from the supplied shot in its optical halo, highlight bands and floor reflection. See [the fidelity review](REFERENCE_FIDELITY.md).
+
+## Original sculpture and dynamic material review
+
+- Built Spur, Fold and Interlock as complete structured volumes in Blender and exported editable projects, stable shape keys and morphed normals. The neutral meshes passed the nonmanifold and BVH overlap checks.
+- Added the isolated Three.js route with fixed studio reflections, separate camera and object controls, continuous deformation sliders, a turntable, clay, wireframe and normals. Captured optical, clay, diagnostic and motion comparisons.
+- Browser checks confirmed 360° coverage, orbit, bend, stretch, compression, exact reset screenshots, keyboard selection and the 390 px layout. At 1440 × 1000 the SwiftShader test measured a p95 browser callback interval of 16.8 ms and p95 CPU submission of 0.5–0.6 ms. The production build excludes the review route.
+- Fold is the recommended review candidate. Visual approval remains with the owner. [Construction, lighting and feasibility notes](ORIGINAL_SCULPTURES.md)
