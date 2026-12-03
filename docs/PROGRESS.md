@@ -153,3 +153,10 @@ Update after each milestone: implemented work, changed files, preview URL/proces
 - Integrated the water medium into all six chapters on `develop`. The introduction samples the actual glyphs and opening water surfaces. The current aligns with the milestone and approach reading areas, sweeps open real project evidence, carries 22 skill icons and settles around the contact links.
 - Chromium with software WebGL matched the forward and reverse screenshots at all 11 ten-percent checkpoints. Checked all six project stops and keyboard selection, the 718 px animated layout, the 390 px document layout, reduced motion, missing WebGL and context loss. Checked fresh chapter links, reload from mid-scroll with and without cache, the skip control, and entrance readiness with a delayed scene module and 3× CPU throttling.
 - The production build and type check passed. Vite still reports a large lazy WebGL chunk. The local review artifacts include full-resolution screenshots and the recorded cold entrance with a complete forward and reverse pass. Physical-device GPU performance and Safari remain unverified.
+
+## Reference-driven portfolio prototype
+
+- Extracted frames across the supplied clip and annotated the visible materials, spatial compositions and transformations in [the reference analysis and storyboard](REFERENCE_REDESIGN.md).
+- Built the separate `/prototype/` route from particle entrance through the opening journey, three approach steps, ClipMe, the 22 technology labels and contact. The existing portfolio is recoverable at `checkpoint/pre-reference-redesign`.
+- Chromium matched 21 forward/reverse screenshots pixel for pixel. Keyboard navigation, fresh chapter links, hard reload to 0%, skip, reduced motion, mobile layout and simulated context loss passed. The production build passed and excluded the prototype route.
+- In a 240-frame software-rendered Chromium run at 1440 × 900, p95 browser callback interval was 16.8 ms and p95 CPU update plus renderer submission was 9.8 ms. These values characterize this test, with hardware GPU timing, Safari and physical devices still unverified.

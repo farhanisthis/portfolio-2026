@@ -49,3 +49,7 @@
 - [x] Build six independently inspectable Living Water studies
 - [x] Integrate the water entrance and all six scroll chapters for local review
 - [ ] Obtain owner visual approval of the integrated portfolio
+
+- [x] Preserve the Living Water baseline and analyze the supplied motion reference
+- [x] Build the continuous reference-driven prototype from entrance to closing
+- [ ] Obtain owner approval before turning the slice into the complete portfolio

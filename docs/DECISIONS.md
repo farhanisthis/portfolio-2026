@@ -89,3 +89,7 @@ The review rejected the opaque, thick appearance of the Living Liquid prototype 
 ## Living Water integration
 
 The owner requested Living Water on the portfolio route. The lab and portfolio share the optical shader. The portfolio uses a scroll-driven current with authored reading spaces and the existing chapter HTML. The production route uses a 4.8-second entrance once ready. Every actual reload starts at the introduction. Fresh deep links jump to their chapter. Visual approval and public deployment remain separate decisions.
+
+## Reference-driven redesign
+
+The supplied clip governs the direction of a separate review prototype. One scene and three persistent surfaces share one native scroll coordinate. The surfaces change their cross-sections, volumes, spatial arrangement and function between chapters. [Reference analysis and storyboard](REFERENCE_REDESIGN.md) distinguish observations, rendering choices and the approved slice. The prototype is excluded from the production build.
