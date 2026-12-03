@@ -7,7 +7,8 @@ import { createEntranceParticles } from './entranceParticles'
 import { ease, getPose, journeyDepth, mix, stations } from './path'
 import type { Pose } from './path'
 import type { Motion } from './motion'
-import { branchCenters, exhibitPosition, lateBay, laterStations, skillAnchors, storyShape } from './storyGeometry'
+import { branchCenters, exhibitPosition, lateBay, laterStations, skillAnchors } from './storyGeometry'
+import { storyShape } from './storyTiming'
 import { projectAt } from './story'
 import { createStudioLighting } from './studioLighting'
 
@@ -101,17 +102,18 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
       const approachZ = mix(mix(10.1, 11.55, pose.opening), journeyDepth + 11.55, pose.travel)
       const passageClearance = Math.sin(Math.PI * pose.travel) ** 2 * 0.65
       const { beat } = pose
-      const { recent, knot, separate, gallery, focus, modules, closing } = storyShape(beat)
+      const { recent, gather, approach, gallery, focus, modules, closing } = storyShape(beat)
+      const contraction = gather * (1 - approach)
       const workshop = gallery * (1 - modules)
       const studio = ease(5.9, 6.8, beat) * (1 - ease(11.78, 12.67, beat)) + ease(13.43, 14.4, beat)
       const journeyTrack = ease(1.53, 3.56, beat) * (1 - ease(3.91, 4.49, beat))
       const networkOrbit = Math.sin(Math.PI * ease(11.78, 13.79, beat)) * (1 - closing)
       const cameraZ = approachZ + (fit - 1) * 11.45 * fitWindow + pose.arrival * 1.75 + passageClearance + retreat
-        + recent * 1.35 - knot * (1 - separate) * 2.1 + workshop * (1.08 - 1.32 * focus) + modules * 1.22
-        + closing * (3.50 + (fit - 1) * .84) - journeyTrack * .31
+        + recent * 1.35 - contraction * .62 + workshop * (1.08 - 1.32 * focus) + modules * .65
+        + closing * (1.72 + (fit - 1) * .52) - journeyTrack * .31
       camera.position.set(
         mix(0.56, -0.06, pose.opening) + sidestep + 0.16 * pose.arrival + 1.10 * journeyTrack
-          - 1.44 * knot * (1 - separate) + Math.sin(focus * .84) * workshop * .58 - networkOrbit * .92 + closing * .43,
+          - .51 * contraction + Math.sin(focus * .84) * workshop * .58 - networkOrbit * .67 + closing * .43,
         mix(0.55, 0.03, pose.opening) + 0.22 * pose.passage + 0.57 * pose.arrival
           + .41 * recent - .47 * workshop + .61 * modules + .46 * networkOrbit - .62 * closing,
         cameraZ,
@@ -127,11 +129,11 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
       }
       stage!.style.setProperty('--identity-distance', String(identityOpacity))
       stage!.style.setProperty('--atmosphere', String(pose.atmosphere * (1 - studio)))
-      shellMaterial.current!.roughness = mix(mix(0.43, 0.52, pose.atmosphere), .48, studio)
-      shellMaterial.current!.metalness = mix(mix(0.65, 0.25, pose.atmosphere), .58, studio)
-      shellMaterial.current!.clearcoat = mix(0.13, 0.01, pose.atmosphere)
-      foldMaterial.current!.roughness = mix(0.44, 0.66, pose.atmosphere)
-      foldMaterial.current!.metalness = mix(0.56, 0.18, pose.atmosphere)
+      shellMaterial.current!.roughness = mix(mix(0.43, 0.52, pose.atmosphere), .39, gather)
+      shellMaterial.current!.metalness = mix(mix(0.65, 0.25, pose.atmosphere), .45, gather)
+      shellMaterial.current!.clearcoat = mix(mix(0.13, 0.01, pose.atmosphere), .13, gather)
+      foldMaterial.current!.roughness = mix(mix(0.44, 0.66, pose.atmosphere), .48, gather)
+      foldMaterial.current!.metalness = mix(mix(0.56, 0.18, pose.atmosphere), .43, gather)
       key.current!.color.setRGB(1, mix(0.95, 0.99, pose.atmosphere), mix(0.88, 0.95, pose.atmosphere))
       key.current!.target.position.z = journeyDepth * pose.arrival - workshop * 1.32 * focus
       key.current!.position.z = 4 + key.current!.target.position.z
@@ -173,7 +175,7 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
         })
       }
       if (beat >= 4.48 && beat < 6.36) {
-        branchCenters.forEach((x, index) => anchor(`part-${index}`, x, .15, journeyDepth + .62))
+        branchCenters.forEach((x, index) => anchor(`part-${index}`, x, -.48, journeyDepth + .54))
       }
       if (beat >= 6.36 && beat < 11.95) {
         const display = exhibitPosition(projectAt(beat))

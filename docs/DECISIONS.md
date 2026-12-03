@@ -77,3 +77,7 @@ The user provisionally approved the functional baseline at 045174b and withheld 
 ## Living Geometry direction
 
 The user selected a hybrid of A's parametric surfaces and B's particle correspondence as a fifth experiment. Preserve 47ca21c as the four-study baseline. Keep E on the lab route and reserve integration for explicit visual approval. Camera, solid-to-particle handoffs and semantic HTML reveals use one reversible phase model. A solid backbone links the successive forms. The wide journey routes around dedicated text areas, and the narrow version follows the milestones down the page.
+
+## 3 December 2026 · Post-journey flow
+
+The user requested a uniform, liquid-like transition between the later chapter forms. The portfolio now reshapes its existing two surfaces along continuous curves and keeps the same satin finish across the later scenes. Mesh rings share their boundary vertices during this passage. Study E uses a related waveform after its chronology and guides travelling particles along its moving solid strand. Both versions are available locally for visual review.

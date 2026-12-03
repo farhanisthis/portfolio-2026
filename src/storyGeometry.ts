@@ -1,21 +1,18 @@
-import type { Vector3 } from 'three'
+import { CatmullRomCurve3, Vector3 } from 'three'
 import { ease, journeyDepth, mix } from './path'
-import { galleryEnd, projectSpacing, projectStops, stops } from './story'
+import type { StoryShape } from './storyTiming'
 
 export const pieceCount = 6
-const turn = Math.PI * 2
 export const branchCenters = [-4.35, 0, 4.35]
 export const laterStations = [-3.4, 3.05] as const
-export const skillAnchors = [[-4.35, .95], [3.65, 1.36], [-1.85, -1.70]] as const
-const branchEnds = [[-6.47, .19], [6.63, -1.27], [2.91, -2.59]] as const
-const branchBends = [[-.50, -1.08], [.76, -.86], [1.25, -1.21]] as const
+export const skillAnchors = [[-4.35, .70], [3.65, 1.03], [-1.85, -1.53]] as const
 const exhibits = [
-  [3.35, .02, 1.38, .76, 1.05],
-  [3.15, .21, 1.30, 1.07, .88],
-  [3.28, -.13, 1.34, .87, 1.23],
-  [3.20, .10, 1.38, .93, .92],
-  [2.82, .42, 1.29, 1.24, .81],
-  [3.21, .15, 1.28, .96, 1.12],
+  [3.35, .02, 1.38],
+  [3.15, .21, 1.30],
+  [3.28, -.13, 1.34],
+  [3.20, .10, 1.38],
+  [2.82, .42, 1.29],
+  [3.21, .15, 1.28],
 ] as const
 
 export function exhibitPosition(index: number) {
@@ -27,101 +24,112 @@ export function lateBay(x: number) {
   const left = Math.exp(-(((x - laterStations[0]) / 1.13) ** 2))
   const right = Math.exp(-(((x - laterStations[1]) / 1.32) ** 2))
   return {
+    x,
     y: -1.56 + .50 * Math.tanh((x + 2.1) * .65) - .46 * left - .57 * right,
     z: journeyDepth - .17 * x + .88 * Math.tanh(x * .41),
     recess: left + right,
   }
 }
 
-export function storyShape(beat: number) {
-  const galleryProgress = Math.max(0, Math.min(projectStops.length - 1, (beat - stops.work) / projectSpacing))
-  const project = Math.floor(galleryProgress)
+type Coordinate = [number, number, number]
+
+function spine(points: Coordinate[]) {
+  return new CatmullRomCurve3(points.map(([x, y, z]) => new Vector3(x, y, z)), false, 'centripetal')
+}
+
+const gathering = spine([
+  [-6.4, -1.82, -.84], [-4.6, -1.31, .10], [-2.51, -.54, .61], [-.22, -1.28, 1.14],
+  [2.08, -1.59, .85], [4.26, -.70, -.55], [6.20, -1.19, -.77],
+])
+const pockets = spine([
+  [-6.28, -.94, -.51], [-4.37, -1.29, .73], [-2.30, -.87, .19], [0, -1.46, 1.14],
+  [2.35, -.90, .40], [4.40, -1.30, .64], [6.37, -.83, -.44],
+])
+const sill = spine([
+  [-3.84, -3.31, -1.19], [-2.44, -3.12, -.80], [-.75, -2.96, -.22], [1.18, -2.75, .34],
+  [3.42, -2.58, 1.02], [5.69, -2.46, .34], [6.74, -1.35, -.73],
+])
+const contour = spine([
+  [-6.16, -.44, -.64], [-4.29, -1.22, .19], [-2.67, -1.10, .27], [-.58, -.48, -.75],
+  [1.28, -1.21, .38], [3.26, -1.51, .24], [5.64, -1.08, -.63],
+])
+const canopy = spine([
+  [-5.10, -2.64, .15], [-6.01, -1.81, .85], [-6.22, -.48, 1.39], [-5.40, 1.52, 1.56],
+  [-3.67, 2.74, 1.35], [-1.14, 3.53, .54], [1.59, 3.53, -.09], [4.54, 3.05, -1.07],
+])
+
+function journeyPoint(u: number, out: Vector3) {
+  const x = (u - .5) * 14.1
+  const { y, z } = lateBay(x)
+  return out.set(x, y, z)
+}
+
+const sample = new Vector3()
+const center = new Vector3()
+const tangent = new Vector3()
+const span = new Vector3()
+const normal = new Vector3()
+
+function flowingCenter(u: number, shape: StoryShape, out: Vector3) {
+  gathering.getPoint(u, out)
+  if (shape.approach > 0) out.lerp(pockets.getPoint(u, sample), shape.approach)
+  if (shape.gallery > 0) {
+    sill.getPoint(u, sample)
+    sample.z -= shape.focus * 1.32
+    sample.x += .18 * Math.sin(shape.focus * .9)
+    sample.y += .25 * Math.sin(shape.focus * 1.35) * Math.sin(Math.PI * u)
+    out.lerp(sample, shape.gallery)
+  }
+  if (shape.modules > 0) out.lerp(contour.getPoint(u, sample), shape.modules)
+  if (shape.closing > 0) out.lerp(canopy.getPoint(u, sample), shape.closing)
+  out.z += journeyDepth
+  if (shape.gather < 1) out.lerp(journeyPoint(u, sample), 1 - shape.gather)
+  return out
+}
+
+export function prepareFlow(u: number, shape: StoryShape) {
+  flowingCenter(u, shape, center)
+  flowingCenter(Math.min(1, u + .001), shape, tangent)
+    .sub(flowingCenter(Math.max(0, u - .001), shape, normal)).normalize()
+  span.set(0, .18 + .50 * Math.sin((u - .12) * Math.PI * 1.65), 1)
+    .addScaledVector(tangent, -span.dot(tangent)).normalize()
+  normal.crossVectors(tangent, span).normalize()
+
+  const main = Math.sin(Math.PI * u) ** .58
+  const pooling = mix(1, .81 + .19 * Math.sin(Math.PI * u * 3) ** 2, shape.approach)
+  const exhibition = shape.gallery * (1 - shape.modules)
   return {
-    recent: ease(2.68, 3.49, beat),
-    knot: ease(3.88, 4.57, beat) * (1 - ease(6.18, 6.63, beat)),
-    separate: ease(4.56, 5.32, beat) * (1 - ease(5.61, 6.09, beat)),
-    gallery: ease(6.03, 6.85, beat),
-    focus: project + ease(.20, .80, galleryProgress - project),
-    modules: ease(galleryEnd - .15, 12.81, beat),
-    closing: ease(13.34, 14.80, beat),
+    width: (.035 + main * (1.03 + .22 * Math.sin(Math.PI * u * 1.55))) * pooling
+      * mix(1, .65 + .34 * ease(.32, .72, u), exhibition) * mix(1, 1.06, shape.closing),
+    thickness: (.014 + .118 * main) * mix(1, .64, exhibition),
+    fork: shape.modules * (1 - shape.closing) * ease(.47, .75, u) * (1 - ease(.75, 1, u)),
   }
 }
 
-export type StoryShape = ReturnType<typeof storyShape>
-
 export function shapePiece(
-  target: Vector3, shape: StoryShape, piece: number, t: number, lateral: number, height: number, inner: boolean,
+  target: Vector3, shape: StoryShape, bay: ReturnType<typeof lateBay> | undefined, lateral: number, height: number, inner: boolean,
+  frame: ReturnType<typeof prepareFlow> | undefined,
 ) {
-  const u = (piece + t) / pieceCount
-  const depth = inner ? -0.22 : 0
+  const depth = inner ? -.22 : 0
   const gauge = height * (inner ? .056 : .075)
   const layer = inner ? .78 : 1
-  if (shape.recent > 0) {
-    const x = (u - .5) * 14.1
-    const bay = lateBay(x)
+  if (bay) {
     const shoulder = Math.sin(lateral * 1.28)
     const lip = lateral ** 4
-    target.x = mix(target.x, x, shape.recent)
-    target.y = mix(target.y, bay.y + shoulder * (.30 + .23 * Math.tanh(x)) * layer + lip * (.36 - .39 * bay.recess) + gauge + depth, shape.recent)
+    target.x = mix(target.x, bay.x, shape.recent)
+    target.y = mix(target.y, bay.y + shoulder * (.30 + .23 * Math.tanh(bay.x)) * layer + lip * (.36 - .39 * bay.recess) + gauge + depth, shape.recent)
     target.z = mix(target.z, bay.z + shoulder * (1.03 - .28 * bay.recess) * layer + depth - lip * .36, shape.recent)
   }
-  if (shape.knot > 0) {
-    const angle = u * (turn - .15) - .48
-    const radius = 2.58 + .79 * Math.cos(angle * 3) + .18 * Math.sin(angle * 2)
-    const fold = angle * 2.1 + .7
-    const radial = radius + lateral * Math.cos(fold) * .81 * layer
-    target.x = mix(target.x, radial * Math.cos(angle), shape.knot)
-    target.y = mix(target.y, -.32 + radial * Math.sin(angle) * .73 + gauge, shape.knot)
-    target.z = mix(target.z, journeyDepth + 1.43 * Math.sin(angle * 3) + depth + lateral * Math.sin(fold) * .81, shape.knot)
+  if (!frame) return
+
+  const width = frame.width * (lateral * (inner ? .68 : 1) + (inner ? .45 : 0))
+  const curl = frame.thickness * (height * (inner ? .68 : 1) + lateral ** 2 * .61)
+    + (inner ? .022 + frame.width * .25 : 0)
+  sample.copy(center).addScaledVector(span, width).addScaledVector(normal, curl)
+  if (inner) {
+    sample.y -= frame.fork * .93
+    sample.z -= frame.fork * .54
   }
-  if (shape.separate > 0) {
-    const group = Math.floor(piece / 2)
-    const strand = ((piece % 2) + t) / 2
-    const angle = strand * (3.30 + group * .39) - .38 + group * .32
-    const radius = 1.13 + layer * lateral * .33
-    const split = group === 1 ? (piece % 2 ? .19 : -.19) : 0
-    target.x = mix(target.x, branchCenters[group] + Math.cos(angle) * radius + split, shape.separate)
-    target.y = mix(target.y, -1.30 + Math.sin(angle) * radius * .56 + depth + gauge, shape.separate)
-    target.z = mix(target.z, journeyDepth + (1.1 + group * .20) * Math.sin(strand * Math.PI) + lateral * .63, shape.separate)
-  }
-  if (shape.gallery > 0) {
-    const offset = piece - shape.focus
-    const active = 1 - ease(.12, .82, Math.abs(offset))
-    const sweep = Math.tanh(offset * .65)
-    const [centerX, centerY, centerZ, curl, span] = exhibits[piece]
-    const cut = 2 * t - 1
-    const lift = Math.abs(cut) ** (piece === 1 ? 2.3 : 3.3)
-    const x = mix(3.43 + sweep * 1.94, centerX, active)
-    const sill = piece === 1 ? -2.24 : -1.83
-    const y = mix(-2.64 + Math.sin(piece * 1.55) * .21, centerY + (inner ? 1.65 : sill), active)
-    const z = journeyDepth - piece * 1.32 + mix(-.98, centerZ, active)
-    const length = mix(1.15, 2.64 * span, active)
-    const sweepWidth = mix(.18, .23 + .27 * Math.sin(t * Math.PI), active) * layer * lateral
-    const roll = cut * .75 + sweep * .97
-    target.x = mix(target.x, x + cut * length + sweepWidth * .21, shape.gallery)
-    target.y = mix(target.y, y + lift * curl * (inner ? -.69 : .87) + sweepWidth * Math.sin(roll) + gauge, shape.gallery)
-    target.z = mix(target.z, z + cut * (piece % 2 ? -.42 : .36) + sweepWidth * Math.cos(roll), shape.gallery)
-  }
-  if (shape.modules > 0) {
-    const group = Math.floor(piece / 2)
-    const strand = ((piece % 2) + t) / 2
-    const turnOut = Math.sin(strand * 2.15)
-    const [endX, endY] = branchEnds[group]
-    const [bendX, bendY] = branchBends[group]
-    const x = mix(-.40, endX, strand) + turnOut * bendX
-    const y = mix(-.79, endY, strand) + turnOut * bendY
-    const width = lateral * layer * (.19 + .39 * Math.sin(Math.PI * strand))
-    target.x = mix(target.x, x + width * .35, shape.modules)
-    target.y = mix(target.y, y + width * Math.cos(strand * 2.8) + gauge + depth, shape.modules)
-    target.z = mix(target.z, journeyDepth + (group - 1) * strand * .85 + width * .68 + depth, shape.modules)
-  }
-  if (shape.closing > 0) {
-    const lift = 1 - (1 - u) ** 4
-    const span = u ** 1.75
-    const width = lateral * layer * (.25 + .96 * Math.sin(Math.PI * u) ** .75)
-    const roll = u * 3.65 - .52
-    target.x = mix(target.x, -7.5 + 15.1 * span + width * Math.cos(roll), shape.closing)
-    target.y = mix(target.y, -3.10 + 7.13 * lift - 1.15 * span + width * Math.sin(roll) + gauge + (inner ? -.83 : 0), shape.closing)
-    target.z = mix(target.z, journeyDepth - 2.4 + 4.2 * u + width * .97 + (inner ? -1.46 : 0), shape.closing)
-  }
+  if (shape.gather === 1) target.copy(sample)
+  else target.lerp(sample, shape.gather)
 }

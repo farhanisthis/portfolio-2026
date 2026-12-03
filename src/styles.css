@@ -674,7 +674,8 @@ body:has(.resume) { color-scheme: light; background: #f7f6f0; color: #252a25; }
 .experience--animated .chapter__return { position: absolute; bottom: 5svh; left: var(--margin); margin: 0; }
 
 @media (max-aspect-ratio: 7/5) {
-  .experience--animated .skill-group:nth-child(2) { --group-width: 33vw; left: 70%; }
+  .experience--animated .skill-group:nth-child(1) { top: 29svh; }
+  .experience--animated .skill-group:nth-child(2) { --group-width: 33vw; left: 70%; top: 25svh; }
   .experience--animated .skill-group:nth-child(3) { top: max(58svh, var(--module-y)); }
   .experience--animated .chapter--contact .chapter__heading { top: 34svh; left: 32vw; }
   .experience--animated .open-form { top: 48svh; left: 32vw; }

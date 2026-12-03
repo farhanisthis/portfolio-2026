@@ -44,4 +44,5 @@
 - [x] Record and compare all four interactive studies
 - [x] Build Study E Living Geometry as an isolated fifth experiment
 - [x] Use review feedback to refine the opening, reading spaces and exhibit
+- [x] Rework the post-journey surfaces into a continuous flow through approach, work, skills and contact
 - [ ] Obtain explicit selection and artistic approval before portfolio integration

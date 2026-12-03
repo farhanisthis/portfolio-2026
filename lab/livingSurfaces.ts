@@ -47,54 +47,66 @@ function journey(narrow: boolean) {
   ]
 }
 
-function organization(narrow: boolean) {
-  const banks = [-4.05, 0, 4.03].flatMap((x, index) => {
-    const y = [.0, .33, -.21][index]
-    const z = [-.15, -.52, .12][index]
-    return [
-      sweep([x - 1.78, y + .34, z - .44], [x - 1.75, y - 1.91, z + .8],
-        [x + 1.25, y - 1.71, z + .46], [x + 1.75, y + .15, z - .39], .52, .21, .77),
-      sweep([x - 1.53, y - 1.04, z - .33], [x - 1.21, y + .14, z - 1.25],
-        [x + 1.67, y + .06, z - 1.1], [x + 1.6, y - 1.31, z + .42], .45, .20, -1.07),
-    ]
+// Each local layer follows a portion of the same current. The last layer is the
+// backbone that stays solid through scroll. The two returning folds keep the
+// direction that their material had in the chronological path.
+const flowLayers = [
+  [0, .44, .17, .33],
+  [.25, .75, .22, .38],
+  [.56, 1, .16, .34],
+  [.91, .49, -.17, .22],
+  [.54, .08, -.14, .24],
+] as const
+
+export function flowCoordinate(layer: number, order: number) {
+  const local = .5 - .5 * Math.cos(Math.PI * order)
+  const bounds = flowLayers[layer]
+  return bounds ? THREE.MathUtils.lerp(bounds[0], bounds[1], local) : local
+}
+
+function flowingLayers(points: Point[], spread: number): Sweep[] {
+  const guide = new THREE.CatmullRomCurve3(points.map(point => new THREE.Vector3(...point)))
+  const folds = flowLayers.map(([start, end, offset, span]) => {
+    const samples = Array.from({ length: 15 }, (_, index) => {
+      const t = index / 14
+      const point = guide.getPoint(start + t * (end - start))
+      const lift = Math.sin(Math.PI * t) * offset * spread
+      point.y += lift
+      point.z += lift * 1.15
+      return point
+    })
+    return { guide: new THREE.CatmullRomCurve3(samples), span: span * spread, depth: .115 * spread, roll: .56 }
   })
-  if (narrow) {
-    for (const { guide } of banks) {
-      if (guide instanceof THREE.CubicBezierCurve3) {
-        for (const point of [guide.v0, guide.v1, guide.v2, guide.v3]) point.y = point.y * .56 - .94
-      }
-    }
-  }
-  // The lower right bank carries the retained solid connection into the exhibit.
-  return [banks[0], banks[2], banks[4], banks[1], banks[3], banks[5]]
+  return [...folds, { guide, span: .39 * spread, depth: .16 * spread, roll: .46 }]
+}
+
+// One current rises between the three step labels, leaving a reading recess at each trough.
+// The same bands flatten beneath the selected exhibit, then lift together at its open end.
+function organization(narrow: boolean) {
+  const points: Point[] = [
+    [-6.23, -.63, -.61], [-4.1, -1.16, .35], [-2.22, -.49, .65],
+    [-.17, -.84, .09], [1.89, -.42, -.51], [4.12, -1.24, .17], [6.16, -.76, .51],
+  ]
+  if (narrow) points.forEach(point => { point[1] = point[1] * .66 - .75 })
+  return flowingLayers(points, narrow ? .82 : 1)
 }
 
 function exhibition(narrow: boolean) {
-  const x = narrow ? 0 : 2.0
-  const y = narrow ? .35 : -2.06
-  const left = narrow ? -5.30 : -1.70
-  const right = narrow ? 5.42 : 5.88
-  return [
-    sweep([left - .68, y - .23, -.46], [left + .74, y - .48, .16], [right - 1.5, y - .11, -.48], [right, y + .05, -.84], .32, .14, -.54),
-    sweep([left - .23, y - .43, -.61], [left + .68, y - .63, -.37], [x + 1.09, y - .50, -.32], [right - .38, y -.04, -.90], .15, .09),
-    sweep([left + .23, y - .20, -.51], [left + .42, y - .43, -.04], [x + .55, y - .32, -.38], [right + .2, y + .09, -1.32], .20, .10, -.67),
-    sweep([x - 1.54, y + .15, -1.52], [x - .65, y + .26, -1.87], [x + 1.39, y + .30, -1.65], [x + 2.7, y + .45, -1.93], .12, .08),
-    sweep([left -.86, y - .09, -1.08], [left + .25, y -.16, -1.44], [x + 1.45, y + .23, -1.63], [right + .12, y + .29, -1.52], .17, .07),
-    sweep([left - 1.12, y - .19, -.31], [x - 1.10, y - .71, .23], [x + 2.25, y - .31, .37], [right + .27, y + .03, -.48], .19, .12),
-  ]
+  const floor = narrow ? .06 : -2.34
+  const left = narrow ? -5.45 : -2.65
+  return flowingLayers([
+    [left, floor + .08, -1.04], [left + 1.84, floor - .15, -.19],
+    [1.38, floor -.19, .22], [4.28, floor -.11, .02], [5.81, floor + .25, -.76],
+  ], .64)
 }
 
 function resolution(narrow: boolean) {
-  const lower = narrow ? .35 : -2.10
-  const left = narrow ? -5.73 : -2.35
-  return [
-    sweep([left, lower -.22, -.73], [left + 1.58, lower - .61, .77], [4.54, lower -.52, .45], [6.42, lower + .77, -.12], .30, .14, 1.03),
-    sweep([left - .70, lower -.24, -.97], [left + .93, lower -.65, .15], [4.31, lower -.66, .22], [6.13, lower + .47, -.78], .18, .11, -.95),
-    sweep([2.06, lower -.62, -.49], [4.45, lower -.59, .17], [5.94, lower + .14, .17], [6.51, lower + .92, -1.04], .21, .12, .6),
-    sweep([3.78, lower -.39, -1.39], [4.76, lower -.75, -.97], [6.03, lower + .23, -.29], [6.27, lower + 1.03, -1.84], .18, .09),
-    sweep([left -.70, lower + .12, -1.64], [left -.04, lower + .35, -1.22], [1.78, lower + .73, -2.51], [3.16, lower + .97, -2.43], .23, .09),
-    sweep([left -.35, lower -.18, -.52], [left + 2.02, lower -.74, .15], [4.97, lower -.74, .26], [6.33, lower + .68, .24], .17, .10),
-  ]
+  const floor = narrow ? -.02 : -2.42
+  const left = narrow ? -5.68 : -2.84
+  return flowingLayers([
+    [left, floor -.09, -.98], [left + 1.95, floor -.29, -.15], [1.84, floor -.26, .36],
+    [4.38, floor -.04, .45], [5.79, floor + .45, .21], [6.25, floor + 1.11, -.58],
+  ], .79)
 }
 
 export function livingSurfaces(narrow: boolean) {

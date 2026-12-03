@@ -30,8 +30,8 @@ The fifth study starts from the curved layering of A and the corresponding GPU t
 | Beat | Information and reason for movement | Geometry and HTML at rest | Continuation |
 |---|---|---|---|
 | Formation | Quietly scattered material finds the identity. Glyphs and surfaces give the particles specific destinations before the first reading hold. | Shaped points resolve into the actual name and introduction. Rounded lobes converge outside the text bounds to hold an open reading space. | The outer layers release along their sweep while a small part of the assembly carries forward in solid form. |
-| Transformation | Material advances along a backbone in chronological order. The camera tracks into the turn. | One continuous spine traces two levels on wide screens and follows five stacked descriptions on narrow screens. Local deposition opens each milestone without covering its copy. | The path gathers into a three-lobed particle crossing before redistributing into three banks. |
-| Organization | A compact convergence separates into three reading recesses, expressing how a problem becomes manageable. | Rounded saddle-like forms cradling Understand, Break down and Solve give each step its own space. | The recesses release their outer surfaces toward the exhibition. |
+| Transformation | Material advances along a backbone in chronological order. The camera tracks into the turn. | One continuous spine traces two levels on wide screens and follows five stacked descriptions on narrow screens. Local deposition opens each milestone without covering its copy. | The spine lowers into a wave. Particles travel along it as the three recesses form. |
+| Organization | The chronological backbone relaxes into a continuous wave with three reading recesses, giving each step a place along one problem-solving process. | Understand, Break down and Solve sit above local dips in the same surface. | The wave flattens into the exhibit sill. Travelling particles follow the moving solid backbone. |
 | Exhibition | Material gathers into a sill as the ClipMe capture opens. | The sculpture stays underneath the audited image. ClipMe keeps its source aspect ratio, caption and source action. | The sill's outer surfaces release and flow toward the open end. |
 | Resolution | The open shape carries the already revealed work forward into an unfinished form. | The exposed outer sweep extends past the exhibit while the capture remains readable. The user can inspect the camera or replay any beat. | Deterministic scrubbing returns through the same material paths. |
 
@@ -43,7 +43,7 @@ The browser ChatGPT critique used actual lab renders of the settled poses and se
 
 ### Local performance comparison
 
-Chromium at 1280 × 900 with SwiftShader and 151 warmed scrub samples per study. Input work is synchronous time spent dispatching the scrub event, updating the scene and submitting the render. The frame interval measures browser callback cadence. Neither metric isolates GPU frame time.
+These baseline measurements used commit `cdf586b`'s geometry in Chromium at 1280 × 900 with SwiftShader and 151 warmed scrub samples per study. Input work is synchronous time spent dispatching the scrub event, updating the scene and submitting the render. The frame interval measures browser callback cadence.
 
 | Study | Mean frame interval | Mean sync input | p95 sync input | Settled organization |
 |---|---:|---:|---:|---|

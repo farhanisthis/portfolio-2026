@@ -29,3 +29,14 @@ The existing indexed pieces, semantic panels and shared timeline remain in use. 
 ## Living Geometry experiment
 
 The separate Creative Motion Lab tests a solid–particle system alongside this live choreography. Its phase contract and review gate are in [Creative Motion Lab](CREATIVE_MOTION_LAB.md#study-e--living-geometry). The lab runs on its own reversible scrub coordinate and leaves the production scroll choreography intact.
+
+## Continuous flow after the journey
+
+The two existing surfaces carry the same material from the late learning path through contact. Each point keeps its place along the strip as its centerline and cross-section change. The later compositions use one connected silhouette with different functions at rest.
+
+| Chapter | Reveal and reason | HTML and reading hold | Continuation |
+|---|---|---|---|
+| Approach | The path pulls inward and relaxes into three shallow basins, giving the three problem-solving steps distinct places on one path. | Each step opens as its portion of the surface settles below the copy. | The basins drain into a low sweep that carries the eye toward the work. |
+| Exhibition | The sweep pools beneath the selected project and shifts in depth as the project selection changes. | The sill sits beneath the projected evidence and leaves its image, description, actions and project index legible. | The far end rises as the project evidence closes, opening a passage into the skills chapter. |
+| Skills | The sill curls into a continuous contour around the three levels, relating them through a shared surface. | The lists occupy separate clearings, with the contour defining the space between them. | The curve draws toward the left edge and lifts overhead. |
+| Contact | The rising curve opens a larger area for the closing statement and next actions. | The canopy stays along the left and upper edges of the content opening through the final hold. | The return link leads to the introduction. Reverse scrolling follows the same deformations. |

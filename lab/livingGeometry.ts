@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { livingSurfaces, surfacePoint } from './livingSurfaces'
+import { flowCoordinate, livingSurfaces, surfacePoint } from './livingSurfaces'
 import { deposition, livingTime, localReveal } from './livingTimeline'
 import { mix, smooth, surfaceMaterial, tau } from './studies'
 import type { Study, Theme } from './studies'
@@ -15,6 +15,7 @@ const releaseEnd = Array.from({ length: layers }, (_, layer) => .45 + layer * .0
 const depositStart = Array.from({ length: layers }, (_, layer) => deposition(layer))
 const depositEnd = .982
 const frontRange = 1.025
+const guideSteps = 24
 
 const coordinates: number[] = []
 const sweepOrder: number[] = []
@@ -88,11 +89,14 @@ function cloudMaterial() {
       time: { value: 0 }, phase: { value: 0 }, ratio: { value: Math.min(devicePixelRatio, 1.6) }, word: { value: 1 },
       release: { value: Array(layers).fill(0) }, deposit: { value: Array(layers).fill(0) },
       releaseStart: { value: releaseStart }, releaseEnd: { value: releaseEnd }, depositStart: { value: depositStart },
+      backbone: { value: Array.from({ length: guideSteps + 1 }, () => new THREE.Vector3()) },
       depositEnd: { value: depositEnd }, frontRange: { value: frontRange },
       silver: { value: new THREE.Color() }, warm: { value: new THREE.Color() }, letters: { value: new THREE.Color() },
     },
     vertexShader: `
       attribute vec3 destination, traits;
+      attribute float streamIndex;
+      uniform vec3 backbone[${guideSteps + 1}];
       uniform float time, phase, ratio, word;
       uniform float release[6], deposit[6];
       uniform float releaseStart[6], releaseEnd[6], depositStart[6], depositEnd, frontRange;
@@ -113,12 +117,16 @@ function cloudMaterial() {
         float arc = sin(travel * 3.14159265);
         vec3 path = mix(position, destination, travel);
         float current = sin(travel * 4.6 + order * 4.3 + strand * .69);
-        path += arc * vec3(current * .49, (.67 + .44 * current) * cos(strand * .77 + phase * .71),
-          1.18 + .47 * sin(strand + order * 5.3));
-        if (phase > 1.5 && phase < 2.5) {
-          float turn = order * 4.8 + strand * 2.0944;
-          vec3 crossing = vec3(1.92 * sin(turn), .58 + 1.13 * sin(2. * turn), .8 + .74 * cos(3. * turn));
-          path = mix(path, crossing, .85 * arc * arc);
+        if (phase < 1.5) {
+          path += arc * vec3(current * .49, (.67 + .44 * current) * cos(strand * .77 + phase * .71),
+            1.18 + .47 * sin(strand + order * 5.3));
+        } else {
+          float swell = sin(3.14159265 * order);
+          float lift = phase < 2.5 ? .42 : -.24;
+          path += arc * vec3(0., lift * swell, -.48 * swell);
+          int i = min(${guideSteps - 1}, int(streamIndex));
+          vec3 stream = mix(backbone[i], backbone[i+1], streamIndex - float(i));
+          path = mix(path, stream, .74 * arc * arc);
         }
         float lifted = smoothstep(order - .019, order + .024, release[layer]);
         float remaining = 1. - smoothstep(order - .024, order + .031, deposit[layer]);
@@ -199,6 +207,7 @@ export function livingGeometry(): Study {
   const origin = new THREE.BufferAttribute(new Float32Array(samples * 3), 3).setUsage(THREE.DynamicDrawUsage)
   const destination = origin.clone()
   const traits = new Float32Array(samples * 3)
+  const streamIndex = new Float32Array(samples)
   const scatter = new Float32Array(samples * 3)
   const targets = Array.from({ length: 5 }, () => new Float32Array(samples * 3))
   const azimuth = new Float32Array(samples)
@@ -207,6 +216,7 @@ export function livingGeometry(): Study {
     const isGlyph = layer >= layers
     const along = isGlyph ? random() : ((index % cloudPerLayer) + .17 + random() * .65) / cloudPerLayer
     traits.set([along, random(), isGlyph ? 6 : layer], index * 3)
+    streamIndex[index] = Math.acos(1 - 2 * flowCoordinate(layer, along)) / Math.PI * guideSteps
     azimuth[index] = random() * tau
     const x = (random() - .5) * 12.7
     const y = (random() + random() - 1) * 3.0 + .48 * Math.sin(x * .44)
@@ -215,6 +225,7 @@ export function livingGeometry(): Study {
   geometry.setAttribute('position', origin)
   geometry.setAttribute('destination', destination)
   geometry.setAttribute('traits', new THREE.BufferAttribute(traits, 3))
+  geometry.setAttribute('streamIndex', new THREE.BufferAttribute(streamIndex, 1))
   const material = cloudMaterial()
   const cloud = new THREE.Points(geometry, material)
   cloud.frustumCulled = false
@@ -324,13 +335,22 @@ export function livingGeometry(): Study {
       const live = liveKeel.geometry.getAttribute('position')
       const arc = smooth(.12, .93, t)
       const lift = Math.sin(Math.PI * arc)
-      const height = from >= 3 ? -.42 : .8
+      const height = from >= 3 ? -.24 : from === 2 ? .42 : .8
       for (let i = 0; i < sweepOrder.length; i++) {
         const j = i * 3
-        live.setXYZ(i, mix(source[j], target[j], arc), mix(source[j + 1], target[j + 1], arc) + height * lift,
-          mix(source[j + 2], target[j + 2], arc) - 1.3 * lift)
+        const swell = from < 2 ? 1 : Math.sin(Math.PI * sweepOrder[i])
+        live.setXYZ(i, mix(source[j], target[j], arc), mix(source[j + 1], target[j + 1], arc) + height * lift * swell,
+          mix(source[j + 2], target[j + 2], arc) - (from < 2 ? 1.3 : .48) * lift * swell)
       }
       live.needsUpdate = true
+      if (from >= 2) {
+        // Opposite cross-section vertices give the center of the solid strand during the morph.
+        for (let index = 0; index <= guideSteps; index++) {
+          const vertex = Math.round(index * rows / guideSteps) * (sides + 1)
+          material.uniforms.backbone.value[index].fromBufferAttribute(live, vertex)
+            .lerp(point.fromBufferAttribute(live, vertex + sides / 2), .5)
+        }
+      }
       liveKeel.geometry.computeVertexNormals()
       // The retained surface is continuous once it finishes forming.
       banks[0][keep].front.value = -1

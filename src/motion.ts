@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ease, getPose, stationReveals, uncoil } from './path'
 import { chapterAt, lastBeat, projectAt, projectStops } from './story'
+import { storyShape } from './storyTiming'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -40,11 +41,12 @@ export function useMotion(animated: boolean, selectProject: (index: number) => v
       const lateHold = 1 - ease(3.78, 3.98, beat)
       surface.style.setProperty('--late-0', String(ease(3.05, 3.34, beat) * lateHold))
       surface.style.setProperty('--late-1', String(ease(3.27, 3.57, beat) * lateHold))
-      const approach = 1 - ease(5.78, 6.34, beat)
-      const skills = 1 - ease(13.26, 13.75, beat)
+      const shape = storyShape(beat)
+      const approach = 1 - ease(.12, .63, shape.gallery)
+      const skills = 1 - ease(.04, .32, shape.closing)
       for (let index = 0; index < 3; index++) {
-        surface.style.setProperty(`--step-${index}`, String(ease(4.55 + index * .15, 4.98 + index * .15, beat) * approach))
-        surface.style.setProperty(`--skill-${index}`, String(ease(12.06 + index * .15, 12.53 + index * .15, beat) * skills))
+        surface.style.setProperty(`--step-${index}`, String(ease(.17 + index * .13, .64 + index * .13, shape.approach) * approach))
+        surface.style.setProperty(`--skill-${index}`, String(ease(.23 + index * .13, .66 + index * .13, shape.modules) * skills))
       }
       const project = projectAt(beat)
       const distance = Math.abs(beat - projectStops[project])
@@ -54,7 +56,7 @@ export function useMotion(animated: boolean, selectProject: (index: number) => v
       surface.style.setProperty('--approach-heading', String(ease(4.48, 4.74, beat) * approach))
       surface.style.setProperty('--work-heading', String(ease(6.36, 6.62, beat) * gallery))
       surface.style.setProperty('--learning-heading', String(ease(11.95, 12.23, beat) * skills))
-      surface.style.setProperty('--closing', String(ease(13.95, 14.76, beat)))
+      surface.style.setProperty('--closing', String(ease(.48, .99, shape.closing)))
       if (project !== lastProject) {
         lastProject = project
         selectProject(project)
