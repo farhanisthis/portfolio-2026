@@ -12,5 +12,5 @@
     "verbatimModuleSyntax": true,
     "types": ["vite/client"]
   },
-  "include": ["src", "lab", "prototype", "sculpture-review", "sculpture-candidates", "vite.config.ts"]
+  "include": ["src", "lab", "prototype", "sculpture-review", "sculpture-candidates", "reference-benchmark", "vite.config.ts"]
 }

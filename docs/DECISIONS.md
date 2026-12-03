@@ -101,3 +101,7 @@ The owner rejected the prototype sculpture's geometric and material quality and 
 ## Blender candidate review
 
 The owner declined Peel's silhouette and authorized three Blender candidates. Preserve Peel at `checkpoint/pre-blender-candidates`. The [new review](SCULPTURE_CANDIDATES.md) includes only the three forms and isolated deformation studies. Candidate selection precedes portfolio choreography or integration.
+
+## Static reference fidelity gate
+
+The owner declined the three candidates and moved approval to one static browser benchmark using the supplied opening frame. Preserve the candidates at `checkpoint/pre-fidelity-benchmark`. The [benchmark](REFERENCE_FIDELITY.md) uses a structured Blender extrusion, a Cycles study and an actual Three.js render. The original design proposal remains written while the benchmark awaits visual approval.

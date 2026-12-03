@@ -61,3 +61,7 @@
 - [x] Bake three Blender-authored master candidates with isolated deformation and release studies
 - [x] Capture browser-rendered inspection views, performance and forward/reverse evidence
 - [ ] Obtain owner selection among Mantle, Crest and Tandem
+
+- [x] Build a structured static benchmark from the supplied opening pose
+- [x] Capture Cycles, browser, clay, lighting and silhouette comparisons
+- [ ] Obtain visual approval before building the original portfolio sculpture

@@ -172,3 +172,9 @@ Update after each milestone: implemented work, changed files, preview URL/proces
 - Baked and reviewed Mantle, Crest and Tandem in Blender 4.5.16 LTS and Chromium. Each master has 16,000 triangles, one connected component and zero nonmanifold edges. Every release study changes from one to two components. Reverse scrubbing matched all 27 paired browser screenshots.
 - Archived clay, optical and diagnostic inspection views, material comparisons and side-by-side reference frames. Chromium with SwiftShader at 1440 × 1000 reported p95 browser callbacks of 16.8–16.9 ms and p95 CPU submission of 0.8–0.9 ms during the test. These measurements do not establish physical GPU performance. Keyboard candidate selection and the 390 px review layout passed.
 - Peel and the portfolio are preserved. Candidate selection is pending. See [the candidate review notes](SCULPTURE_CANDIDATES.md).
+
+## Static reference fidelity benchmark
+
+- Reconstructed the supplied 0.75-second opening pose with a Bézier contour, rounded extrusion and deeper upper side wall in Blender. Captured the neutral clay and Cycles optical renders and the actual Three.js render from matched 1200 × 750 framing.
+- Verified all four browser material settings, keyboard interaction and the 390 px review layout in Chromium. The production build excludes the benchmark route. The thresholded mask overlap was 0.8323; halo and highlight pixels affect that measurement.
+- Saved the editable Blender project, the build and comparison scripts, the browser benchmark and a written original sculpture proposal. The benchmark still differs from the supplied shot in its optical halo, highlight bands and floor reflection. See [the fidelity review](REFERENCE_FIDELITY.md).

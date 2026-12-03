@@ -23,6 +23,8 @@ The development server prints [http://localhost:5173/](http://localhost:5173/) a
 
 ## Development-only lab
 
+Open the [static reference-fidelity benchmark](http://localhost:5173/reference-benchmark/) to compare the dark base, coloured rims, optical studio and neutral clay on the same contour. See [the benchmark notes](docs/REFERENCE_FIDELITY.md).
+
 Open the [Blender master candidates](http://localhost:5173/sculpture-candidates/) to inspect Mantle, Crest and Tandem and scrub their isolated deformation studies. See the [candidate construction notes](docs/SCULPTURE_CANDIDATES.md).
 
 Open the [Peel master sculpture review](http://localhost:5173/sculpture-review/) to inspect the same mesh in clay, optical, wireframe and normal modes. The [audit and asset notes](docs/MASTER_SCULPTURE.md) document its construction and approval gate.

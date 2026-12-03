@@ -25,3 +25,5 @@ For the separate `/prototype/` route, follow [the reference analysis and storybo
 The current approval gate is the isolated master sculpture. Follow [the master-asset audit and review](docs/MASTER_SCULPTURE.md). Defer new sculpture transformations and portfolio integration until the owner approves the static form, clay, material and inspection evidence.
 
 The owner declined Peel and authorized three Blender-authored alternatives plus isolated deformation feasibility studies. Follow [the candidate review](docs/SCULPTURE_CANDIDATES.md) for this pass. Keep Peel and the portfolio on their existing routes. Candidate selection gates further choreography and integration.
+
+The owner declined the three candidates and requested one static reference-fidelity benchmark. Follow [the benchmark and approval gate](docs/REFERENCE_FIDELITY.md). The written original proposal is part of this milestone. Modelling the original sculpture, animation and integration require explicit visual approval first.

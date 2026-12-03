@@ -1,0 +1,16 @@
+
+:root { color-scheme:dark; color:#f6f1fd; background:#100e17; font:16px 'Manrope Variable',sans-serif; }
+* { box-sizing:border-box; }
+body,h1,figure { margin:0; }
+main { max-width:1390px; padding:clamp(1rem,4vw,3rem); margin:auto; }
+header { display:flex; justify-content:space-between; align-items:center; gap:1.1rem; flex-wrap:wrap; margin-bottom:1rem; }
+h1 { font-size:clamp(1.35rem,3vw,2.4rem); letter-spacing:-.06em; }
+.controls { display:flex; gap:.42rem; flex-wrap:wrap; }
+button { color:inherit; border:1px solid #514963; background:#171420; border-radius:.35rem; padding:.44rem .65rem; cursor:pointer; font:650 .73rem 'Manrope Variable',sans-serif; }
+button[aria-pressed='true'] { color:#180d27; background:#eadcf9; border-color:#eadcf9; }
+button:focus-visible { outline:2px solid #d6baf4; outline-offset:3px; }
+.frame { position:relative; aspect-ratio:8/5; width:100%; background:#030205; overflow:hidden; }
+canvas { display:block; width:100%; height:100%; }
+figcaption { position:absolute; inset:auto auto 1rem 1rem; padding:.6rem; background:#171420; font-size:.75rem; }
+body.capture main { max-width:none; padding:0; }
+body.capture header { display:none; }
