@@ -75,3 +75,5 @@ export const projects: readonly Project[] = [
     repository: `${github}/recomp`,
   },
 ]
+
+export const exhibitRatio = (project: Project) => project.image ? 1008 / (project.image.height ?? 520) : 1.95

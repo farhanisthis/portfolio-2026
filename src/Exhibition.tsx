@@ -1,7 +1,7 @@
 import { useRef } from 'react'
-import type { KeyboardEvent } from 'react'
+import type { CSSProperties, KeyboardEvent } from 'react'
 import { Chapter } from './Chapters'
-import { projects } from './projects'
+import { exhibitRatio, projects } from './projects'
 
 export default function Exhibition({ animated, selected, select }: {
   animated: boolean
@@ -44,7 +44,8 @@ export default function Exhibition({ animated, selected, select }: {
         <div className="exhibition__stage">
           {projects.map((project, index) => (
             <article className="exhibit" key={project.id} id={`exhibit-${project.id}`} role="tabpanel"
-              aria-labelledby={`tab-${project.id}`} hidden={selected !== index} tabIndex={0}>
+              aria-labelledby={`tab-${project.id}`} hidden={selected !== index} tabIndex={0}
+              style={{ '--exhibit-ratio': exhibitRatio(project) } as CSSProperties}>
               <p className="eyebrow">{project.category}</p>
               <h3>{project.name}</h3>
               <p>{project.context}</p>

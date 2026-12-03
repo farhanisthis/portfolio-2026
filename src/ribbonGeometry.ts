@@ -14,6 +14,8 @@ const porcelain = new THREE.Color('#e0e4dd')
 const innerPorcelain = new THREE.Color('#91a5aa')
 const studioShell = new THREE.Color('#bdc0ba')
 const studioFold = new THREE.Color('#839b9f')
+const frameShell = new THREE.Color('#52616d')
+const frameFold = new THREE.Color('#a6b0b7')
 
 function spinePoint(u: number, pose: Pose, out: THREE.Vector3) {
   const p = uncoil(u, pose)
@@ -159,6 +161,7 @@ export function createStructure() {
   const foldTint = new THREE.Color()
   let previousAtmosphere = -1
   let previousStudio = -1
+  let previousFrame = -1
 
   return {
     shell: shell.geometry,
@@ -166,12 +169,14 @@ export function createStructure() {
     update(pose: Pose, exhibit?: ExhibitFrame) {
       const shape = storyShape(pose.beat)
       const studio = ease(5.9, 6.8, pose.beat) * (1 - ease(11.78, 12.67, pose.beat)) + ease(13.43, 14.4, pose.beat)
-      const colorChanged = previousAtmosphere !== pose.atmosphere || previousStudio !== studio
+      const frameAmount = shape.gallery * (1 - shape.modules)
+      const colorChanged = previousAtmosphere !== pose.atmosphere || previousStudio !== studio || previousFrame !== frameAmount
       if (colorChanged) {
-        shellTint.copy(titanium).lerp(porcelain, pose.atmosphere).lerp(studioShell, studio)
-        foldTint.copy(innerTitanium).lerp(innerPorcelain, pose.atmosphere).lerp(studioFold, studio)
+        shellTint.copy(titanium).lerp(porcelain, pose.atmosphere).lerp(studioShell, studio).lerp(frameShell, frameAmount)
+        foldTint.copy(innerTitanium).lerp(innerPorcelain, pose.atmosphere).lerp(studioFold, studio).lerp(frameFold, frameAmount)
         previousAtmosphere = pose.atmosphere
         previousStudio = studio
+        previousFrame = frameAmount
       }
       let vertex = 0
       for (let ring = 0; ring < pieceCount * (SECTIONS + 1); ring++) {

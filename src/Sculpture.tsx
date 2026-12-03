@@ -9,6 +9,8 @@ import type { Pose } from './path'
 import type { Motion } from './motion'
 import { branchCenters, flowingCenter, lateBay, laterStations, skillAnchors } from './storyGeometry'
 import { exhibitOpening, storyShape } from './storyTiming'
+import { projectAt } from './story'
+import { exhibitRatio, projects } from './projects'
 import { createStudioLighting } from './studioLighting'
 
 interface SculptureProps {
@@ -23,6 +25,7 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
   const screenPoint = useMemo(() => new THREE.Vector3(), [])
   const frame = useMemo(() => ({
     center: new THREE.Vector3(), horizontal: new THREE.Vector3(), vertical: new THREE.Vector3(),
+    halfWidth: 0, halfHeight: 0,
   }), [])
   const shellMaterial = useRef<THREE.MeshPhysicalMaterial>(null)
   const foldMaterial = useRef<THREE.MeshStandardMaterial>(null)
@@ -30,7 +33,8 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
   const key = useRef<THREE.DirectionalLight>(null)
   const state = useRef({
     fonts: false, compiling: false, compiled: false, frame: false, finished: false, particlesReady: false,
-    start: null as number | null, skip: false, width: 0, height: 0, lastPose: -1, lastOpening: -1, lastAspect: 0,
+    start: null as number | null, skip: false, width: 0, height: 0,
+    lastPose: -1, lastOpening: -1, lastWidth: 0, lastHeight: 0,
   })
   const canvas = useThree(({ gl }) => gl.domElement)
   const invalidate = useThree((state) => state.invalidate)
@@ -120,18 +124,22 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
       camera.lookAt(sidestep * 0.27 + .2 * pose.arrival + .49 * journeyTrack + .25 * workshop + .58 * closing,
         .07 - .26 * pose.arrival + .18 * workshop - .30 * modules + .58 * closing + compactNetwork, cameraZ - 11.71)
       camera.updateMatrixWorld()
-      if (gate.lastPose !== pose.master || gate.lastOpening !== pose.opening || gate.lastAspect !== aspect) {
+      if (gate.lastPose !== pose.master || gate.lastOpening !== pose.opening
+        || gate.lastWidth !== size.width || gate.lastHeight !== size.height) {
         const halfWidth = Math.min(size.width * .396, size.height * .75) / 2
-        const halfHeight = halfWidth / 1.95
+        const halfHeight = halfWidth / exhibitRatio(projects[projectAt(beat)])
         const opening = exhibitOpening(beat)
         const depth = screenPoint.set(0, 0, journeyDepth + 1.25 - focus * 1.32).project(camera).z
         frame.center.set(.441, -.02, depth).unproject(camera)
-        frame.horizontal.set(.441 + 2 * (halfWidth * opening + 11) / size.width, -.02, depth).unproject(camera).sub(frame.center)
-        frame.vertical.set(.441, -.02 + 2 * (halfHeight + 10) / size.height, depth).unproject(camera).sub(frame.center)
+        frame.horizontal.set(.441 + 2 / size.width, -.02, depth).unproject(camera).sub(frame.center)
+        frame.vertical.set(.441, -.02 + 2 / size.height, depth).unproject(camera).sub(frame.center)
+        frame.halfWidth = halfWidth * opening + 3
+        frame.halfHeight = halfHeight + 3
         model.update(pose, gallery > 0 && modules < 1 ? frame : undefined)
         gate.lastPose = pose.master
         gate.lastOpening = pose.opening
-        gate.lastAspect = aspect
+        gate.lastWidth = size.width
+        gate.lastHeight = size.height
       }
       const identityOpacity = ease(5.7, 10.7, approachZ)
       if (identityOpacity > 0) {
@@ -140,8 +148,8 @@ function Scene({ motion, ready, unavailable }: SculptureProps) {
       }
       stage!.style.setProperty('--identity-distance', String(identityOpacity))
       stage!.style.setProperty('--atmosphere', String(pose.atmosphere * (1 - studio)))
-      shellMaterial.current!.roughness = mix(mix(0.43, 0.52, pose.atmosphere), .39, gather)
-      shellMaterial.current!.metalness = mix(mix(0.65, 0.25, pose.atmosphere), .45, gather)
+      shellMaterial.current!.roughness = mix(mix(mix(0.43, 0.52, pose.atmosphere), .39, gather), .33, workshop)
+      shellMaterial.current!.metalness = mix(mix(mix(0.65, 0.25, pose.atmosphere), .45, gather), .63, workshop)
       shellMaterial.current!.clearcoat = mix(mix(0.13, 0.01, pose.atmosphere), .13, gather)
       foldMaterial.current!.roughness = mix(mix(0.44, 0.66, pose.atmosphere), .48, gather)
       foldMaterial.current!.metalness = mix(mix(0.56, 0.18, pose.atmosphere), .43, gather)

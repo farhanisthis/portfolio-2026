@@ -319,6 +319,11 @@ h1 { font-size: clamp(3.75rem, 10.6vw, 10.7rem); line-height: .89; margin: .105e
 .exhibit h4 { margin: 0 0 .28rem; font-size: .86rem; }
 .exhibit figure { margin: 1.35rem 0; }
 .exhibit img { display: block; width: 100%; height: auto; border: 1px solid #60706e; }
+.experience:not(.experience--animated) .exhibit img {
+  border-color: #7a8992;
+  border-radius: 7px;
+  box-shadow: 0 2px 0 #101c24, 0 10px 24px -16px #070c10;
+}
 .exhibit figcaption { color: var(--chapter-muted); font: .72rem/1.4 var(--mono); margin-top: .45rem; }
 .exhibit__evidence { border-top: 1px solid var(--chapter-seam); padding-top: 1rem; margin-top: 1.4rem; }
 .exhibit ul, .exhibit__links { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; }
@@ -573,7 +578,8 @@ body:has(.resume) { color-scheme: light; background: #f7f6f0; color: #252a25; }
   width: min(36vw, 31rem);
   outline-offset: .65rem;
   --exhibit-width: min(39.6vw, 75svh);
-  --exhibit-height: calc(var(--exhibit-width) / 1.95);
+  --exhibit-height: calc(var(--exhibit-width) / var(--exhibit-ratio, 1.95));
+  --exhibit-mask: inset(0 calc((1 - var(--project-reveal, 0)) * 50%) round 7px);
 }
 .experience--animated .exhibit > :not(figure, .exhibit__evidence) {
   clip-path: inset(0 0 calc((1 - var(--project-reveal, 0)) * 100%));
@@ -598,10 +604,9 @@ body:has(.resume) { color-scheme: light; background: #f7f6f0; color: #252a25; }
   border: 0;
   height: var(--exhibit-height);
   object-fit: contain;
-  background: #10181d;
-  clip-path: inset(0 calc((1 - var(--project-reveal, 0)) * 50%));
+  clip-path: var(--exhibit-mask);
 }
-.experience--animated .exhibit figcaption { margin-top: 1.55rem; color: inherit; font-size: .66rem; opacity: var(--project-reveal, 0); }
+.experience--animated .exhibit figcaption { margin-top: .95rem; color: inherit; font-size: .66rem; opacity: var(--project-reveal, 0); }
 .experience--animated .exhibit:has(figure) .exhibit__evidence { opacity: var(--project-reveal, 0); }
 
 .experience--animated .exhibit:not(:has(figure)) .exhibit__evidence {
@@ -609,13 +614,14 @@ body:has(.resume) { color-scheme: light; background: #f7f6f0; color: #252a25; }
   left: 72.05vw;
   top: 51svh;
   width: var(--exhibit-width);
-  min-height: var(--exhibit-height);
+  height: var(--exhibit-height);
+  margin: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding: clamp(.5rem, 2vw, 1.55rem);
-  background: #162229;
-  clip-path: inset(0 calc((1 - var(--project-reveal, 0)) * 50%));
+  background: #142028;
+  clip-path: var(--exhibit-mask);
   transform: translate(-50%, -50%);
   color: var(--chapter-ink);
 }

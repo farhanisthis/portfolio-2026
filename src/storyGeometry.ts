@@ -35,12 +35,36 @@ const sill = spine([
   [-3.84, -3.31, -1.19], [-2.44, -3.12, -.80], [-.75, -2.96, -.22], [1.18, -2.75, .34],
   [3.42, -2.58, 1.02], [5.69, -2.46, .34], [6.74, -1.35, -.73],
 ])
-const aperture = spine([
-  [-.72, -1, .20], [.72, -1, .12], [.98, -.92, .01], [1, -.62, -.12],
-  [1, .66, -.07], [.98, .93, .03], [.73, 1, .12], [-.73, 1, .18],
-  [-.98, .93, .11], [-1, .63, -.05], [-1, -.68, -.11], [-.98, -.94, .04], [-.61, -1, .12],
-])
-export type ExhibitFrame = { center: Vector3; horizontal: Vector3; vertical: Vector3 }
+export type ExhibitFrame = {
+  center: Vector3
+  horizontal: Vector3
+  vertical: Vector3
+  halfWidth: number
+  halfHeight: number
+}
+
+function aperturePoint(u: number, frame: ExhibitFrame, out: Vector3) {
+  const { halfWidth: w, halfHeight: h } = frame
+  const radius = Math.min(10, w * .80)
+  // Assign each corner its own parameter interval so its radius stays smooth during the reveal.
+  const section = (u % 1) * 8
+  const edge = Math.floor(section)
+  const t = section - edge
+  let x: number
+  let y: number
+  switch (edge) {
+    case 0: x = mix(-w + radius, w - radius, t); y = -h; break
+    case 2: x = w; y = mix(-h + radius, h - radius, t); break
+    case 4: x = mix(w - radius, -w + radius, t); y = h; break
+    case 6: x = -w; y = mix(h - radius, -h + radius, t); break
+    default: {
+      const theta = (edge - 3 + t * 2) * Math.PI / 4
+      x = (edge < 4 ? w - radius : -w + radius) + radius * Math.cos(theta)
+      y = (edge === 1 || edge === 7 ? -h + radius : h - radius) + radius * Math.sin(theta)
+    }
+  }
+  return out.copy(frame.center).addScaledVector(frame.horizontal, x).addScaledVector(frame.vertical, y)
+}
 const contour = spine([
   [-6.16, -.44, -.64], [-4.29, -1.22, .19], [-2.67, -1.10, .27], [-.58, -.48, -.75],
   [1.28, -1.21, .38], [3.26, -1.51, .24], [5.64, -1.08, -.63],
@@ -62,15 +86,15 @@ const center = new Vector3()
 const tangent = new Vector3()
 const span = new Vector3()
 const normal = new Vector3()
+const cameraNormal = new Vector3()
 
 export function flowingCenter(u: number, shape: StoryShape, out: Vector3, exhibit?: ExhibitFrame) {
   gathering.getPoint(u, out)
   if (shape.approach > 0) out.lerp(pockets.getPoint(u, sample), shape.approach)
   if (shape.gallery > 0) {
     if (exhibit) {
-      const { x, y, z } = aperture.getPoint(u, sample)
-      sample.copy(exhibit.center).addScaledVector(exhibit.horizontal, x).addScaledVector(exhibit.vertical, y)
-      sample.z += z - journeyDepth
+      aperturePoint(u, exhibit, sample)
+      sample.z -= journeyDepth
     } else {
       sill.getPoint(u, sample)
       sample.z -= shape.focus * 1.32
@@ -85,20 +109,24 @@ export function flowingCenter(u: number, shape: StoryShape, out: Vector3, exhibi
 }
 
 export function prepareFlow(u: number, shape: StoryShape, exhibit?: ExhibitFrame) {
-  const exhibition = shape.gallery * (1 - shape.modules)
+  const exhibition = exhibit ? shape.gallery * (1 - shape.modules) : 0
   flowingCenter(u, shape, center, exhibit)
   flowingCenter(Math.min(1, u + .001), shape, tangent, exhibit)
     .sub(flowingCenter(Math.max(0, u - .001), shape, normal, exhibit)).normalize()
-  span.set(0, mix(.18 + .50 * Math.sin((u - .12) * Math.PI * 1.65), .14, exhibition), 1)
-    .addScaledVector(tangent, -span.dot(tangent)).normalize()
+  span.set(0, .18 + .50 * Math.sin((u - .12) * Math.PI * 1.65), 1)
+  if (exhibit) span.lerp(cameraNormal.crossVectors(exhibit.horizontal, exhibit.vertical).normalize(), exhibition)
+  span.addScaledVector(tangent, -span.dot(tangent)).normalize()
   normal.crossVectors(tangent, span).normalize()
 
   const main = Math.sin(Math.PI * u) ** .58
   const pooling = mix(1, .81 + .19 * Math.sin(Math.PI * u * 3) ** 2, shape.approach)
+  const pixel = exhibit?.vertical.length() ?? 0
   return {
-    width: (.035 + main * (1.03 + .22 * Math.sin(Math.PI * u * 1.55))) * pooling
-      * mix(1, .32 + .17 * ease(.32, .72, u), exhibition) * mix(1, 1.06, shape.closing),
-    thickness: (.014 + .118 * main) * mix(1, .90, exhibition) * mix(1, 1.25, shape.closing),
+    width: mix((.035 + main * (1.03 + .22 * Math.sin(Math.PI * u * 1.55))) * pooling
+      * mix(1, 1.06, shape.closing), pixel * 2, exhibition),
+    thickness: mix((.014 + .118 * main) * mix(1, 1.25, shape.closing), pixel * 3.8, exhibition),
+    inset: mix(1, 0, exhibition),
+    trim: exhibition * pixel,
     fork: shape.modules * (1 - shape.closing) * ease(.47, .75, u) * (1 - ease(.75, 1, u)),
   }
 }
@@ -120,9 +148,9 @@ export function shapePiece(
   if (!frame) return
 
   const width = frame.width * (lateral * (inner ? .68 : 1) + (inner ? .45 : 0))
-  const curl = frame.thickness * (height * (inner ? .68 : 1) + lateral ** 2 * .61)
-    + (inner ? .022 + frame.width * .25 : 0)
-  sample.copy(center).addScaledVector(span, width).addScaledVector(normal, curl)
+  const curl = frame.thickness * (height * (inner ? .40 + .28 * frame.inset : 1) + lateral ** 2 * .61 * frame.inset)
+    + (inner ? (.022 + frame.width * .25) * frame.inset - frame.trim * 2.4 : 0)
+  sample.copy(center).addScaledVector(span, width + (inner ? frame.trim * 1.6 : 0)).addScaledVector(normal, curl)
   if (inner) {
     sample.y -= frame.fork * .93
     sample.z -= frame.fork * .54

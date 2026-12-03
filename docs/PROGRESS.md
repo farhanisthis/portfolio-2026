@@ -132,3 +132,8 @@ Update after each milestone: implemented work, changed files, preview URL/proces
 
 - Project evidence and the projected 3D frame share a scroll value. The frame opens around the existing screenshots and around source excerpts for projects without a capture. The closing sculpture now surrounds the contact copy with an open center and a distinct résumé action.
 - All 22 skill entries have icons and visible names. Chromium decoded the logo assets, observed icons travelling during the transition and verified that all 22 settle into their groups. Checked forward and reverse scroll, project keyboard selection, restored scroll, the 718 px animated layout, the 390 px touch fallback, reduced motion and simulated context loss. The production build passed with the existing lazy WebGL size warning.
+
+## Project frame refinement
+
+- The 3D frame uses a uniform pixel-size edge and rounded corners in the camera plane. The visible opening and the image mask share the same scroll value. Each project screenshot keeps its native aspect ratio. Source excerpts sit inside the same frame when a project has no image.
+- Inspected Chromium renders of the settled frame and intermediate scroll positions, checked forward and reverse navigation and project selection, and inspected the 718 px animated exhibit. The production build passed.
