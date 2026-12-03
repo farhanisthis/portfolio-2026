@@ -12,6 +12,12 @@ export default defineConfig({
           if (path === '/lab' || path === '/lab/') {
             request.url = query ? `/lab/index.html?${query}` : '/lab/index.html'
           }
+          if (path === '/liquid' || path === '/liquid/') {
+            request.url = query ? `/lab/liquid/index.html?${query}` : '/lab/liquid/index.html'
+          }
+          if (path === '/water-lab' || path === '/water-lab/') {
+            request.url = query ? `/lab/water/index.html?${query}` : '/lab/water/index.html'
+          }
         }
         next()
       })

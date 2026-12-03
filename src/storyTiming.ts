@@ -3,7 +3,7 @@ import { galleryEnd, projectAt, projectSpacing, projectStops, stops } from './st
 
 export function exhibitOpening(beat: number) {
   const distance = Math.abs(beat - projectStops[projectAt(beat)])
-  return (beat > projectStops.at(-1)! ? 1 : 1 - ease(.10, .41, distance))
+  return (beat > projectStops.at(-1)! ? 1 : 1 - ease(.18, .43, distance))
     * (1 - ease(11.50, 11.94, beat))
 }
 

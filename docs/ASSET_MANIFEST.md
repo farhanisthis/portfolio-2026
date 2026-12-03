@@ -35,9 +35,13 @@ The continuous prototype supersedes those three studies. `src/finGeometry.ts` ge
 
 The entrance samples glyph pixels from the existing DOM typography and barycentric points from the existing mesh buffers. It adds no external art assets. The updated local review artifacts include the entrance, a continuous forward/reverse recording, and 11 browser screenshots taken every 10% of scroll.
 
-## Current procedural geometry
+## Historical ribbon geometry
 
 `src/ribbonGeometry.ts` generates two indexed ribbon surfaces. The entrance samples their live triangles and the rendered HTML glyph layout. Lighting and reflection maps are generated locally. The recordings and screenshot sheets are local review artifacts.
+
+## Living Water
+
+`src/water/current.ts` generates the indexed primary current, two secondary flows and instanced droplets. The portfolio and lab share `src/water/optics.ts` for their procedural studio lighting and transmission. The portfolio samples its own mesh triangles and DOM glyphs for the entrance. Existing project captures and icon assets are reused.
 
 ## Project exhibition evidence
 

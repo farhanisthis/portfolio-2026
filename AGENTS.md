@@ -14,4 +14,6 @@ Inspect environment and existing files first. Preserve documentation during scaf
 
 ## Portfolio-wide sculpture
 
+The owner approved integrating Living Water on the portfolio route. Use the shared optics from [the water laboratory](docs/LIVING_WATER.md) and the chapter plan in [Continuous choreography](docs/CONTINUOUS_CHOREOGRAPHY.md). The water plan supersedes the ribbon and short entrance specifications above. The normal-motion entrance takes approximately 4.8 seconds after readiness. A page reload starts at 0% and replays the entrance. Fresh direct chapter links and back/forward history retain their destination. Shared scroll, verified content, accessibility, and deployment controls still apply.
+
 Use one persistent asset, camera and native-scroll coordinate from the particle entrance to the final contact reading hold. Follow docs/CONTINUOUS_CHOREOGRAPHY.md. Later chapters use the existing pieces in genuinely different forms and physically create space for semantic content. The complete 2021–2026 journey is one continuous chapter.

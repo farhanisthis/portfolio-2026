@@ -1,0 +1,39 @@
+:root { color: #edf6f6; background: #10191e; color-scheme: dark; font: 14px "Manrope Variable", sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+#track { height: 350svh; }
+#stage { height: 100svh; min-height: 340px; position: sticky; top: 0; overflow: clip; background: #10191e; }
+#canvas, canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+header, footer, #studies { position: absolute; left: 5vw; right: 5vw; display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+header { top: 1.3rem; }
+header a { color: inherit; text-underline-offset: .26em; font-size: .82rem; }
+h1 { font-size: clamp(1.7rem, 4.5vw, 3.7rem); margin: .12em 0 0; letter-spacing: -.07em; line-height: 1.05; }
+.actions { display: flex; gap: .35rem; flex-wrap: wrap; }
+button { font: inherit; color: inherit; background: #172a33a8; border: 1px solid #9cc0c659; border-radius: 4px; padding: .52rem .7rem; cursor: pointer; }
+button:hover, button[aria-pressed=true] { background: #4667779e; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid #79bcc0; outline-offset: 4px; }
+#studies { top: clamp(6rem, 14vh, 8.5rem); justify-content: flex-start; flex-wrap: wrap; }
+#description { position: absolute; left: 5vw; bottom: 5.5rem; pointer-events: none; }
+h2 { font-size: 1.22rem; margin: 0; }
+p { margin: .22em 0 0; max-width: 46ch; }
+footer { bottom: max(1.25rem, env(safe-area-inset-bottom)); }
+label { display: flex; align-items: center; gap: .65rem; }
+input { width: min(37vw, 33rem); accent-color: #6da0aa; }
+#fallback { position: absolute; inset: 45% auto auto 5vw; }
+#arrival-name { position: absolute; top: 44%; left: 7vw; font-size: clamp(3rem,8vw,8rem); font-weight: 800; line-height: 1.06; letter-spacing: -.08em; opacity: var(--arrival-opacity,0); }
+:root[data-ivory] { color: #152c34; color-scheme: light; }
+:root[data-ivory] #stage { background: #e4e8e3; }
+:root[data-ivory] button { background: #edf2eba6; border-color: #48636c6e; }
+:root[data-ivory] button[aria-pressed=true] { background: #bccdd1; }
+@media (max-width: 640px) {
+  header, footer, #studies { left: 4vw; right: 4vw; }
+  header { top: .9rem; align-items: start; }
+  header .actions { justify-content: end; max-width: 13rem; }
+  #studies { top: 6.4rem; }
+  button { font-size: .79rem; padding: .43rem .5rem; }
+  #description { bottom: 7rem; margin-right: 4vw; }
+  #arrival-name { top: 27%; font-size: clamp(2.8rem,12vw,4.3rem); }
+  footer { flex-wrap: wrap; gap: .65rem; }
+  footer label, input { width: 100%; }
+}

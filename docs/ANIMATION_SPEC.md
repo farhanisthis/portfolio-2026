@@ -60,6 +60,10 @@ The automatic formation ends on the introduction at 0% native scroll. The compac
 
 This ribbon specification supersedes the fin and rail directions above. The earlier prototype scope ended at the journey. Assess the particle entrance in a separate cold-navigation recording that starts before the page initializes.
 
+## Active portfolio sequence
+
+[Living Water choreography](CONTINUOUS_CHOREOGRAPHY.md#living-water-portfolio-integration) supersedes the ribbon poses and timings above. After internal readiness, a 4.8-second particle entrance resolves sampled glyphs and water into HTML and the initial current. Every actual reload starts from scroll zero. A fresh chapter link skips to its chapter. The same current deforms across all six chapters. Project evidence follows the leading edge of the water, and each technology icon follows the current to its semantic group.
+
 ## Full portfolio chapter handoffs
 
 | Movement | Information revealed | Narrative reason | Geometry and HTML | Rest and continuation |

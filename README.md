@@ -6,6 +6,8 @@ Extract into a new empty project folder, open it in Codex, and submit CODEX_STAR
 After scaffolding, expected commands: `npm install`, `npm run dev`, `npm run build`. Codex must document actual commands and versions. Local preview target: http://localhost:5173. Keep a dedicated terminal running; HMR updates most changes.
 See docs/ for specifications and milestone gates.
 
+For the current material review, open the [Living Water laboratory](http://localhost:5173/water-lab) on the development server. Select a study, scroll or scrub through its motion, and switch the lighting and camera angles. See the [water study notes](docs/LIVING_WATER.md).
+
 ## Run the portfolio
 
 Use Node.js 24.21.0 and npm 12.2.0 to match the tested setup.
@@ -17,7 +19,7 @@ npm run typecheck
 npm run build
 ```
 
-The development server prints [http://localhost:5173/](http://localhost:5173/) and uses HMR. The review build lives on `develop`. A visit at the top converges from points into a readable introduction at 0% scroll. Scroll forward to follow the same ribbon through the complete learning path, problem-solving sequence, exhibition, skills network and final aperture. Reverse scrolling retraces the same composition states. The compact form appears during the automatic entrance. The navigation reaches the journey, approach, interactive project exhibition, skills and contact directly. The final chapter links to the printable résumé draft. Reloading a scrolled page restores its position. See [the progress log](docs/PROGRESS.md) for checks and limitations.
+The development server prints [http://localhost:5173/](http://localhost:5173/) and uses HMR. The review build lives on `develop`. The entry sequence converges into the name and the opening current at 0% scroll. Scroll forward to follow Living Water through the learning path, approach, projects, skills and contact. Reverse scrolling retraces the same composition states. A fresh chapter link opens its destination directly. Reloading starts at 0% and replays the entrance when motion is enabled. The final chapter links to the printable résumé draft. See [the progress log](docs/PROGRESS.md) for checks and limitations.
 
 ## Development-only lab
 

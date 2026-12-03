@@ -137,3 +137,19 @@ Update after each milestone: implemented work, changed files, preview URL/proces
 
 - The 3D frame uses a uniform pixel-size edge and rounded corners in the camera plane. The visible opening and the image mask share the same scroll value. Each project screenshot keeps its native aspect ratio. Source excerpts sit inside the same frame when a project has no image.
 - Inspected Chromium renders of the settled frame and intermediate scroll positions, checked forward and reverse navigation and project selection, and inspected the 718 px animated exhibit. The production build passed.
+
+## Living Water laboratory
+
+- Built six independent studies at `/water-lab` with dark and ivory lighting, front and oblique cameras, close-up inspection, native scroll, reverse playback and slow-motion controls.
+- Inspected the six browser-rendered studies, their impact and spreading poses, and the narrow touch layout. Chromium matched 36 forward and reverse screenshot pairs and passed reduced-motion and context-loss checks. The production build passed. Timing, research and the remaining limitations are in [Living Water](LIVING_WATER.md).
+
+## Cinematic water material review
+
+- Refined the lab’s dark and ivory studios, the liquid optics, the splash rim and the stream’s volumetric core. Combined Flow now travels relative to the camera. Added a 4.8-second lab-only particle entrance with an HTML handoff.
+- Captured all 21 scroll positions, both close-up angles in both studios, and frames around merging and breakup. The full forward and reverse record and the slow macro record both decode. Chromium passed deterministic playback, interrupted entrance, narrow layout, reduced motion and simulated context loss. See [measured limits](LIVING_WATER.md#cinematic-refinement).
+
+## Living Water portfolio review
+
+- Integrated the water medium into all six chapters on `develop`. The introduction samples the actual glyphs and opening water surfaces. The current aligns with the milestone and approach reading areas, sweeps open real project evidence, carries 22 skill icons and settles around the contact links.
+- Chromium with software WebGL matched the forward and reverse screenshots at all 11 ten-percent checkpoints. Checked all six project stops and keyboard selection, the 718 px animated layout, the 390 px document layout, reduced motion, missing WebGL and context loss. Checked fresh chapter links, reload from mid-scroll with and without cache, the skip control, and entrance readiness with a delayed scene module and 3× CPU throttling.
+- The production build and type check passed. Vite still reports a large lazy WebGL chunk. The local review artifacts include full-resolution screenshots and the recorded cold entrance with a complete forward and reverse pass. Physical-device GPU performance and Safari remain unverified.

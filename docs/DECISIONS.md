@@ -81,3 +81,11 @@ The user selected a hybrid of A's parametric surfaces and B's particle correspon
 ## 3 December 2026 · Post-journey flow
 
 The user requested a uniform, liquid-like transition between the later chapter forms. The portfolio now reshapes its existing two surfaces along continuous curves and keeps the same satin finish across the later scenes. Mesh rings share their boundary vertices during this passage. Study E uses a related waveform after its chronology and guides travelling particles along its moving solid strand. Both versions are available locally for visual review.
+
+## Living Water reset
+
+The review rejected the opaque, thick appearance of the Living Liquid prototype and chose thin water sheets, moving streams and droplet coalescence. The isolated water lab compares six behaviours with the existing content and applications available at their own routes. The owner’s visual review is the next gate.
+
+## Living Water integration
+
+The owner requested Living Water on the portfolio route. The lab and portfolio share the optical shader. The portfolio uses a scroll-driven current with authored reading spaces and the existing chapter HTML. The production route uses a 4.8-second entrance once ready. Every actual reload starts at the introduction. Fresh deep links jump to their chapter. Visual approval and public deployment remain separate decisions.

@@ -28,33 +28,32 @@ export function useMotion(animated: boolean, selectProject: (index: number) => v
       const chapter = chapterAt(beat)
       surface.dataset.progress = progress.toFixed(5)
       surface.dataset.chapter = chapter
-      surface.toggleAttribute('data-reading', current.progress <= 0.105)
+      surface.toggleAttribute('data-reading', beat < .95)
       surface.toggleAttribute('data-journey', chapter === 'beginnings' && uncoil(0.12, current) > 0.8 && current.atmosphere > 0.58)
-      surface.toggleAttribute('data-recent', beat >= 3.04)
+      surface.toggleAttribute('data-recent', beat >= 3.00)
       surface.toggleAttribute('data-ivory', (current.atmosphere > 0.54 && beat < 6.36) || chapter === 'learning')
       panels.forEach(panel => {
         panel.inert = panel.dataset.storyPanel !== chapter
       })
       stationReveals.forEach((reveal, index) => {
-        surface.toggleAttribute(`data-station-${index}`, chapter === 'beginnings' && beat < 3.04 && current.progress >= reveal)
+        surface.toggleAttribute(`data-station-${index}`, chapter === 'beginnings' && beat < 3.00 && current.progress >= reveal - .10)
       })
-      const lateHold = 1 - ease(3.78, 3.98, beat)
-      surface.style.setProperty('--late-0', String(ease(3.05, 3.34, beat) * lateHold))
-      surface.style.setProperty('--late-1', String(ease(3.27, 3.57, beat) * lateHold))
+      surface.style.setProperty('--late-0', String(ease(3.00, 3.20, beat)))
+      surface.style.setProperty('--late-1', String(ease(3.09, 3.34, beat)))
       const shape = storyShape(beat)
-      const approach = 1 - ease(.12, .63, shape.gallery)
+      const approach = 1 - ease(.74, .96, shape.gallery)
       const skills = 1 - ease(.04, .32, shape.closing)
       for (let index = 0; index < 3; index++) {
-        surface.style.setProperty(`--step-${index}`, String(ease(.17 + index * .13, .64 + index * .13, shape.approach) * approach))
+        surface.style.setProperty(`--step-${index}`, String(ease(.08 + index * .19, .37 + index * .19, shape.approach) * approach))
         surface.style.setProperty(`--skill-${index}`, String(ease(.23 + index * .13, .66 + index * .13, shape.modules) * skills))
       }
       const project = projectAt(beat)
       const gallery = 1 - ease(11.50, 11.94, beat)
       surface.style.setProperty('--project-reveal', String(exhibitOpening(beat)))
-      surface.style.setProperty('--approach-heading', String(ease(4.48, 4.74, beat) * approach))
+      surface.style.setProperty('--approach-heading', String(ease(4.43, 4.65, beat)))
       surface.style.setProperty('--work-heading', String(ease(6.36, 6.62, beat) * gallery))
       surface.style.setProperty('--learning-heading', String(ease(11.95, 12.23, beat) * skills))
-      surface.style.setProperty('--closing', String(ease(.48, .99, shape.closing)))
+      surface.style.setProperty('--closing', String(ease(.31, .82, shape.closing)))
       if (project !== lastProject) {
         lastProject = project
         selectProject(project)

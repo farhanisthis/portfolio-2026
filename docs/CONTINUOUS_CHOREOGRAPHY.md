@@ -50,3 +50,16 @@ The two existing surfaces carry the same material from the late learning path th
 | Contact | The two surfaces sweep around an open center as the title and actions come into view. | The open form holds around the closing statement and the résumé and profile links. The return link reverses the journey. |
 
 The project aperture follows a rounded rectangle in the camera plane. It tracks the bounds of each screenshot at its native aspect ratio. Both surfaces narrow into a dark edge and a fine highlight. During selection, the sides follow the same horizontal opening as the HTML, then the edge separates from the image as the sculpture flows into Skills.
+
+## Living Water portfolio integration
+
+With owner approval, the portfolio now uses the same optics as the Water Lab. This sequence supersedes the ribbon poses above.
+
+| Chapter | Water motion and content reveal | Reading hold and handoff |
+|---|---|---|
+| Introduction | Scattered points collect into the name and the opening water surface, then resolve into text and water. | An asymmetric sweep keeps the identity open and stretches into the learning path. |
+| Journey | The flow threads past the five milestones, opening each reading position as it reaches it. | A continuous channel holds beneath the copy, then divides into the three problem-solving branches. |
+| Approach | Three branches create separate reading positions for the three steps. | The branches join and feed the leading edge of the project sweep. |
+| Work | A water sheet travels from the left edge of each exhibit. Its leading edge drives the same mask as the screenshot or source excerpt. | The sheet drains below the image, then regathers as the next project approaches. |
+| Skills | Droplets travel along the channels, carrying the technology tokens into their existing groups. | The channels leave the skill labels clear and lift into the closing sweep. |
+| Contact | A broad, open current closes the sequence around the statement and links. | The water settles below and to the sides of the contact actions. |

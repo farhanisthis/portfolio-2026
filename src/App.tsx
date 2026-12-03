@@ -10,7 +10,7 @@ import ScatterPreview from './ScatterPreview'
 import { lastBeat, projectStops, stops } from './story'
 import './styles.css'
 
-const Sculpture = lazy(() => import('./Sculpture'))
+const WaterScene = lazy(() => import('./WaterScene'))
 
 const milestones = [
   { year: '2021', title: 'Started with Python', description: 'I began learning Python in school.' },
@@ -82,7 +82,12 @@ export default function App() {
     if (mode === 'checking') return
     const entry = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
     const saved = history.state?.portfolioPagePosition
-    if (typeof saved === 'number' && (entry?.type === 'reload' || entry?.type === 'back_forward')) {
+    if (entry?.type === 'reload') {
+      window.scrollTo(0, 0)
+      motion.synchronize.current?.()
+      return
+    }
+    if (typeof saved === 'number' && entry?.type === 'back_forward') {
       const length = document.documentElement.scrollHeight - innerHeight
       window.scrollTo(0, saved * length)
       motion.synchronize.current?.()
@@ -159,7 +164,7 @@ export default function App() {
               <div className="sculpture" aria-hidden="true">
                 <SceneBoundary onFail={unavailable}>
                   <Suspense fallback={null}>
-                    <Sculpture motion={motion} ready={markReady} unavailable={unavailable} />
+                    <WaterScene motion={motion} ready={markReady} unavailable={unavailable} />
                   </Suspense>
                 </SceneBoundary>
               </div>

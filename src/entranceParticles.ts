@@ -69,15 +69,15 @@ const vertexShader = `
   varying float vAlpha;
   void main() {
     float gather = aGlyph > 0.5
-      ? smoothstep(0.31 + aSeed * 0.11, 0.83, uTime)
+      ? smoothstep(0.25 + aSeed * 0.11, 0.66, uTime)
       : smoothstep(aSeed * 0.19, 0.48 + aSeed * 0.13, uTime);
     vec3 bend = vec3(sin(aSeed * 28.0), cos(aSeed * 17.0), sin(aSeed * 33.0));
     vec3 drift = bend * (0.3 + aSeed * 0.68) * sin(gather * 3.14159);
     vec3 point = mix(position, aTarget, gather) + drift;
     vec4 mv = modelViewMatrix * vec4(point, 1.0);
     gl_Position = projectionMatrix * mv;
-    gl_PointSize = (aGlyph > 0.5 ? 1.75 : 1.6 + aSeed * 0.9) * uRatio * clamp(10.8 / -mv.z, 0.65, 1.65);
-    float resolve = aGlyph > 0.5 ? smoothstep(0.78, 0.98, uTime) : smoothstep(0.52, 0.91, uTime);
+    gl_PointSize = (aGlyph > 0.5 ? 2.05 : 1.6 + aSeed * 0.9) * uRatio * clamp(10.8 / -mv.z, 0.65, 1.65);
+    float resolve = aGlyph > 0.5 ? smoothstep(0.77, 0.97, uTime) : smoothstep(0.58, 0.94, uTime);
     float scatter = mix(0.41 + aSeed * 0.22, aGlyph > 0.5 ? 0.99 : 0.86, gather);
     float density = mix(step(0.61, aSeed), 1.0, smoothstep(0.07, 0.42, uTime));
     vTint = mix(vec3(0.55, 0.66, 0.67), aTint, gather);

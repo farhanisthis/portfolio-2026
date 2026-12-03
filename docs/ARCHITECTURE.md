@@ -1,5 +1,11 @@
 # Architecture — proposed
 
+## Active portfolio renderer
+
+The portfolio imports the same generated studio shader as the water lab. One demand-rendered canvas shares the sticky stage with the HTML chapters. Indexed current surfaces, instanced droplets and live project boundaries derive from the same scroll phases as the HTML masks. Particle targets use the opening water surfaces and rasterized glyphs. The renderer waits for the fonts, generated geometry, program compilation and a frame before starting the entrance. Desktop WebGL loss, reduced motion and narrow viewports use the semantic document layout. The ribbon implementation described below is retained as project history.
+
+## Earlier milestones
+
 ## Entrance readiness
 
 The route mounts one React Three Fiber canvas. A local gate waits for the generated geometry, procedural reflection environment, required font faces, correctly projected initial pose, supported shader precompilation and a rendered frame. No external model or texture is used. Point targets come from DOM text rasterization and barycentric samples of the two indexed ribbon meshes, resampled at the current deformation. The shared pose drives the introduction handoff and the later ScrollTrigger callbacks. A watchdog only exits a stalled renderer to the semantic fallback. It never starts or prolongs a successful entrance. Direct navigation, browser restoration, skip, reduced motion and WebGL failure respect accessible content and native scrolling.

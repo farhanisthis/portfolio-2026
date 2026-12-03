@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#10181e" />
+    <link rel="icon" href="data:," />
+    <title>Living Liquid · Material study</title>
+    <script>history.scrollRestoration = 'manual';</script>
+  </head>
+  <body>
+    <main id="track">
+      <div id="stage">
+        <div id="viewport" aria-hidden="true"></div>
+        <header class="bar">
+          <a href="/lab">Creative Motion Lab</a>
+          <div><button id="closeup" aria-pressed="false">Close-up</button><button id="theme" aria-pressed="false">Ivory</button></div>
+        </header>
+        <section id="identity">
+          <p>Living Liquid</p>
+          <h1>Farhan Ali</h1>
+        </section>
+        <p id="fallback" hidden>Static preview. Farhan Ali’s <a href="/">portfolio</a> is available.</p>
+        <footer class="bar controls">
+          <div><button id="replay">Replay entrance</button><button id="skip">Skip entrance</button></div>
+          <nav aria-label="Study poses"><button data-stop="0">Formation</button><button data-stop=".34">Stretch</button><button data-stop=".63">Separate</button><button data-stop="1">Fuse</button></nav>
+        </footer>
+      </div>
+    </main>
+    <script type="module" src="/lab/liquid/main.ts"></script>
+  </body>
+</html>

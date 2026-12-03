@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <title>Living Water · Water Laboratory</title>
+</head>
+<body>
+  <main id="track">
+    <div id="stage">
+      <div id="canvas" aria-hidden="true"></div>
+      <header>
+        <div><a href="/lab">Creative Motion Lab</a><h1>Living Water</h1></div>
+        <div class="actions">
+          <button id="theme" aria-pressed="false">Ivory</button>
+          <button id="view" aria-pressed="false">Oblique</button>
+          <button id="close" aria-pressed="false">Close-up</button>
+        </div>
+      </header>
+      <nav id="studies" aria-label="Water studies">
+        <button data-study="0">Droplets</button><button data-study="1">Convergence</button>
+        <button data-study="2">Spreading</button><button data-study="3">Flow</button>
+        <button data-study="4">Collision</button><button data-study="5">Settlement</button>
+        <button data-study="6">Combined flow</button>
+      </nav>
+      <div id="description"><h2 id="study-title"></h2><p id="study-copy"></p></div>
+      <h2 id="arrival-name" hidden>Farhan Ali</h2>
+      <p id="fallback" hidden>WebGL is unavailable. Use the study buttons to read about each behaviour.</p>
+      <footer>
+        <div class="actions">
+          <button id="play">Play</button><button id="reverse" aria-pressed="false">Reverse</button>
+          <button id="speed" aria-pressed="false">Slow motion</button>
+          <button id="entrance">Entrance</button>
+        </div>
+        <label>Scrub <input id="scrub" type="range" min="0" max="1000" value="0"></label>
+      </footer>
+    </div>
+  </main>
+  <script type="module" src="/lab/water/main.ts"></script>
+</body>
+</html>
