@@ -185,3 +185,10 @@ Update after each milestone: implemented work, changed files, preview URL/proces
 - Added the isolated Three.js route with fixed studio reflections, separate camera and object controls, continuous deformation sliders, a turntable, clay, wireframe and normals. Captured optical, clay, diagnostic and motion comparisons.
 - Browser checks confirmed 360° coverage, orbit, bend, stretch, compression, exact reset screenshots, keyboard selection and the 390 px layout. At 1440 × 1000 the SwiftShader test measured a p95 browser callback interval of 16.8 ms and p95 CPU submission of 0.5–0.6 ms. The production build excludes the review route.
 - Fold is the recommended review candidate. Visual approval remains with the owner. [Construction, lighting and feasibility notes](ORIGINAL_SCULPTURES.md)
+
+## Curiosity in Motion · Technology Playground
+
+- Extended the approved landing through gathering, emergence and a cool settled technology field at `/curiosity-in-motion/`. The original interaction lab remains available for comparison.
+- Built eight reproducible technology solids with persistent IDs, shape-derived contact footprints, hover and focus labels, and touch and keyboard interaction. Improved direct dragging and checked the return to rest after reverse scrolling.
+- Passed the build, type check and Chromium forward, reverse, fallback and 320/390 px layout checks. Recorded the matched before-and-after drag and the full extension for local review. See [choreography, editing and measurements](TECHNOLOGY_PLAYGROUND.md).
+- The owner review is pending. Project presentation and integration remain outside this milestone.

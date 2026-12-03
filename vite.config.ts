@@ -23,6 +23,14 @@ export default defineConfig({
       })
     },
   }],
+  build: {
+    rolldownOptions: {
+      input: {
+        portfolio: 'index.html',
+        interactionLab: 'interaction-lab/index.html',
+      },
+    },
+  },
   server: {
     host: 'localhost',
     port: 5173,

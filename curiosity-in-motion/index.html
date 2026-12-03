@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Farhan Ali, aspiring full-stack developer. The Curiosity Field is an interactive study.">
+  <link rel="icon" href="data:,">
+  <link rel="preload" as="image" media="(min-width: 681px)" href="../interaction-lab/field-still-desktop.webp">
+  <link rel="preload" as="image" media="(max-width: 680px)" href="../interaction-lab/field-still-mobile.webp">
+  <title>Curiosity in Motion · Farhan Ali</title>
+  <link rel="stylesheet" href="../interaction-lab/style.css">
+  <link rel='stylesheet' href='./style.css'>
+</head>
+<body data-playground>
+  <a class="skip" href="#identity">Skip to content</a>
+  <main id="journey">
+    <div id="field" class="field">
+      <div class="backdrop" aria-hidden="true"></div>
+      <div class="still" aria-hidden="true"></div>
+      <canvas id="world" aria-hidden="true"></canvas>
+      <header class="masthead">
+        <a class="field-name" href="#start">Curiosity in Motion</a>
+        <a class="home-link" href="/">Portfolio</a>
+      </header>
+      <div class="interaction-controls" role="group" aria-label="Objects in the field"></div>
+      <section class="identity" id="identity" aria-labelledby="name">
+        <h1 id="name" tabindex="-1">Farhan Ali</h1>
+        <p class="role">Aspiring Full-Stack Developer</p>
+        <p class="intro">Driven by curiosity. Always exploring, learning and building something new.</p>
+        <nav aria-label="Portfolio destinations">
+          <a class="primary" href="/#work">View work</a>
+          <a class="secondary" href="/?resume=1">Résumé</a>
+        </nav>
+      </section>
+      <header class="playground-heading">
+        <h2 id="playground-title" tabindex="-1">Technology playground</h2>
+        <p>Tools I use and skills I’m building.</p>
+      </header>
+      <div class='field-footer'>
+        <a class="scroll-link" href="#unfold">Scroll to unfold<span aria-hidden="true"></span></a>
+      </div>
+    </div>
+    <div id="start" class="marker marker-start" aria-hidden="true"></div>
+    <div id="unfold" class="marker marker-end" aria-hidden="true"></div>
+    <section class="playground-fallback" aria-labelledby="fallback-title">
+      <h2 id="fallback-title">Technology playground</h2>
+      <h3>Intermediate</h3>
+      <ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+      <h3>Beginner</h3>
+      <ul><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Git</li></ul>
+    </section>
+  </main>
+  <aside class="inspector" hidden aria-label="Development inspection">
+    <details open>
+      <summary>Field inspector</summary>
+      <output id="metrics"></output>
+      <label>Scroll <input id="scrub" type="range" min="0" max="1000" value="0"></label>
+      <button type="button" id="restart">Replay entrance</button>
+      <label><input id="reduce" type="checkbox"> Test reduced motion</label>
+    </details>
+  </aside>
+  <script type="module" src="../interaction-lab/main.ts"></script>
+</body>
+</html>

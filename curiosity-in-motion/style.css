@@ -1,0 +1,36 @@
+[data-playground] #journey { --travel: max(112svh,700px); }
+[data-playground] [data-mode="live"] .identity {
+  top:calc(49% - 18% * var(--unfold,0) - 39% * var(--departure,0));
+  opacity:calc(1 - var(--departure,0));
+  visibility:visible;
+}
+[data-playground] [data-mode="live"] .identity[inert] a { pointer-events:none; }
+.playground-heading {
+  position:absolute; z-index:3; top:12%; left:50%; width:min(88%,48rem);
+  transform:translate(-50%,calc(-12px * (1 - var(--discovered,0))));
+  text-align:center; pointer-events:none;
+  opacity:var(--discovered,0); visibility:hidden;
+}
+[data-phase="playground"] .playground-heading,[data-phase="discovery"] .playground-heading { visibility:visible; }
+.playground-heading h2,.playground-fallback h2 { margin:0; line-height:1.01; letter-spacing:-.059em; font-size:clamp(2.15rem,5.1vw,5.35rem); }
+.playground-heading h2:focus { outline:none; }
+.playground-heading p { color:#d1e1e6; margin:.45rem 0 0; font-size:clamp(.79rem,1.18vw,1rem); }
+[data-playground] .interaction-controls button { touch-action:none; }
+.technology-label {
+  position:absolute; top:95%; left:50%; transform:translateX(-50%);
+  display:none; color:#f6fafd; background:#152831 border-box;
+  padding:.22rem .54rem; border:1px solid #a3d5df53; border-radius:.5rem;
+  font:620 .76rem/1.45 'Manrope Variable',sans-serif; white-space:nowrap; pointer-events:none;
+  box-shadow:0 3px 15px #040c17a8;
+}
+[data-technology]:hover,[data-technology]:focus,[data-technology]:active { z-index:2; }
+[data-technology]:hover .technology-label,[data-technology]:focus .technology-label,[data-technology]:active .technology-label { display:block; }
+.playground-fallback { padding:2.3rem clamp(1rem,7vw,6rem) 4rem; color:#f3f7fb; background:#162b38; }
+.playground-fallback ul { display:flex; flex-wrap:wrap; gap:.55rem 1.35rem; padding:0; list-style:none; }
+.playground-fallback h3 { margin:.95rem 0 .3rem; }
+[data-mode="live"] .playground-fallback { display:none; }
+@media (max-width:680px) {
+  [data-playground] #journey { --travel:112svh; }
+  [data-playground] [data-mode="live"] .identity { top:calc(48% - 11% * var(--unfold,0) - 40% * var(--departure,0)); }
+  .playground-heading { top:12%; }
+}
