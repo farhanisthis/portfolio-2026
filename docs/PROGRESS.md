@@ -166,3 +166,9 @@ Update after each milestone: implemented work, changed files, preview URL/proces
 - Audited the previous geometry and sampled the original motion reference at four frames per second. Built one baked mesh from an authored periodic cubic lattice. The mesh has 14,336 vertices and 28,672 triangles. The baker verified positive signed volume, two incident faces per edge and agreement between face and vertex normals.
 - Captured 27 full-resolution views covering both studio setups, front, rear, side, three-quarter and two close-ups. The diagnostic sets include neutral clay, a sampled quad lattice and view-space normals. The clay and optical 360° recordings both decoded. Verified keyboard controls and the 390 px review layout in Chromium. The build excluded the review route.
 - Neither the scrolling prototype nor the existing portfolio imports the master. Geometry, material and inspection evidence are pending owner approval. See [the master review notes](MASTER_SCULPTURE.md).
+
+## Blender master candidates
+
+- Baked and reviewed Mantle, Crest and Tandem in Blender 4.5.16 LTS and Chromium. Each master has 16,000 triangles, one connected component and zero nonmanifold edges. Every release study changes from one to two components. Reverse scrubbing matched all 27 paired browser screenshots.
+- Archived clay, optical and diagnostic inspection views, material comparisons and side-by-side reference frames. Chromium with SwiftShader at 1440 × 1000 reported p95 browser callbacks of 16.8–16.9 ms and p95 CPU submission of 0.8–0.9 ms during the test. These measurements do not establish physical GPU performance. Keyboard candidate selection and the 390 px review layout passed.
+- Peel and the portfolio are preserved. Candidate selection is pending. See [the candidate review notes](SCULPTURE_CANDIDATES.md).

@@ -23,6 +23,8 @@ The development server prints [http://localhost:5173/](http://localhost:5173/) a
 
 ## Development-only lab
 
+Open the [Blender master candidates](http://localhost:5173/sculpture-candidates/) to inspect Mantle, Crest and Tandem and scrub their isolated deformation studies. See the [candidate construction notes](docs/SCULPTURE_CANDIDATES.md).
+
 Open the [Peel master sculpture review](http://localhost:5173/sculpture-review/) to inspect the same mesh in clay, optical, wireframe and normal modes. The [audit and asset notes](docs/MASTER_SCULPTURE.md) document its construction and approval gate.
 
 The [reference-driven portfolio prototype](http://localhost:5173/prototype/) is a separate review route. See the [reference analysis and storyboard](docs/REFERENCE_REDESIGN.md).

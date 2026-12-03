@@ -97,3 +97,7 @@ The supplied clip governs the direction of a separate review prototype. One scen
 ## Master sculpture gate
 
 The owner rejected the prototype sculpture's geometric and material quality and requested a static review before further choreography. Preserve the prototype at `checkpoint/pre-master-sculpture`. Review one offline-authored mesh in [the master sculpture review](MASTER_SCULPTURE.md). Continue with transformation targets only after explicit visual approval.
+
+## Blender candidate review
+
+The owner declined Peel's silhouette and authorized three Blender candidates. Preserve Peel at `checkpoint/pre-blender-candidates`. The [new review](SCULPTURE_CANDIDATES.md) includes only the three forms and isolated deformation studies. Candidate selection precedes portfolio choreography or integration.

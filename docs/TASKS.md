@@ -57,3 +57,7 @@
 - [x] Audit the rejected geometry and build one isolated master sculpture
 - [x] Capture neutral clay, optical, wireframe and normal views, and slow rotations
 - [ ] Obtain visual approval of the master sculpture before authoring transformations
+
+- [x] Bake three Blender-authored master candidates with isolated deformation and release studies
+- [x] Capture browser-rendered inspection views, performance and forward/reverse evidence
+- [ ] Obtain owner selection among Mantle, Crest and Tandem

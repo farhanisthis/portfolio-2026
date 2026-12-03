@@ -1,0 +1,10 @@
+.review { grid-template-columns:minmax(14rem,19rem) minmax(0,1fr); }
+header { padding-top:2.3rem; }
+h1 { font-size:clamp(2.2rem,4vw,3.7rem); }
+.scrub { width:100%; display:grid; margin-top:.65rem; gap:.4rem; color:#e0dbee; font-size:.78rem; }
+.scrub input { width:100%; accent-color:#b5acd8; }
+.previous { color:#c6bde0; font-size:.75rem; }
+#failure { transform:translate(-50%,-50%); width:max-content; max-width:94%; }
+body.capture .viewport { height:100svh; }
+body.capture #failure { display:block; }
+body.capture #failure[hidden] { display:none; }

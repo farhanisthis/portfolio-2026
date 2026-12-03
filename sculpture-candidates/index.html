@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Organic master forms — Sculpture review</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c9c1df' d='M16 3c8 0 13 5 12 12-1 6-4 14-13 14-7 0-12-4-12-11C3 10 8 3 16 3Z'/%3E%3C/svg%3E" />
+</head>
+<body>
+<main class="review">
+  <header>
+    <p>Master form review</p>
+    <h1 id="name">Mantle</h1>
+  </header>
+  <figure class="viewport">
+    <canvas id="sculpture" aria-label="Rendered organic master sculpture"></canvas>
+    <figcaption id="pose" aria-live="polite"></figcaption>
+    <p id="failure" role="status" hidden>The interactive render is unavailable.</p>
+  </figure>
+  <aside class="controls" aria-label="Sculpture inspection">
+    <fieldset><legend>Candidate</legend>
+      <button data-select="a" type="button">A · Mantle</button>
+      <button data-select="b" type="button">B · Crest</button>
+      <button data-select="c" type="button">C · Tandem</button>
+    </fieldset>
+    <fieldset><legend>Surface</legend>
+      <button data-mode="glass" type="button">Optical glass</button>
+      <button data-mode="metal" type="button">Liquid metal</button>
+      <button data-mode="pearl" type="button">Pearlescent</button>
+      <button data-mode="clay" type="button">Clay</button>
+      <button data-mode="wire" type="button">Wireframe</button>
+      <button data-mode="normals" type="button">Normals</button>
+    </fieldset>
+    <fieldset><legend>View</legend>
+      <button data-view="front" type="button">Front</button>
+      <button data-view="side" type="button">Side</button>
+      <button data-view="quarter" type="button">Three-quarter</button>
+      <button data-view="detail" type="button">Detail</button>
+    </fieldset>
+    <fieldset><legend>Motion studies</legend>
+      <button id="orbit" type="button">Turntable</button>
+      <button id="play" type="button">Forward</button>
+      <button id="reverse" type="button">Reverse</button>
+      <label for="scrub" class="scrub">Deformation <input type="range" id="scrub" min="0" max="1000" value="0" /></label>
+    </fieldset>
+    <a class="previous" href="/sculpture-review/">Compare Peel</a>
+  </aside>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
