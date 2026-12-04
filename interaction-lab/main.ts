@@ -1,7 +1,7 @@
 import { clamp, ease } from './physics'
 import type { Hand } from './physics'
 import type { createField } from './scene'
-import { clipmeEnd, clipmeTech, collegeEnd, collegeProgress, finaleProgress, playgroundEnd, playgroundProgress, projectProgress, projectTitle, usesClipMeTechnology } from '../curiosity-in-motion/timeline'
+import { clipmeEnd, clipmeTech, collegeEnd, collegeProgress, fieldVisibility, finaleProgress, playgroundEnd, playgroundProgress, projectProgress, projectTitle, usesClipMeTechnology } from '../curiosity-in-motion/timeline'
 import { collegeBranchPose, collegeCategories, collegeRepository, collegeRevision } from '../curiosity-in-motion/college-layout'
 import { toolEvidence } from '../curiosity-in-motion/capabilities'
 
@@ -47,6 +47,7 @@ let revision=0, captured=false, unavailable=false, priorTarget:number|undefined
 let armed: {index:number; id:number; x:number; y:number}|undefined
 const dragSamples:{time:number;x:number;y:number}[]=[]
 let lastPhase=''
+let lastContentProgress=-1, lastContentWidth=-1
 let replayAnnouncement=0
 let createPromise: Promise<Awaited<ReturnType<typeof createField>>> | undefined
 let bounds=stage.getBoundingClientRect()
@@ -63,10 +64,26 @@ function jump(value:number){
 function draw(time:number,dt:number,step?:number){
   if(!world)return false
   const entrance=step??clamp((time-entranceStart)/1120)
-  const rendered=world.render(progress,entrance,dt,pointer,time)
-  if(playground&&rendered){
+  const visibility=playground?fieldVisibility(progress):1
+  const hidden=visibility===0
+  const leavingFocusedField=playground&&hidden&&!controls.inert&&controls.contains(document.activeElement)
+  if(playground){
+    if(progress!==lastContentProgress)stage.style.setProperty('--field-visibility',String(visibility))
+    if(hidden&&!controls.inert){
+      armed=undefined
+      pointer.active=false
+      pointer.held=null
+      stage.removeAttribute('data-dragging')
+      world.reset()
+    }
+    controls.inert=hidden
+  }
+  const rendered=!hidden&&world.render(progress,entrance,dt,pointer,time)
+  if(playground&&(rendered||progress!==lastContentProgress||bounds.width!==lastContentWidth)){
+    lastContentProgress=progress
+    lastContentWidth=bounds.width
     const skill=playgroundProgress(progress), project=projectProgress(progress), college=collegeProgress(progress), finale=finaleProgress(progress)
-    const phase=finale>.33?'finale':college>.22?'college':project>.075?'project':skill<.28?'identity':skill<.48?'gathering':skill<.86?'discovery':'playground'
+    const phase=finale>.33?'finale':college>.22?'college':project>0?'project':skill<.28?'identity':skill<.48?'gathering':skill<.86?'discovery':'playground'
     if(phase!==lastPhase){
       lastPhase=phase
       stage.dataset.phase=phase
@@ -98,6 +115,7 @@ function draw(time:number,dt:number,step?:number){
     stage.toggleAttribute('data-college-ready',college>=.88)
     stage.toggleAttribute('data-next-project',project>=.94&&college<.11)
     if(exhibit)exhibit.inert=project<.12||college>=.14
+    if(leavingFocusedField)workNavigator?.querySelector('summary')?.focus({preventScroll:true})
     if(actions)actions.hidden=project<.87||college>=.14
     if(collegeExhibit)collegeExhibit.inert=college<.26||finale>.12
     if(collegeActions)collegeActions.hidden=college<.88||finale>.12
@@ -110,9 +128,6 @@ function draw(time:number,dt:number,step?:number){
         button.style.setProperty('--branch-y',`${y*100}%`)
       })
     }
-    const canReplay=project>=.94&&college<.11&&stage.hasAttribute('data-screen-ready')
-    if(replayButton)replayButton.hidden=!canReplay
-    if(deviceReplay)deviceReplay.hidden=!canReplay
     if(project<.87||college>=.14){
       const overview=exhibit?.querySelector<HTMLDetailsElement>('details')
       if(overview)overview.open=false
@@ -169,6 +184,7 @@ function fallback(reason:string){
   if(technologyIndex)technologyIndex.hidden=true
   window.clearTimeout(replayAnnouncement)
   lastPhase=''
+  lastContentProgress=-1
   controls.inert=true
   pointer.active=false
   pointer.held=null

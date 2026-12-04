@@ -294,7 +294,7 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
     if (!dirty&&!moving&&replay>=1&&timeline===lastScroll&&entrance===lastEntrance&&pointer.time===lastTime&&pointer.active===lastActive&&pointer.held===lastHeld) return false
     dirty=false;lastScroll=timeline;lastEntrance=entrance;lastTime=pointer.time;lastActive=pointer.active;lastHeld=pointer.held
     const scroll=playground?playgroundProgress(timeline):timeline
-    if(playground&&timeline>.245&&!exhibitRequest){
+    if(playground&&project>0&&!exhibitRequest){
       exhibitRequest=import('../curiosity-in-motion/clipme-scene').then(async ({createClipMe})=>{
         if(disposed)return
         exhibit=createClipMe(scene)

@@ -7,6 +7,7 @@ export const finaleStart = .87
 const playgroundShare = .49
 const projectStart = .55
 export const playgroundEnd = clipmeEnd*playgroundShare
+export const fieldVisibility = (scroll: number) => 1-ease((scroll-playgroundEnd)/(clipmeEnd*projectStart-playgroundEnd))
 export const projectProgress = (scroll: number) => clamp((scroll/clipmeEnd-projectStart)/(1-projectStart))
 export const playgroundProgress = (scroll: number) => clamp(scroll/playgroundEnd)
 export const collegeProgress = (scroll: number) => clamp((scroll-collegeStart)/(collegeEnd-collegeStart))
