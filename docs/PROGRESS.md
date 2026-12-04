@@ -197,4 +197,10 @@ Update after each milestone: implemented work, changed files, preview URL/proces
 
 - Extended the same scene from the Technology Playground into the first featured project. The original guides frame the source and support the connection, three existing technology bodies travel into the exhibit, and the arriving clipboard uncovers the audited screenshot.
 - Added direct Work access, a technology index with verified associations, an optional project overview and replay from the source device or an accessible button. The original study routes remain available.
-- See the [ClipMe review and reproducible asset notes](CLIPME_EXPERIENCE.md). Further projects, contact and final portfolio integration are outside Phase 3.
+- The owner approved Phase 3 as a creative and functional foundation. The exact state is preserved at `checkpoint/curiosity-phase-3`.
+
+## Curiosity in Motion · SmartCollege
+
+- Extended the persistent ClipMe scene into a connected academic information exhibit. Added a shared Work navigator, four selectable branches, a full-size link to the authentic sign-in capture and a technical overview.
+- Audited the public source at a pinned revision. Verified the local sign-in render and documented the sample notification data and unverified signed-in workflows. See [the project audit](PROJECT_AUDIT.md#smartcollege-exhibition) and [the choreography and asset notes](SMARTCOLLEGE_EXPERIENCE.md).
+- Passed type checking and the production build. Chrome verified both Work destinations, the forward and reverse sequence, original dragging and replay, branch interaction, and the two emulated mobile layouts. Startup and occasional long frames remain open for the final optimization pass. Phase 4 is ready for owner review.

@@ -85,9 +85,12 @@ export function createClipMe(scene: T.Scene) {
   let lastAspect=0,lastWidth=0,lastHeight=0
   const reference=new T.Vector3()
 
-  function render(progress: number, transfer: number, camera: T.PerspectiveCamera, place: Place, mobile: boolean, width: number, height: number) {
-    assembly.visible=progress>.085
+  function render(progress: number, transfer: number, camera: T.PerspectiveCamera, place: Place, mobile: boolean, width: number, height: number, departure=0) {
+    assembly.visible=progress>.085&&departure<.998
     if(!assembly.visible)return
+    assembly.position.set((mobile?.65:1.25)*departure,.61*departure,-4.2*departure)
+    assembly.rotation.set(.14*departure,-.67*departure,-.13*departure)
+    assembly.scale.setScalar(1-.82*departure)
     const seat=ease((progress-.085)/.40)
     const straight=ease((progress-.50)/.43)
     const sourceX=mobile?.215:.238, sourceY=mobile?.482:.498

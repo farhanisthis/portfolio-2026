@@ -21,7 +21,13 @@
       <header class="masthead">
         <a class="field-name" href="#start">Curiosity in Motion</a>
         <nav aria-label="Quick navigation">
-          <a href="#clipme">Work</a>
+          <details class="work-navigator">
+            <summary>Work</summary>
+            <ul>
+              <li><a href="#clipme">ClipMe</a></li>
+              <li><a href="#smartcollege">SmartCollege</a></li>
+            </ul>
+          </details>
           <a href="/?resume=1">Résumé</a>
         </nav>
       </header>
@@ -92,6 +98,42 @@
             </div>
           </details>
           <p class="project-status" role="status"></p>
+        </div>
+      </section>
+      <section class="college-story" id="smartcollege" aria-labelledby="college-title">
+        <header class="college-heading">
+          <h2 id="college-title" tabindex="-1">SmartCollege</h2>
+          <p>College information. One connected space.</p>
+        </header>
+        <ul class="college-branches" aria-label="Academic information categories">
+          <li><button data-college-branch="0" type="button" aria-pressed="false">Timetable</button></li>
+          <li><button data-college-branch="1" type="button" aria-pressed="false">Attendance</button></li>
+          <li><button data-college-branch="2" type="button" aria-pressed="false">Subjects</button></li>
+          <li><button data-college-branch="3" type="button" aria-pressed="false">Notifications</button></li>
+        </ul>
+        <div class="college-reading">
+          <figure class="college-interface">
+            <img src="/projects/smartcollege-signin.png" width="780" height="620" loading="lazy" alt="SmartCollege public sign-in screen with username and password fields">
+            <figcaption>Actual SmartCollege sign-in · local frontend</figcaption>
+          </figure>
+          <div class="college-evidence" aria-live="polite">
+            <h3>Academic information in one place</h3>
+            <p>My major college project brought classroom information together.</p>
+            <a hidden>Inspect this feature in the source</a>
+          </div>
+        </div>
+        <div class="college-actions">
+          <p class="college-stack">React · Node.js · Express · MongoDB</p>
+          <a href="https://github.com/farhanisthis/SmartCollege">View source <span aria-hidden="true">↗</span></a>
+          <a class="college-fullsize" href="/projects/smartcollege-signin.png">View sign-in full size <span aria-hidden="true">↗</span></a>
+          <details class="college-overview">
+            <summary>Technical overview</summary>
+            <div class="overview-content">
+              <p>I built SmartCollege as a major college project to bring related academic information together.</p>
+              <p>The TypeScript React client uses Vite and React Query. Express provides the API, MongoDB stores the application data, and Socket.IO handles update events. The repository includes session-based sign-in and protected client routes.</p>
+              <p>The four branches summarize repository evidence. The notification routes return sample data and the signed-in workflows and live deployment remain unverified.</p>
+            </div>
+          </details>
         </div>
       </section>
       <div class='field-footer'>

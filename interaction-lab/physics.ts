@@ -169,7 +169,7 @@ export function makeSolver(bodies: Body[]) {
         }
         if(held&&hand.direct)constrain(b,hand,pocketX,pocketY,progress)
       }
-      if(hand.direct&&hand.held!==null)separate(now,4)
+      if(hand.direct&&hand.held!==null)separate(now,4,false)
     }
     if(firstResponse && handTime!==hand.time){
       handTime=hand.time
@@ -201,7 +201,7 @@ export function makeSolver(bodies: Body[]) {
     return least
   }
 
-  function separate(now: number, passes=12) {
+  function separate(now: number, passes=12, measure=true) {
     // Revisiting all pairs propagates pushes through groups before the frame is drawn.
     for (let pass=0; pass<passes; pass++) {
       let corrected = false
@@ -231,6 +231,7 @@ export function makeSolver(bodies: Body[]) {
       }
       if (!corrected) break
     }
+    if(!measure)return
     penetration = 0
     for (let i=0; i<bodies.length-1; i++) for (let j=i+1; j<bodies.length; j++) {
       if(bodies[i].enabled===false||bodies[j].enabled===false)continue

@@ -4,8 +4,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { loadStudio, studioEnvironment } from './studio'
 import { clamp, contactAxes, ease, makeBody, makeSolver } from './physics'
 import type { Hand } from './physics'
-import { playgroundProgress, projectProgress, usesClipMeTechnology } from '../curiosity-in-motion/timeline'
+import { collegeProgress, playgroundProgress, projectProgress, usesClipMeTechnology } from '../curiosity-in-motion/timeline'
 import type { createClipMe } from '../curiosity-in-motion/clipme-scene'
+import type { createCollege } from '../curiosity-in-motion/college-scene'
 
 type View = [number, number, number, number]
 type Angles = [number,number,number]
@@ -27,6 +28,10 @@ const guideBridge: View[] = [[.238,.515,-.80,.71],[.458,.510,-.42,.28],[.623,.63
 const guideBridgeNarrow: View[] = [[.215,.49,-.65,.26],[.352,.50,-.79,.098],[.688,.571,-.80,.25],[.315,.517,-.36,.22],[.87,.574,-.46,.13],[.22,.543,-.21,.08],[.525,.58,-.68,.11],[.347,.482,.07,.066]]
 const projectSupports: Record<string,View> = {react:[.746,.72,.43,.36],nodejs:[.474,.72,.24,.34],express:[.605,.72,.21,.33]}
 const narrowSupports: Record<string,View> = {react:[.725,.702,.43,.16],nodejs:[.275,.702,.24,.16],express:[.50,.702,.21,.16]}
+const collegeGuides: View[] = [[.312,.474,-.65,.39],[.753,.463,-.51,.19],[.309,.669,-.72,.29],[.741,.659,-.47,.38],[.688,.359,-1.1,.155],[.278,.663,.22,.12],[.744,.373,-.56,.12],[.332,.425,-.37,.105]]
+const collegeGuidesNarrow: View[] = [[.216,.422,-.95,.183],[.749,.414,-.25,.096],[.175,.655,-.78,.14],[.83,.665,-.54,.135],[.595,.363,-1.15,.082],[.285,.689,.13,.065],[.694,.380,-.52,.091],[.317,.409,-.37,.055]]
+const collegeTech: Record<string,View> = {react:[.497,.797,.08,.25],nodejs:[.425,.777,-.02,.22],express:[.574,.788,-.1,.26],mongodb:[.643,.768,-.1,.23]}
+const collegeTechNarrow: Record<string,View> = {react:[.461,.794,.08,.095],nodejs:[.337,.793,-.02,.1],express:[.573,.793,-.1,.103],mongodb:[.676,.787,-.1,.094]}
 const broad: View[] = [[.176,.276,.32,1.14],[.786,.259,.10,1.2],[.222,.747,.39,.99],[.837,.737,.11,1.2],[.960,.450,.66,.76],[.091,.534,-.10,.86],[.625,.805,-.94,.59],[.549,.136,-1.65,.55]]
 const narrow: View[] = [[.21,.19,.22,.54],[.792,.163,.09,.53],[.160,.797,.22,.465],[.783,.775,.08,.56],[.979,.442,.45,.37],[.115,.336,.09,.32],[.384,.885,-.27,.325],[.564,.112,-.65,.29]]
 const sweptBroad: View[] = [[.232,.778,.77,.98],[.715,.620,-.05,1.19],[.390,.635,1.05,.98],[.602,.777,.18,.99],[.871,.558,-.83,.67],[.090,.868,.37,.68],[.771,.802,.75,.60],[.899,.704,-1,.48]]
@@ -36,20 +41,20 @@ const sweepTilts: Angles[] = [[.74,.26,-.39],[.8,-.15,.28],[.35,-.49,.02],[.72,-
 const fov=35, cameraZ=12.5, tangent=Math.tan(fov*Math.PI/360)
 const blend=T.MathUtils.lerp
 
-function fieldBackground(theme:'warm'|'cool'|'project'='warm'){
-  const cool=theme==='cool', project=theme==='project'
+function fieldBackground(theme:'warm'|'cool'|'project'|'college'='warm'){
+  const cool=theme==='cool', project=theme==='project', college=theme==='college'
   const surface=document.createElement('canvas')
   surface.width=512;surface.height=384
   const ctx=surface.getContext('2d')!
   const base=ctx.createLinearGradient(0,0,378,384)
-  base.addColorStop(0,project?'#242336':cool?'#0e2534':'#211728');base.addColorStop(.53,project?'#3d334c':cool?'#1b404c':'#33243c');base.addColorStop(1,project?'#191828':cool?'#12202e':'#181320')
+  base.addColorStop(0,college?'#101d2a':project?'#242336':cool?'#0e2534':'#211728');base.addColorStop(.53,college?'#244643':project?'#3d334c':cool?'#1b404c':'#33243c');base.addColorStop(1,college?'#0c1e28':project?'#191828':cool?'#12202e':'#181320')
   ctx.fillStyle=base;ctx.fillRect(0,0,512,384)
   const soft=(x:number,y:number,r:number,rgba:string)=>{
     const gradient=ctx.createRadialGradient(x,y,0,x,y,r)
     gradient.addColorStop(0,rgba);gradient.addColorStop(1,'#00000000')
     ctx.fillStyle=gradient;ctx.fillRect(0,0,512,384)
   }
-  soft(398,98,236,project?'#a58fbc6e':cool?'#51929885':'#78618c85');soft(125,339,235,project?'#91735e76':cool?'#486d905a':'#8a55405a');soft(258,192,214,'#110d2088')
+  soft(398,98,236,college?'#79a69785':project?'#a58fbc6e':cool?'#51929885':'#78618c85');soft(125,339,235,college?'#406d6580':project?'#91735e76':cool?'#486d905a':'#8a55405a');soft(258,192,214,college?'#101d2a58':'#110d2088')
   const texture=new T.CanvasTexture(surface)
   texture.colorSpace=T.SRGBColorSpace
   return texture
@@ -117,17 +122,19 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
   scene.background=background
   const coolBackground=playground?fieldBackground('cool'):null
   const projectBackground=playground?fieldBackground('project'):null
+  const collegeBackground=playground?fieldBackground('college'):null
   const warmTint=new T.Color(0xffded2), coolTint=new T.Color(0xd6f4f8)
   const warmRim=new T.Color(0xe0cbff), coolRim=new T.Color(0x96e4e7)
   const projectTint=new T.Color(0xf2dfd3), projectRim=new T.Color(0xcbb4fa)
+  const collegeTint=new T.Color(0xe9e2cf), collegeRim=new T.Color(0xa5c4b6)
   const mixScene=playground?new T.Scene():null
   const mixCamera=new T.OrthographicCamera(-1,1,1,-1,0,1)
   const mixGeometry=mixScene?new T.PlaneGeometry(2,2):null
   const mixMaterial=mixScene?new T.ShaderMaterial({
-    uniforms:{warm:{value:background},cool:{value:coolBackground},project:{value:projectBackground},amount:{value:0},exhibit:{value:0}},
+    uniforms:{warm:{value:background},cool:{value:coolBackground},project:{value:projectBackground},college:{value:collegeBackground},amount:{value:0},exhibit:{value:0},connected:{value:0}},
     vertexShader:'varying vec2 tex; void main(){tex=uv;gl_Position=vec4(position.xy,.999,1.0);}',
-    fragmentShader:`varying vec2 tex;uniform sampler2D warm,cool,project;uniform float amount,exhibit;
-      void main(){gl_FragColor=mix(mix(texture2D(warm,tex),texture2D(cool,tex),amount),texture2D(project,tex),exhibit);
+    fragmentShader:`varying vec2 tex;uniform sampler2D warm,cool,project,college;uniform float amount,exhibit,connected;
+      void main(){gl_FragColor=mix(mix(mix(texture2D(warm,tex),texture2D(cool,tex),amount),texture2D(project,tex),exhibit),texture2D(college,tex),connected);
       #include <colorspace_fragment>
       }`,
     depthTest:false,depthWrite:false,toneMapped:false,
@@ -241,6 +248,8 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
   let dirty=true,moving=true, lastScroll=-1,lastEntrance=-1,lastTime=-1,lastHeld:number|null=null,lastActive=false
   let exhibit: ReturnType<typeof createClipMe> | undefined
   let exhibitRequest: Promise<void> | undefined
+  let campus: ReturnType<typeof createCollege> | undefined
+  let campusRequest: Promise<void> | undefined
   let replayStart=0, disposed=false
 
   const timer=profile?gl.getExtension('EXT_disjoint_timer_query_webgl2'):null
@@ -249,6 +258,7 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
   let counter=0
   let colorProgress=-1
   let exhibitColor=-1
+  let campusColor=-1
 
   // Warm programs with the authored landing still covering the renderer.
   if(playground){
@@ -271,7 +281,8 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
 
   function render(timeline:number, entrance:number, dt:number, pointer:Hand, now:number){
     const project=playground?projectProgress(timeline):0
-    if(replayStart&&project<.93)replayStart=0
+    const college=playground?collegeProgress(timeline):0
+    if(replayStart&&(project<.93||college>.06))replayStart=0
     const replay=replayStart?clamp((now-replayStart)/1690):1
     const transfer=replayStart ? .36+replay*.64 : project
     if(replay>=1)replayStart=0
@@ -289,24 +300,35 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
         dirty=true
       }).catch(()=>{stage.dataset.exhibitError='';dirty=true})
     }
+    if(playground&&timeline>.52&&!campusRequest){
+      campusRequest=import('../curiosity-in-motion/college-scene').then(async ({createCollege})=>{
+        if(disposed)return
+        campus=createCollege(scene)
+        await renderer.compileAsync(campus.root,camera,scene)
+        dirty=true
+      }).catch(()=>{dirty=true})
+    }
     const gatherScroll=playground?clamp(scroll/.43):scroll
     const unfold=ease(gatherScroll)
     const discover=playground?ease((scroll-.39)/.44):0
     const cool=playground?ease((scroll-.42)/.54):0
     const projectLight=ease((project-.014)/.80)
-    if(backgroundTarget&&mixScene&&mixMaterial&&(cool!==colorProgress||projectLight!==exhibitColor)){
+    const campusLight=ease(college/.82)
+    if(backgroundTarget&&mixScene&&mixMaterial&&(cool!==colorProgress||projectLight!==exhibitColor||campusLight!==campusColor)){
       colorProgress=cool
       exhibitColor=projectLight
+      campusColor=campusLight
       mixMaterial.uniforms.amount.value=cool
       mixMaterial.uniforms.exhibit.value=projectLight
+      mixMaterial.uniforms.connected.value=campusLight
       renderer.setRenderTarget(backgroundTarget)
       renderer.render(mixScene,mixCamera)
       renderer.setRenderTarget(null)
       scene.background=backgroundTarget.texture
-      key.color.copy(warmTint).lerp(coolTint,cool).lerp(projectTint,projectLight)
-      rim.color.copy(warmRim).lerp(coolRim,cool).lerp(projectRim,projectLight)
+      key.color.copy(warmTint).lerp(coolTint,cool).lerp(projectTint,projectLight).lerp(collegeTint,campusLight)
+      rim.color.copy(warmRim).lerp(coolRim,cool).lerp(projectRim,projectLight).lerp(collegeRim,campusLight)
     }
-    camera.position.set(-.49*unfold+.49*projectLight,.075+.38*unfold-.22*projectLight,cameraZ+.52*unfold+.28*projectLight)
+    camera.position.set(-.49*unfold+.49*projectLight-.20*campusLight,.075+.38*unfold-.22*projectLight+.29*campusLight,cameraZ+.52*unfold+.28*projectLight)
     camera.lookAt(keyTarget.set(.13*(unfold-projectLight),-.28*(unfold-projectLight),0))
     camera.updateMatrixWorld()
     viewProjection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
@@ -319,6 +341,8 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
     const attached=ease((project-.08)/.53)
     const selecting=ease(project/.43)
     const receding=ease((project-.025)/.52)
+    const campusSeats=mobile?collegeGuidesNarrow:collegeGuides
+    const campusSupports=mobile?collegeTechNarrow:collegeTech
     let settling=false
     forms.forEach((piece,i)=>{
       const technology=i>=objects.length
@@ -355,6 +379,17 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
           pos.y+=receding*(key%2?-.32:.44)
           pos.z-=5.7*receding
           size*=1-receding
+        }
+      }
+      if(college>0){
+        const destination=technology?campusSupports[piece.name]:campusSeats[i]
+        const connect=ease((college-.04-(i%3)*.024)/.73)
+        if(destination){
+          const [tx,ty,tz,ts]=destination
+          place(projected,tx,ty,tz)
+          pos.lerp(projected,connect)
+          pos.z-=1.3*Math.sin(Math.PI*connect)
+          size=blend(size,ts,connect)
         }
       }
       piece.visible=size>.012&&(!technology||emerge>.017)
@@ -401,6 +436,11 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
         piece.rotation.y=blend(piece.rotation.y,technology?-.21:(i%2?.32:-.31),align)
         piece.rotation.z=blend(piece.rotation.z,technology?0:(i===3?.28:-.19),align)
       }
+      if(college>0){
+        const align=ease(college/.8)
+        piece.rotation.x=blend(piece.rotation.x,.14,align)
+        piece.rotation.z=blend(piece.rotation.z,technology?0:(i%2?.28:-.29),align)
+      }
       piece.updateMatrix()
       if(body.enabled===false)return
       contactProjection.multiplyMatrices(viewProjection,piece.matrix)
@@ -425,7 +465,7 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
       }
     })
     if(playground)moving=advance()||settling
-    solver.separate(now)
+    if(project<.085)solver.separate(now)
     forms.forEach((piece,i)=>{
       const body=solver.bodies[i]
       piece.position.copy(body.home).add(projected.set(body.offset.x,body.offset.y,0))
@@ -446,7 +486,8 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
       stage.style.setProperty('--departure',ease((scroll-.42)/.28).toFixed(4))
       stage.style.setProperty('--discovered',(ease((scroll-.44)/.23)*(1-ease((project-.018)/.10))).toFixed(4))
       if(exhibit?.imageReady)stage.setAttribute('data-screen-ready','')
-      exhibit?.render(project,transfer,camera,place,mobile,width,height)
+      exhibit?.render(project,transfer,camera,place,mobile,width,height,ease(college/.43))
+      campus?.render(college,place,mobile,Number(stage.dataset.collegeSelection??-1))
     }
 
     if(timer){
@@ -489,19 +530,21 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
   }
   function reset(){solver.reset();dirty=true}
   function replay(now:number){replayStart=now;dirty=true}
+  function refresh(){dirty=true}
   function dispose(){
     disposed=true
     exhibit?.dispose()
+    campus?.dispose()
     for(const geometry of modelGeometries)geometry.dispose()
     for(const material of Object.values(palette))material.dispose()
     for(const query of queries)gl.deleteQuery(query)
     for(const material of techMaterials)material.dispose()
     for(const map of techMaps)map.dispose()
     floorGeometry.dispose();floorMaterial.dispose();background.dispose();env.dispose();renderer.dispose()
-    coolBackground?.dispose();projectBackground?.dispose();mixGeometry?.dispose();mixMaterial?.dispose();backgroundTarget?.dispose()
+    coolBackground?.dispose();projectBackground?.dispose();collegeBackground?.dispose();mixGeometry?.dispose();mixMaterial?.dispose();backgroundTarget?.dispose()
   }
 
-  return {resize,render,reset,nudge,grab,release,replay,dispose,adapter,gpu,startup,inputLatency:solver.inputSamples,get density(){return density},get contacts(){return solver.contacts},get penetration(){return solver.penetration},
+  return {resize,render,reset,nudge,grab,release,replay,refresh,dispose,adapter,gpu,startup,inputLatency:solver.inputSamples,get density(){return density},get contacts(){return solver.contacts},get penetration(){return solver.penetration},
     get positions(){return forms.map(piece=>piece.position.toArray())},
     get offsets(){return solver.bodies.map(body=>[body.offset.length(),body.tilt.length()])}}
 }

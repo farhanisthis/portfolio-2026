@@ -1,7 +1,8 @@
 import { clamp, ease } from './physics'
 import type { Hand } from './physics'
 import type { createField } from './scene'
-import { clipmeTech, playgroundEnd, playgroundProgress, projectProgress, projectTitle, usesClipMeTechnology } from '../curiosity-in-motion/timeline'
+import { clipmeEnd, clipmeTech, collegeProgress, playgroundEnd, playgroundProgress, projectProgress, projectTitle, usesClipMeTechnology } from '../curiosity-in-motion/timeline'
+import { collegeBranchPose, collegeCategories, collegeRepository, collegeRevision } from '../curiosity-in-motion/college-layout'
 
 const started = performance.now()
 const journey = document.querySelector<HTMLElement>('#journey')!
@@ -17,6 +18,12 @@ const replayButton = document.querySelector<HTMLButtonElement>('.project-replay'
 const deviceReplay = document.querySelector<HTMLButtonElement>('.device-replay')
 const relationship = document.querySelector<HTMLElement>('.project-relationship')
 const status = document.querySelector<HTMLElement>('.project-status')
+const collegeExhibit = document.querySelector<HTMLElement>('#smartcollege')
+const collegeHeading = document.querySelector<HTMLElement>('#college-title')
+const collegeActions = collegeExhibit?.querySelector<HTMLElement>('.college-actions')
+const collegeBranches = collegeExhibit?.querySelector<HTMLElement>('.college-branches')
+const collegeBranchButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-college-branch]')]
+const workNavigator = document.querySelector<HTMLDetailsElement>('.work-navigator')
 const scrollLink = document.querySelector<HTMLAnchorElement>('.scroll-link')
 const canvas = document.querySelector<HTMLCanvasElement>('#world')!
 const controls = document.querySelector<HTMLElement>('.interaction-controls')!
@@ -56,8 +63,8 @@ function draw(time:number,dt:number,step?:number){
   const entrance=step??clamp((time-entranceStart)/1120)
   const rendered=world.render(progress,entrance,dt,pointer,time)
   if(playground&&rendered){
-    const skill=playgroundProgress(progress), project=projectProgress(progress)
-    const phase=project>.075?'project':skill<.28?'identity':skill<.48?'gathering':skill<.86?'discovery':'playground'
+    const skill=playgroundProgress(progress), project=projectProgress(progress), college=collegeProgress(progress)
+    const phase=college>.22?'college':project>.075?'project':skill<.28?'identity':skill<.48?'gathering':skill<.86?'discovery':'playground'
     if(phase!==lastPhase){
       lastPhase=phase
       stage.dataset.phase=phase
@@ -66,8 +73,8 @@ function draw(time:number,dt:number,step?:number){
         technologyIndex.hidden=phase!=='playground'
       }
       if(scrollLink){
-        scrollLink.href=phase==='playground'?'#clipme':'#unfold'
-        scrollLink.firstChild!.textContent=phase==='playground'?'See what I built':phase==='discovery'?'Explore technologies':'Scroll to unfold'
+        scrollLink.href=phase==='project'?'#smartcollege':phase==='playground'?'#clipme':'#unfold'
+        scrollLink.firstChild!.textContent=phase==='project'?'Continue to SmartCollege':phase==='playground'?'See what I built':phase==='discovery'?'Explore technologies':'Scroll to unfold'
       }
     }
     const away=skill>=.70
@@ -75,16 +82,33 @@ function draw(time:number,dt:number,step?:number){
       (phase==='project'?exhibitHeading:technologyHeading)?.focus({preventScroll:true})
     }
     identity.inert=away
-    stage.style.setProperty('--project-title',String(projectTitle(project)))
+    const departing=1-ease(college/.245)
+    stage.style.setProperty('--project-title',String(projectTitle(project)*departing))
     stage.style.setProperty('--project-detail',String(ease((project-.20)/.20)))
-    stage.style.setProperty('--device-labels',String(ease((project-.33)/.19)))
-    stage.toggleAttribute('data-project-arrived',project>=.87)
-    if(exhibit)exhibit.inert=project<.12
-    if(actions)actions.hidden=project<.87
-    const canReplay=project>=.94&&stage.hasAttribute('data-screen-ready')
+    stage.style.setProperty('--device-labels',String(ease((project-.33)/.19)*departing))
+    stage.style.setProperty('--clipme-departure',String(1-departing))
+    stage.style.setProperty('--college-title',String(ease((college-.175)/.23)))
+    stage.style.setProperty('--college-join',String(ease((college-.50)/.35)))
+    stage.style.setProperty('--college-branches',String(ease((college-.25)/.28)))
+    stage.toggleAttribute('data-project-arrived',project>=.87&&college<.12)
+    stage.toggleAttribute('data-college-ready',college>=.88)
+    stage.toggleAttribute('data-next-project',project>=.94&&college<.11)
+    if(exhibit)exhibit.inert=project<.12||college>=.14
+    if(actions)actions.hidden=project<.87||college>=.14
+    if(collegeExhibit)collegeExhibit.inert=college<.26
+    if(collegeActions)collegeActions.hidden=college<.88
+    if(collegeBranches)collegeBranches.inert=college<.71
+    if(college>.22){
+      collegeBranchButtons.forEach((button,index)=>{
+        const [x,y]=collegeBranchPose(index,bounds.width<=680,college)
+        button.style.setProperty('--branch-x',`${x*100}%`)
+        button.style.setProperty('--branch-y',`${y*100}%`)
+      })
+    }
+    const canReplay=project>=.94&&college<.11&&stage.hasAttribute('data-screen-ready')
     if(replayButton)replayButton.hidden=!canReplay
     if(deviceReplay)deviceReplay.hidden=!canReplay
-    if(project<.87){
+    if(project<.87||college>=.14){
       const overview=exhibit?.querySelector<HTMLDetailsElement>('details')
       if(overview)overview.open=false
     }
@@ -130,6 +154,9 @@ function fallback(reason:string){
   stage.style.removeProperty('--discovered')
   identity.inert=false
   if(exhibit)exhibit.inert=false
+  if(collegeExhibit)collegeExhibit.inert=false
+  if(collegeActions)collegeActions.hidden=false
+  if(collegeBranches)collegeBranches.inert=false
   if(actions)actions.hidden=false
   if(replayButton)replayButton.hidden=true
   if(deviceReplay)deviceReplay.hidden=true
@@ -187,7 +214,8 @@ async function activate(){
     bounds=stage.getBoundingClientRect()
     world.resize()
     if(priorTarget!==undefined){jump(priorTarget);priorTarget=undefined}
-    else if(playground&&location.hash==='#clipme')jump(1)
+    else if(playground&&location.hash==='#clipme')jump(clipmeEnd)
+    else if(playground&&location.hash==='#smartcollege')jump(1)
     else if(location.hash==='#unfold')jump(playground?playgroundEnd:1)
     else {syncScroll();progress=target}
     entranceStart=performance.now()-(progress>.1?1300:0)
@@ -278,7 +306,7 @@ document.addEventListener('click',event=>{
   if(journey.dataset.mode!=='live'||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
   const link=event.target instanceof Element?event.target.closest<HTMLAnchorElement>('a'):null
   const hash=link?.getAttribute('href')
-  if(hash==='#unfold'||hash==='#start'||(playground&&hash==='#clipme')){
+  if(hash==='#unfold'||hash==='#start'||(playground&&(hash==='#clipme'||hash==='#smartcollege'))){
     event.preventDefault()
     history.replaceState(null,'',hash)
     const id=link?.dataset.association
@@ -293,15 +321,17 @@ document.addEventListener('click',event=>{
       }
     }
     navigate(hash)
+    if(workNavigator)workNavigator.open=false
   }
 })
 function navigate(hash:string){
-  if(hash==='#clipme'&&playground)jump(1)
+  if(hash==='#clipme'&&playground)jump(clipmeEnd)
+  else if(hash==='#smartcollege'&&playground)jump(1)
   else if(hash==='#unfold')jump(playground?playgroundEnd:1)
   else if(hash==='#start')jump(0)
   else return
   draw(performance.now(),0)
-  const heading=hash==='#clipme'?exhibitHeading:hash==='#unfold'&&playground?technologyHeading:identity.querySelector('h1')
+  const heading=hash==='#clipme'?exhibitHeading:hash==='#smartcollege'?collegeHeading:hash==='#unfold'&&playground?technologyHeading:identity.querySelector('h1')
   heading?.focus({preventScroll:true})
 }
 if(playground){
@@ -317,6 +347,27 @@ if(playground){
   }
   replayButton?.addEventListener('click',replayTransfer)
   deviceReplay?.addEventListener('click',replayTransfer)
+  const evidence=collegeExhibit?.querySelector('.college-evidence')
+  if(evidence){
+    const heading=evidence.querySelector('h3')!
+    const body=evidence.querySelector('p')!
+    const link=evidence.querySelector('a')!
+    const initialHeading=heading.textContent, initialBody=body.textContent
+    collegeBranchButtons.forEach((button,index)=>{
+      button.addEventListener('click',()=>{
+        const selecting=stage.dataset.collegeSelection!==String(index)
+        const category=collegeCategories[index]
+        if(selecting)stage.dataset.collegeSelection=String(index)
+        else delete stage.dataset.collegeSelection
+        collegeBranchButtons.forEach((entry,i)=>entry.setAttribute('aria-pressed',String(selecting&&i===index)))
+        heading.textContent=selecting?category.title:initialHeading
+        body.textContent=selecting?category.detail:initialBody
+        link.href=`${collegeRepository}/blob/${collegeRevision}/${category.file}`
+        link.hidden=!selecting
+        world?.refresh()
+      })
+    })
+  }
 }
 canvas.addEventListener('webglcontextlost',event=>{
   event.preventDefault()

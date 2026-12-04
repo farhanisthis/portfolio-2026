@@ -1,9 +1,13 @@
 import { clamp, ease } from '../interaction-lab/physics'
 
-export const playgroundEnd = .49
-export const projectStart = .55
-export const projectProgress = (scroll: number) => clamp((scroll-projectStart)/(1-projectStart))
+export const clipmeEnd = .64
+export const collegeStart = .69
+const playgroundShare = .49
+const projectStart = .55
+export const playgroundEnd = clipmeEnd*playgroundShare
+export const projectProgress = (scroll: number) => clamp((scroll/clipmeEnd-projectStart)/(1-projectStart))
 export const playgroundProgress = (scroll: number) => clamp(scroll/playgroundEnd)
+export const collegeProgress = (scroll: number) => clamp((scroll-collegeStart)/(1-collegeStart))
 export const projectTitle = (progress: number) => ease((progress-.045)/.18)
 export const projectArrival = (progress: number) => ease((progress-.75)/.17)
 export const clipmeTech = {
