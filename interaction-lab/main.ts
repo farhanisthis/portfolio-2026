@@ -15,10 +15,7 @@ const technologyIndex = document.querySelector<HTMLDetailsElement>('.technology-
 const exhibit = document.querySelector<HTMLElement>('#clipme')
 const exhibitHeading = document.querySelector<HTMLElement>('#clipme-title')
 const actions = document.querySelector<HTMLElement>('.project-actions')
-const replayButton = document.querySelector<HTMLButtonElement>('.project-replay')
-const deviceReplay = document.querySelector<HTMLButtonElement>('.device-replay')
 const relationship = document.querySelector<HTMLElement>('.project-relationship')
-const status = document.querySelector<HTMLElement>('.project-status')
 const collegeExhibit = document.querySelector<HTMLElement>('#smartcollege')
 const collegeHeading = document.querySelector<HTMLElement>('#college-title')
 const collegeActions = collegeExhibit?.querySelector<HTMLElement>('.college-actions')
@@ -48,7 +45,6 @@ let armed: {index:number; id:number; x:number; y:number}|undefined
 const dragSamples:{time:number;x:number;y:number}[]=[]
 let lastPhase=''
 let lastContentProgress=-1, lastContentWidth=-1
-let replayAnnouncement=0
 let createPromise: Promise<Awaited<ReturnType<typeof createField>>> | undefined
 let bounds=stage.getBoundingClientRect()
 
@@ -68,7 +64,6 @@ function draw(time:number,dt:number,step?:number){
   const hidden=visibility===0
   const leavingFocusedField=playground&&hidden&&!controls.inert&&controls.contains(document.activeElement)
   if(playground){
-    if(progress!==lastContentProgress)stage.style.setProperty('--field-visibility',String(visibility))
     if(hidden&&!controls.inert){
       armed=undefined
       pointer.active=false
@@ -78,7 +73,7 @@ function draw(time:number,dt:number,step?:number){
     }
     controls.inert=hidden
   }
-  const rendered=!hidden&&world.render(progress,entrance,dt,pointer,time)
+  const rendered=world.render(progress,entrance,dt,pointer,time)
   if(playground&&(rendered||progress!==lastContentProgress||bounds.width!==lastContentWidth)){
     lastContentProgress=progress
     lastContentWidth=bounds.width
@@ -104,7 +99,6 @@ function draw(time:number,dt:number,step?:number){
     const departing=1-ease(college/.245)
     stage.style.setProperty('--project-title',String(projectTitle(project)*departing))
     stage.style.setProperty('--project-detail',String(ease((project-.20)/.20)))
-    stage.style.setProperty('--device-labels',String(ease((project-.33)/.19)*departing))
     stage.style.setProperty('--clipme-departure',String(1-departing))
     const leavingCollege=1-ease(finale/.39)
     stage.style.setProperty('--college-title',String(ease((college-.175)/.23)*leavingCollege))
@@ -179,10 +173,7 @@ function fallback(reason:string){
   if(collegeBranches)collegeBranches.inert=false
   if(closing)closing.inert=false
   if(actions)actions.hidden=false
-  if(replayButton)replayButton.hidden=true
-  if(deviceReplay)deviceReplay.hidden=true
   if(technologyIndex)technologyIndex.hidden=true
-  window.clearTimeout(replayAnnouncement)
   lastPhase=''
   lastContentProgress=-1
   controls.inert=true
@@ -372,17 +363,6 @@ if(playground){
     world?.refresh()
   }))
   window.addEventListener('hashchange',()=>{if(journey.dataset.mode==='live')navigate(location.hash)})
-  const replayTransfer=()=>{
-    if(!world||projectProgress(progress)<.94)return
-    world.replay(performance.now())
-    window.clearTimeout(replayAnnouncement)
-    if(status)status.textContent='Clipboard transfer illustration playing.'
-    replayAnnouncement=window.setTimeout(()=>{
-      if(status&&projectProgress(progress)>=.94)status.textContent='The clipboard reached the destination. The ClipMe interface is visible.'
-    },1690)
-  }
-  replayButton?.addEventListener('click',replayTransfer)
-  deviceReplay?.addEventListener('click',replayTransfer)
   const evidence=collegeExhibit?.querySelector('.college-evidence')
   const screenshot=collegeExhibit?.querySelector<HTMLImageElement>('.college-interface img')
   const caption=collegeExhibit?.querySelector('.college-interface figcaption')
@@ -432,7 +412,7 @@ if(inspect){
   Object.assign(window,{
     fieldDiagnostics:()=>({
       mode:journey.dataset.mode,progress,target,firstFrameMs:firstFrame,adapter:world?.adapter,density:world?.density,startup:world?.startup,
-      frames:[...frames],inputLatencyMs:[...(world?.inputLatency??[])],gpuMs:[...(world?.gpu??[])],contacts:world?.contacts,penetration:world?.penetration,positions:world?.positions,offsets:world?.offsets,
+      frames:[...frames],inputLatencyMs:[...(world?.inputLatency??[])],gpuMs:[...(world?.gpu??[])],contacts:world?.contacts,penetration:world?.penetration,positions:world?.positions,offsets:world?.offsets,visibleForms:world?.visibleForms,
     }),
     fieldCapture:(value:number,entrance=1)=>{
       captured=true

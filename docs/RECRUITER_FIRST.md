@@ -17,7 +17,7 @@ The capability selector moves the relevant persistent technology objects into an
 
 ## Review and verification
 
-The current review adjustment confines 3D to Identity and Capabilities. At the handoff into Creations, the field clears so the authentic project screenshots and their evidence controls become the focal point. The later compositions hold their existing content without 3D, and reversing into Capabilities brings the same interactive field back. The complete visual blueprint remains a separate review.
+The current review adjustment clears the surrounding sculptures and project props at the handoff into Creations. Verified skill icons stay with the projects they support, beneath the authentic screenshots. The final reading hold is clear of floating forms. Reversing into Capabilities brings the same interactive field back. The complete visual blueprint remains a separate review.
 
 - Chrome exercised the forward and reverse sequence, landing drag, capability selection, direct navigation, every SmartCollege screenshot and full-size destination, and fallback after simulated WebGL loss. Emulated touch passed at 320 and 390 px. Reduced motion retained the feature selector and source evidence.
 - In a 1440 × 900 Chrome run on Intel Iris Xe, p95 frame callbacks were 16.8 ms across the sampled segments. The earlier arrival-to-ClipMe segment reached 66.6 ms. The SmartCollege segment measured 3.2 ms p95 CPU update and render submission with a 16.9 ms maximum callback gap. Main-scene GPU p95 was 6.09 ms across 330 samples. Cold startup still had a 417 ms callback gap and first WebGL submission at 1.50 s after module start.
