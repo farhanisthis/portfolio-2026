@@ -15,7 +15,10 @@ const technologyIndex = document.querySelector<HTMLDetailsElement>('.technology-
 const exhibit = document.querySelector<HTMLElement>('#clipme')
 const exhibitHeading = document.querySelector<HTMLElement>('#clipme-title')
 const actions = document.querySelector<HTMLElement>('.project-actions')
+const replayButton = document.querySelector<HTMLButtonElement>('.project-replay')
+const deviceReplay = document.querySelector<HTMLButtonElement>('.device-replay')
 const relationship = document.querySelector<HTMLElement>('.project-relationship')
+const status = document.querySelector<HTMLElement>('.project-status')
 const collegeExhibit = document.querySelector<HTMLElement>('#smartcollege')
 const collegeHeading = document.querySelector<HTMLElement>('#college-title')
 const collegeActions = collegeExhibit?.querySelector<HTMLElement>('.college-actions')
@@ -44,6 +47,7 @@ let revision=0, captured=false, unavailable=false, priorTarget:number|undefined
 let armed: {index:number; id:number; x:number; y:number}|undefined
 const dragSamples:{time:number;x:number;y:number}[]=[]
 let lastPhase=''
+let replayAnnouncement=0
 let lastContentProgress=-1, lastContentWidth=-1
 let createPromise: Promise<Awaited<ReturnType<typeof createField>>> | undefined
 let bounds=stage.getBoundingClientRect()
@@ -99,6 +103,7 @@ function draw(time:number,dt:number,step?:number){
     const departing=1-ease(college/.245)
     stage.style.setProperty('--project-title',String(projectTitle(project)*departing))
     stage.style.setProperty('--project-detail',String(ease((project-.20)/.20)))
+    stage.style.setProperty('--device-labels',String(ease((project-.33)/.19)*departing))
     stage.style.setProperty('--clipme-departure',String(1-departing))
     const leavingCollege=1-ease(finale/.39)
     stage.style.setProperty('--college-title',String(ease((college-.175)/.23)*leavingCollege))
@@ -122,6 +127,9 @@ function draw(time:number,dt:number,step?:number){
         button.style.setProperty('--branch-y',`${y*100}%`)
       })
     }
+    const canReplay=project>=.94&&college<.11&&stage.hasAttribute('data-clipme-3d')
+    if(replayButton)replayButton.hidden=!canReplay
+    if(deviceReplay)deviceReplay.hidden=!canReplay
     if(project<.87||college>=.14){
       const overview=exhibit?.querySelector<HTMLDetailsElement>('details')
       if(overview)overview.open=false
@@ -174,6 +182,9 @@ function fallback(reason:string){
   if(closing)closing.inert=false
   if(actions)actions.hidden=false
   if(technologyIndex)technologyIndex.hidden=true
+  if(replayButton)replayButton.hidden=true
+  if(deviceReplay)deviceReplay.hidden=true
+  window.clearTimeout(replayAnnouncement)
   lastPhase=''
   lastContentProgress=-1
   controls.inert=true
@@ -363,6 +374,17 @@ if(playground){
     world?.refresh()
   }))
   window.addEventListener('hashchange',()=>{if(journey.dataset.mode==='live')navigate(location.hash)})
+  const replayTransfer=()=>{
+    if(!world||projectProgress(progress)<.94)return
+    world.replay(performance.now())
+    window.clearTimeout(replayAnnouncement)
+    if(status)status.textContent='Clipboard transfer illustration playing.'
+    replayAnnouncement=window.setTimeout(()=>{
+      if(status&&projectProgress(progress)>=.94)status.textContent='The clipboard reached the destination. The ClipMe interface is visible.'
+    },1690)
+  }
+  replayButton?.addEventListener('click',replayTransfer)
+  deviceReplay?.addEventListener('click',replayTransfer)
   const evidence=collegeExhibit?.querySelector('.college-evidence')
   const screenshot=collegeExhibit?.querySelector<HTMLImageElement>('.college-interface img')
   const caption=collegeExhibit?.querySelector('.college-interface figcaption')

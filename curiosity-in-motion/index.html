@@ -73,16 +73,22 @@
           <p class="project-tagline">Personal full-stack project · AI-assisted</p>
           <p class="project-description">My idea grew out of moving clipboard text between my devices. I developed ClipMe with AI assistance to explore room-based client–server communication.</p>
         </header>
+        <div class="project-devices" aria-hidden="true">
+          <span class="device-source">Source</span>
+          <span class="device-target">Destination</span>
+        </div>
         <figure class="project-image">
           <img src="/projects/clipme.webp" loading="lazy" width="1008" height="482" alt="ClipMe landing interface with a four-character ClipTag input and a Create Room control.">
           <figcaption>ClipMe landing interface</figcaption>
         </figure>
+        <button class="device-replay" type="button" hidden aria-label="Replay transfer from the source device"></button>
         <ul class="project-technologies" aria-label="Technologies used in ClipMe">
           <li data-credit="nodejs">Node.js</li><li data-credit="express">Express</li><li data-credit="react">React</li>
         </ul>
         <div class="project-actions">
           <p class="project-relationship" hidden></p>
           <a class="project-source" href="https://github.com/farhanisthis/ClipMe">View source <span aria-hidden="true">↗</span></a>
+          <button class="project-replay" type="button" hidden>Replay transfer <span aria-hidden="true">↻</span></button>
           <details class="project-overview">
             <summary>Project overview</summary>
             <div class="overview-content">
@@ -92,6 +98,7 @@
               <a href="/projects/clipme.webp">View interface screenshot</a>
             </div>
           </details>
+          <p class="project-status" role="status"></p>
         </div>
       </section>
       <section class="college-story" id="smartcollege" aria-labelledby="college-title">

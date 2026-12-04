@@ -5,6 +5,7 @@ import { loadStudio, studioEnvironment } from './studio'
 import { clamp, contactAxes, ease, makeBody, makeSolver } from './physics'
 import type { Hand } from './physics'
 import { collegeProgress, fieldVisibility, finaleProgress, playgroundProgress, projectProgress, usesClipMeTechnology } from '../curiosity-in-motion/timeline'
+import type { createClipMe } from '../curiosity-in-motion/clipme-scene'
 import { toolLanes } from '../curiosity-in-motion/capabilities'
 
 type View = [number, number, number, number]
@@ -23,8 +24,8 @@ const guideEnd: View[] = [[.08,.27,-1,.42],[.91,.23,-1.3,.49],[.11,.73,-1.4,.42]
 const mobileGuideEnd: View[] = [[.10,.30,-1.2,.20],[.91,.31,-1.3,.22],[.11,.79,-1.4,.20],[.91,.78,-1.38,.20],[.91,.52,-1.45,.17],[.09,.53,-1.34,.16],[.39,.91,-1.60,.18],[.58,.94,-1.63,.15]]
 const technologyEnd: View[] = [[.22,.39,.50,.92],[.30,.67,.20,.88],[.45,.409,.77,1.00],[.59,.55,1.14,1.04],[.78,.391,.48,.98],[.78,.69,.46,.89],[.57,.79,.73,.92],[.905,.56,.22,.83]]
 const technologyMobile: View[] = [[.28,.35,.26,.35],[.72,.345,.20,.35],[.27,.505,.43,.39],[.71,.497,.62,.41],[.28,.665,.28,.38],[.72,.645,.24,.38],[.29,.815,.40,.37],[.71,.81,.28,.37]]
-const projectSupports: Record<string,View> = {react:[.63,.733,.43,.28],nodejs:[.37,.733,.24,.26],express:[.50,.733,.21,.25]}
-const narrowSupports: Record<string,View> = {react:[.725,.712,.43,.14],nodejs:[.275,.712,.24,.14],express:[.50,.712,.21,.14]}
+const projectSupports: Record<string,View> = {react:[.746,.72,.43,.36],nodejs:[.474,.72,.24,.34],express:[.605,.72,.21,.33]}
+const narrowSupports: Record<string,View> = {react:[.725,.702,.43,.16],nodejs:[.275,.702,.24,.16],express:[.50,.702,.21,.16]}
 const collegeTech: Record<string,View> = {react:[.497,.823,.08,.25],nodejs:[.425,.821,-.02,.22],express:[.574,.823,-.1,.26],mongodb:[.643,.818,-.1,.23]}
 const collegeTechNarrow: Record<string,View> = {react:[.461,.794,.08,.095],nodejs:[.337,.793,-.02,.1],express:[.573,.793,-.1,.103],mongodb:[.676,.787,-.1,.094]}
 const broad: View[] = [[.176,.276,.32,1.14],[.786,.259,.10,1.2],[.222,.747,.39,.99],[.837,.737,.11,1.2],[.960,.450,.66,.76],[.091,.534,-.10,.86],[.625,.805,-.94,.59],[.549,.136,-1.65,.55]]
@@ -242,6 +243,10 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
   let width=1,height=1,aspect=1,density=1,mobile=false
   let dirty=true,moving=true, lastScroll=-1,lastEntrance=-1,lastTime=-1,lastHeld:number|null=null,lastActive=false
 
+  let exhibit: ReturnType<typeof createClipMe> | undefined
+  let exhibitRequest: Promise<void> | undefined
+  let replayStart=0, disposed=false
+
   const timer=profile?gl.getExtension('EXT_disjoint_timer_query_webgl2'):null
   const queries:WebGLQuery[]=[]
   const gpu:number[]=[]
@@ -275,9 +280,26 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
     const project=playground?projectProgress(timeline):0
     const college=playground?collegeProgress(timeline):0
     const finale=playground?finaleProgress(timeline):0
-    if (!dirty&&!moving&&timeline===lastScroll&&entrance===lastEntrance&&pointer.time===lastTime&&pointer.active===lastActive&&pointer.held===lastHeld) return false
+    if(replayStart&&(project<.93||college>.06))replayStart=0
+    const replay=replayStart?clamp((now-replayStart)/1690):1
+    const transfer=replayStart ? .36+replay*.64 : project
+    if(replay>=1)replayStart=0
+    if (!dirty&&!moving&&replay>=1&&timeline===lastScroll&&entrance===lastEntrance&&pointer.time===lastTime&&pointer.active===lastActive&&pointer.held===lastHeld) return false
     dirty=false;lastScroll=timeline;lastEntrance=entrance;lastTime=pointer.time;lastActive=pointer.active;lastHeld=pointer.held
     const scroll=playground?playgroundProgress(timeline):timeline
+    if(playground&&timeline>.245&&!exhibitRequest){
+      exhibitRequest=import('../curiosity-in-motion/clipme-scene').then(async ({createClipMe})=>{
+        if(disposed)return
+        exhibit=createClipMe(scene)
+        const ready=await exhibit.prepare()
+        if(disposed)return
+        if(ready){
+          await renderer.compileAsync(exhibit.assembly,camera,scene)
+          if(!disposed)stage.setAttribute('data-clipme-3d','')
+        }
+        dirty=true
+      }).catch(()=>{dirty=true})
+    }
     const gatherScroll=playground?clamp(scroll/.43):scroll
     const unfold=ease(gatherScroll)
     const discover=playground?ease((scroll-.39)/.44):0
@@ -285,14 +307,15 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
     const projectLight=ease((project-.014)/.80)
     const campusLight=ease(college/.82)
     const sculptureScale=playground?fieldVisibility(timeline):1
-    if(backgroundTarget&&mixScene&&mixMaterial&&(cool!==colorProgress||projectLight!==exhibitColor||campusLight!==campusColor||sculptureScale!==mixMaterial.uniforms.field.value)){
+    const backdropStrength=Math.max(sculptureScale,ease(project/.16)*(1-ease(college/.52)))
+    if(backgroundTarget&&mixScene&&mixMaterial&&(cool!==colorProgress||projectLight!==exhibitColor||campusLight!==campusColor||backdropStrength!==mixMaterial.uniforms.field.value)){
       colorProgress=cool
       exhibitColor=projectLight
       campusColor=campusLight
       mixMaterial.uniforms.amount.value=cool
       mixMaterial.uniforms.exhibit.value=projectLight
       mixMaterial.uniforms.connected.value=campusLight
-      mixMaterial.uniforms.field.value=sculptureScale
+      mixMaterial.uniforms.field.value=backdropStrength
       renderer.setRenderTarget(backgroundTarget)
       renderer.render(mixScene,mixCamera)
       renderer.setRenderTarget(null)
@@ -473,6 +496,7 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
     if(playground){
       stage.style.setProperty('--departure',ease((scroll-.42)/.28).toFixed(4))
       stage.style.setProperty('--discovered',(ease((scroll-.44)/.23)*(1-ease((project-.018)/.10))).toFixed(4))
+      if(stage.hasAttribute('data-clipme-3d'))exhibit?.render(project,transfer,camera,place,mobile,width,height,ease(college/.43))
     }
 
     if(timer){
@@ -515,7 +539,10 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
   }
   function reset(){solver.reset();dirty=true}
   function refresh(){dirty=true}
+  function replay(now:number){replayStart=now;dirty=true}
   function dispose(){
+    disposed=true
+    exhibit?.dispose()
     for(const geometry of modelGeometries)geometry.dispose()
     for(const material of Object.values(palette))material.dispose()
     for(const query of queries)gl.deleteQuery(query)
@@ -525,7 +552,7 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
     coolBackground?.dispose();projectBackground?.dispose();collegeBackground?.dispose();mixGeometry?.dispose();mixMaterial?.dispose();backgroundTarget?.dispose()
   }
 
-  return {resize,render,reset,nudge,grab,release,refresh,dispose,adapter,gpu,startup,inputLatency:solver.inputSamples,get density(){return density},get contacts(){return solver.contacts},get penetration(){return solver.penetration},
+  return {resize,render,reset,nudge,grab,release,replay,refresh,dispose,adapter,gpu,startup,inputLatency:solver.inputSamples,get density(){return density},get contacts(){return solver.contacts},get penetration(){return solver.penetration},
     get visibleForms(){return forms.filter(piece=>piece.visible).map(piece=>piece.name)},
     get positions(){return forms.map(piece=>piece.position.toArray())},
     get offsets(){return solver.bodies.map(body=>[body.offset.length(),body.tilt.length()])}}
