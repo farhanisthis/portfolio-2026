@@ -1,4 +1,6 @@
 # Vision
+
+For Curiosity in Motion, Farhan Ali is the subject, projects are hiring evidence and the immersive field is the medium. Recruiters should understand his entry-level direction, independent frontend work, AI-assisted experience, education and availability, then find a verified way to contact him. The [recruiter-first direction](RECRUITER_FIRST.md) governs the current route. Older scene plans below are historical and still describe their original routes.
 Confirmed: a personal interactive autobiography for recruiters, primarily entry-level frontend, backend, full-stack and MERN roles. The desired impression is a genuine curious candidate worth interviewing, not an expert or a freelancer selling services.
 Minimal luxury, mixed light/dark environments, experimental 3D, spacious typography. The entire experience evolves with scroll; objects travel, rotate, assemble, transform and settle to reveal information. Distinct spatial compositions, no repeated left-right loop. No portrait. Maintain direct access to work, résumé and contact; do not trap recruiters in a cinematic sequence.
 Proposed narrative: Learning. Building. Becoming. Six chapters: identity, beginnings, mindset, work, learning, next chapter. Final copy and art direction require visual review.

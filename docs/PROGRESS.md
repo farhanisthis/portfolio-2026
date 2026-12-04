@@ -204,3 +204,9 @@ Update after each milestone: implemented work, changed files, preview URL/proces
 - Extended the persistent ClipMe scene into a connected academic information exhibit. Added a shared Work navigator, four selectable branches, a full-size link to the authentic sign-in capture and a technical overview.
 - Audited the public source at a pinned revision. Verified the local sign-in render and documented the sample notification data and unverified signed-in workflows. See [the project audit](PROJECT_AUDIT.md#smartcollege-exhibition) and [the choreography and asset notes](SMARTCOLLEGE_EXPERIENCE.md).
 - Passed type checking and the production build. Chrome verified both Work destinations, the forward and reverse sequence, original dragging and replay, branch interaction, and the two emulated mobile layouts. Startup and occasional long frames remain open for the final optimization pass. Phase 4 is ready for owner review.
+
+## Recruiter-first correction
+
+- Revised Curiosity in Motion around Farhan’s professional identity, evidence-backed capabilities and independent frontend practice. Both featured case studies disclose original ideas and AI-assisted development. The conclusion provides education, availability, résumé and verified profile links. See the [scene audit](RECRUITER_FIRST.md).
+- Ran the actual SmartCollege client, server and a fresh local MongoDB with synthetic academic records. Captured the signed-in dashboard and verified feature evidence through the existing interface components. The notification data and temporary protected audit routes are disclosed in the [project audit](PROJECT_AUDIT.md#full-stack-local-follow-up).
+- Verified desktop and narrow mobile layouts, native forward and reverse scroll, keyboard and touch controls, screenshot destinations and accessible fallbacks. The prior state is recoverable at `checkpoint/pre-recruiter-correction`.

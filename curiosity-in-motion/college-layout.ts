@@ -1,8 +1,8 @@
 import { ease } from '../interaction-lab/physics'
 
 export const collegeSeats = {
-  desktop: [[.192,.435],[.188,.668],[.81,.435],[.806,.668]],
-  mobile: [[.218,.36],[.78,.36],[.218,.721],[.78,.721]],
+  desktop: [[.12,.385],[.12,.627],[.88,.385],[.88,.627]],
+  mobile: [[.25,.635],[.75,.635],[.25,.723],[.75,.723]],
 } as const
 
 const dispersed = {
@@ -18,10 +18,10 @@ export function collegeBranchPose(index: number, mobile: boolean, college: numbe
 }
 
 export const collegeCategories = [
-  { id:'timetable', name:'Timetable', title:'A week at a glance', detail:'The timetable view reads scheduled classes from the timetable API and arranges them by day.', file:'client/src/components/timetable/timetable-display.tsx' },
-  { id:'attendance', name:'Attendance', title:'Attendance in context', detail:'The attendance manager and student tracker provide separate views for managing and reviewing attendance.', file:'client/src/components/attendance/attendance-manager.tsx' },
-  { id:'subjects', name:'Subjects', title:'A shared subject list', detail:'The subjects API returns the subject records used to organize the academic information.', file:'server/routes/subjects.ts' },
-  { id:'notifications', name:'Notifications', title:'A notification area in the dashboard', detail:'The notification bell calls signed-in routes that currently return sample notifications and a role-based unread count.', file:'server/routes/notifications.ts' },
+  { id:'timetable', name:'Timetable', title:'Timetable and subject metadata', detail:'Express joins MongoDB timetable slots to subject metadata. The React timetable displayed the seeded week.', caption:'Local timetable · synthetic data', file:'server/routes/timetable.ts' },
+  { id:'attendance', name:'Attendance', title:'Session-scoped attendance', detail:'The history endpoint uses the student session and class section. The tracker displayed the seeded attendance.', caption:'Local student attendance · synthetic data', file:'server/routes/attendance.ts' },
+  { id:'subjects', name:'Subjects', title:'Subject data and editing', detail:'The subjects API read MongoDB. Changes in this day editor are held in browser state for the session.', caption:'Local Edit Subjects dialog', file:'client/src/components/attendance/attendance-manager.tsx' },
+  { id:'notifications', name:'Notifications', title:'Sample notification flow', detail:'The signed-in UI displayed API sample items. Delivery and persistence remain unverified.', caption:'Local notifications · sample data', file:'server/routes/notifications.ts' },
 ] as const
 
 export const collegeRevision = '2d6b7dc902c587869f417df3de12c871f57e49fa'

@@ -23,6 +23,8 @@ The development server prints [http://localhost:5173/](http://localhost:5173/) a
 
 ## Development-only lab
 
+Open [Curiosity in Motion](http://localhost:5173/curiosity-in-motion/) to follow the recruiter-first review. The Work menu offers direct access to capabilities, ClipMe, SmartCollege and independently built frontend work. The [SmartCollege exhibit](http://localhost:5173/curiosity-in-motion/#smartcollege) shows the actual application running with synthetic records. See [the recruiter experience audit](docs/RECRUITER_FIRST.md).
+
 Open the [original sculpture motion review](http://localhost:5173/original-sculptures/) to compare Spur, Fold and Interlock under fixed studio lights. See the [geometry, optics and feasibility notes](docs/ORIGINAL_SCULPTURES.md).
 
 Open the [static reference-fidelity benchmark](http://localhost:5173/reference-benchmark/) to compare the dark base, coloured rims, optical studio and neutral clay on the same contour. See [the benchmark notes](docs/REFERENCE_FIDELITY.md).

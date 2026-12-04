@@ -1,8 +1,9 @@
 import { clamp, ease } from './physics'
 import type { Hand } from './physics'
 import type { createField } from './scene'
-import { clipmeEnd, clipmeTech, collegeProgress, playgroundEnd, playgroundProgress, projectProgress, projectTitle, usesClipMeTechnology } from '../curiosity-in-motion/timeline'
+import { clipmeEnd, clipmeTech, collegeEnd, collegeProgress, finaleProgress, playgroundEnd, playgroundProgress, projectProgress, projectTitle, usesClipMeTechnology } from '../curiosity-in-motion/timeline'
 import { collegeBranchPose, collegeCategories, collegeRepository, collegeRevision } from '../curiosity-in-motion/college-layout'
+import { toolEvidence } from '../curiosity-in-motion/capabilities'
 
 const started = performance.now()
 const journey = document.querySelector<HTMLElement>('#journey')!
@@ -23,6 +24,7 @@ const collegeHeading = document.querySelector<HTMLElement>('#college-title')
 const collegeActions = collegeExhibit?.querySelector<HTMLElement>('.college-actions')
 const collegeBranches = collegeExhibit?.querySelector<HTMLElement>('.college-branches')
 const collegeBranchButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-college-branch]')]
+const closing = document.querySelector<HTMLElement>('.recruiter-close')
 const workNavigator = document.querySelector<HTMLDetailsElement>('.work-navigator')
 const scrollLink = document.querySelector<HTMLAnchorElement>('.scroll-link')
 const canvas = document.querySelector<HTMLCanvasElement>('#world')!
@@ -63,8 +65,8 @@ function draw(time:number,dt:number,step?:number){
   const entrance=step??clamp((time-entranceStart)/1120)
   const rendered=world.render(progress,entrance,dt,pointer,time)
   if(playground&&rendered){
-    const skill=playgroundProgress(progress), project=projectProgress(progress), college=collegeProgress(progress)
-    const phase=college>.22?'college':project>.075?'project':skill<.28?'identity':skill<.48?'gathering':skill<.86?'discovery':'playground'
+    const skill=playgroundProgress(progress), project=projectProgress(progress), college=collegeProgress(progress), finale=finaleProgress(progress)
+    const phase=finale>.33?'finale':college>.22?'college':project>.075?'project':skill<.28?'identity':skill<.48?'gathering':skill<.86?'discovery':'playground'
     if(phase!==lastPhase){
       lastPhase=phase
       stage.dataset.phase=phase
@@ -73,8 +75,8 @@ function draw(time:number,dt:number,step?:number){
         technologyIndex.hidden=phase!=='playground'
       }
       if(scrollLink){
-        scrollLink.href=phase==='project'?'#smartcollege':phase==='playground'?'#clipme':'#unfold'
-        scrollLink.firstChild!.textContent=phase==='project'?'Continue to SmartCollege':phase==='playground'?'See what I built':phase==='discovery'?'Explore technologies':'Scroll to unfold'
+        scrollLink.href=phase==='college'?'#profile':phase==='project'?'#smartcollege':phase==='playground'?'#clipme':'#unfold'
+        scrollLink.firstChild!.textContent=phase==='college'?'Profile and independent work':phase==='project'?'Continue to SmartCollege':phase==='playground'?'See what I built':phase==='discovery'?'Explore technologies':'Scroll to unfold'
       }
     }
     const away=skill>=.70
@@ -87,17 +89,20 @@ function draw(time:number,dt:number,step?:number){
     stage.style.setProperty('--project-detail',String(ease((project-.20)/.20)))
     stage.style.setProperty('--device-labels',String(ease((project-.33)/.19)*departing))
     stage.style.setProperty('--clipme-departure',String(1-departing))
-    stage.style.setProperty('--college-title',String(ease((college-.175)/.23)))
-    stage.style.setProperty('--college-join',String(ease((college-.50)/.35)))
-    stage.style.setProperty('--college-branches',String(ease((college-.25)/.28)))
+    const leavingCollege=1-ease(finale/.39)
+    stage.style.setProperty('--college-title',String(ease((college-.175)/.23)*leavingCollege))
+    stage.style.setProperty('--college-join',String(ease((college-.50)/.35)*leavingCollege))
+    stage.style.setProperty('--college-branches',String(ease((college-.25)/.28)*leavingCollege))
+    stage.style.setProperty('--finale-open',String(ease((finale-.28)/.62)))
     stage.toggleAttribute('data-project-arrived',project>=.87&&college<.12)
     stage.toggleAttribute('data-college-ready',college>=.88)
     stage.toggleAttribute('data-next-project',project>=.94&&college<.11)
     if(exhibit)exhibit.inert=project<.12||college>=.14
     if(actions)actions.hidden=project<.87||college>=.14
-    if(collegeExhibit)collegeExhibit.inert=college<.26
-    if(collegeActions)collegeActions.hidden=college<.88
-    if(collegeBranches)collegeBranches.inert=college<.71
+    if(collegeExhibit)collegeExhibit.inert=college<.26||finale>.12
+    if(collegeActions)collegeActions.hidden=college<.88||finale>.12
+    if(collegeBranches)collegeBranches.inert=college<.71||finale>.12
+    if(closing)closing.inert=finale<.59
     if(college>.22){
       collegeBranchButtons.forEach((button,index)=>{
         const [x,y]=collegeBranchPose(index,bounds.width<=680,college)
@@ -157,6 +162,7 @@ function fallback(reason:string){
   if(collegeExhibit)collegeExhibit.inert=false
   if(collegeActions)collegeActions.hidden=false
   if(collegeBranches)collegeBranches.inert=false
+  if(closing)closing.inert=false
   if(actions)actions.hidden=false
   if(replayButton)replayButton.hidden=true
   if(deviceReplay)deviceReplay.hidden=true
@@ -176,14 +182,18 @@ async function getWorld(){
     const {label}=entry
     const button=document.createElement('button')
     button.type='button'
-    button.setAttribute('aria-label','id' in entry?`Nudge ${label}, ${entry.level}`:`Nudge ${label}`)
+    button.setAttribute('aria-label',`Nudge ${label}`)
     button.dataset.piece=String(i)
     if('id' in entry){
       button.dataset.technology=entry.id
       const name=document.createElement('span')
       name.className='technology-label'
       name.textContent=label
-      name.setAttribute('aria-hidden','true')
+      name.id=`tool-evidence-${entry.id}`
+      const detail=document.createElement('small')
+      detail.textContent=toolEvidence[entry.id]
+      name.append(detail)
+      button.setAttribute('aria-describedby',name.id)
       button.append(name)
       button.hidden=true
     }
@@ -215,8 +225,9 @@ async function activate(){
     world.resize()
     if(priorTarget!==undefined){jump(priorTarget);priorTarget=undefined}
     else if(playground&&location.hash==='#clipme')jump(clipmeEnd)
-    else if(playground&&location.hash==='#smartcollege')jump(1)
-    else if(location.hash==='#unfold')jump(playground?playgroundEnd:1)
+    else if(playground&&location.hash==='#smartcollege')jump(collegeEnd)
+    else if(playground&&(location.hash==='#independent'||location.hash==='#profile'))jump(1)
+    else if(location.hash==='#unfold'||(playground&&location.hash==='#capabilities'))jump(playground?playgroundEnd:1)
     else {syncScroll();progress=target}
     entranceStart=performance.now()-(progress>.1?1300:0)
     prior=0
@@ -306,7 +317,7 @@ document.addEventListener('click',event=>{
   if(journey.dataset.mode!=='live'||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
   const link=event.target instanceof Element?event.target.closest<HTMLAnchorElement>('a'):null
   const hash=link?.getAttribute('href')
-  if(hash==='#unfold'||hash==='#start'||(playground&&(hash==='#clipme'||hash==='#smartcollege'))){
+  if(hash==='#unfold'||hash==='#start'||(playground&&(hash==='#capabilities'||hash==='#clipme'||hash==='#smartcollege'||hash==='#independent'||hash==='#profile'))){
     event.preventDefault()
     history.replaceState(null,'',hash)
     const id=link?.dataset.association
@@ -326,15 +337,24 @@ document.addEventListener('click',event=>{
 })
 function navigate(hash:string){
   if(hash==='#clipme'&&playground)jump(clipmeEnd)
-  else if(hash==='#smartcollege'&&playground)jump(1)
-  else if(hash==='#unfold')jump(playground?playgroundEnd:1)
+  else if(hash==='#smartcollege'&&playground)jump(collegeEnd)
+  else if((hash==='#independent'||hash==='#profile')&&playground)jump(1)
+  else if(hash==='#unfold'||(hash==='#capabilities'&&playground))jump(playground?playgroundEnd:1)
   else if(hash==='#start')jump(0)
   else return
   draw(performance.now(),0)
-  const heading=hash==='#clipme'?exhibitHeading:hash==='#smartcollege'?collegeHeading:hash==='#unfold'&&playground?technologyHeading:identity.querySelector('h1')
+  const heading=hash==='#clipme'?exhibitHeading:hash==='#smartcollege'?collegeHeading:hash==='#independent'?document.querySelector<HTMLElement>('#independent-title'):hash==='#profile'?document.querySelector<HTMLElement>('#profile-title'):(hash==='#unfold'||hash==='#capabilities')&&playground?technologyHeading:identity.querySelector('h1')
   heading?.focus({preventScroll:true})
 }
 if(playground){
+  const lanes=[...document.querySelectorAll<HTMLButtonElement>('[data-tool-lane]')]
+  lanes.forEach(button=>button.addEventListener('click',()=>{
+    const lane=button.dataset.toolLane
+    if(stage.dataset.toolLane===lane)delete stage.dataset.toolLane
+    else stage.dataset.toolLane=lane
+    lanes.forEach(entry=>entry.setAttribute('aria-pressed',String(entry.dataset.toolLane===stage.dataset.toolLane)))
+    world?.refresh()
+  }))
   window.addEventListener('hashchange',()=>{if(journey.dataset.mode==='live')navigate(location.hash)})
   const replayTransfer=()=>{
     if(!world||projectProgress(progress)<.94)return
@@ -348,25 +368,35 @@ if(playground){
   replayButton?.addEventListener('click',replayTransfer)
   deviceReplay?.addEventListener('click',replayTransfer)
   const evidence=collegeExhibit?.querySelector('.college-evidence')
-  if(evidence){
+  const screenshot=collegeExhibit?.querySelector<HTMLImageElement>('.college-interface img')
+  const caption=collegeExhibit?.querySelector('.college-interface figcaption')
+  const fullSize=collegeExhibit?.querySelector<HTMLAnchorElement>('.college-fullsize')
+  if(evidence&&screenshot&&caption&&fullSize){
     const heading=evidence.querySelector('h3')!
     const body=evidence.querySelector('p')!
     const link=evidence.querySelector('a')!
     const initialHeading=heading.textContent, initialBody=body.textContent
-    collegeBranchButtons.forEach((button,index)=>{
-      button.addEventListener('click',()=>{
-        const selecting=stage.dataset.collegeSelection!==String(index)
-        const category=collegeCategories[index]
-        if(selecting)stage.dataset.collegeSelection=String(index)
+    const initialCaption=caption.textContent
+    const show=(selection:number)=>{
+        const category=collegeCategories[selection]
+        if(category)stage.dataset.collegeSelection=String(selection)
         else delete stage.dataset.collegeSelection
-        collegeBranchButtons.forEach((entry,i)=>entry.setAttribute('aria-pressed',String(selecting&&i===index)))
-        heading.textContent=selecting?category.title:initialHeading
-        body.textContent=selecting?category.detail:initialBody
-        link.href=`${collegeRepository}/blob/${collegeRevision}/${category.file}`
-        link.hidden=!selecting
+        collegeBranchButtons.forEach((entry,i)=>entry.setAttribute('aria-pressed',String(i===selection)))
+        heading.textContent=category?.title??initialHeading
+        body.textContent=category?.detail??initialBody
+        caption.textContent=category?.caption??initialCaption
+        const asset=`/projects/smartcollege-${category?.id??'dashboard'}.webp`
+        screenshot.src=asset
+        screenshot.alt=category?category.caption:'SmartCollege student dashboard with synthetic course updates'
+        fullSize.href=asset
+        if(category)link.href=`${collegeRepository}/blob/${collegeRevision}/${category.file}`
+        link.hidden=!category
         world?.refresh()
-      })
+    }
+    collegeBranchButtons.forEach((button,index)=>{
+      button.addEventListener('click',()=>show(stage.dataset.collegeSelection===String(index)?-1:index))
     })
+    collegeExhibit?.querySelector('.college-dashboard')?.addEventListener('click',()=>show(-1))
   }
 }
 canvas.addEventListener('webglcontextlost',event=>{

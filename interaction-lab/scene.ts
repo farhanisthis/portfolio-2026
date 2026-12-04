@@ -4,9 +4,10 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { loadStudio, studioEnvironment } from './studio'
 import { clamp, contactAxes, ease, makeBody, makeSolver } from './physics'
 import type { Hand } from './physics'
-import { collegeProgress, playgroundProgress, projectProgress, usesClipMeTechnology } from '../curiosity-in-motion/timeline'
+import { collegeProgress, finaleProgress, playgroundProgress, projectProgress, usesClipMeTechnology } from '../curiosity-in-motion/timeline'
 import type { createClipMe } from '../curiosity-in-motion/clipme-scene'
 import type { createCollege } from '../curiosity-in-motion/college-scene'
+import { toolLanes } from '../curiosity-in-motion/capabilities'
 
 type View = [number, number, number, number]
 type Angles = [number,number,number]
@@ -28,9 +29,10 @@ const guideBridge: View[] = [[.238,.515,-.80,.71],[.458,.510,-.42,.28],[.623,.63
 const guideBridgeNarrow: View[] = [[.215,.49,-.65,.26],[.352,.50,-.79,.098],[.688,.571,-.80,.25],[.315,.517,-.36,.22],[.87,.574,-.46,.13],[.22,.543,-.21,.08],[.525,.58,-.68,.11],[.347,.482,.07,.066]]
 const projectSupports: Record<string,View> = {react:[.746,.72,.43,.36],nodejs:[.474,.72,.24,.34],express:[.605,.72,.21,.33]}
 const narrowSupports: Record<string,View> = {react:[.725,.702,.43,.16],nodejs:[.275,.702,.24,.16],express:[.50,.702,.21,.16]}
-const collegeGuides: View[] = [[.312,.474,-.65,.39],[.753,.463,-.51,.19],[.309,.669,-.72,.29],[.741,.659,-.47,.38],[.688,.359,-1.1,.155],[.278,.663,.22,.12],[.744,.373,-.56,.12],[.332,.425,-.37,.105]]
-const collegeGuidesNarrow: View[] = [[.216,.422,-.95,.183],[.749,.414,-.25,.096],[.175,.655,-.78,.14],[.83,.665,-.54,.135],[.595,.363,-1.15,.082],[.285,.689,.13,.065],[.694,.380,-.52,.091],[.317,.409,-.37,.055]]
-const collegeTech: Record<string,View> = {react:[.497,.797,.08,.25],nodejs:[.425,.777,-.02,.22],express:[.574,.788,-.1,.26],mongodb:[.643,.768,-.1,.23]}
+const collegeGuides: View[] = [[.207,.401,-.65,.38],[.802,.397,-.51,.16],[.206,.647,-.72,.28],[.800,.637,-.47,.36],[.763,.293,-1.1,.13],[.179,.633,.22,.11],[.817,.590,-.56,.11],[.182,.413,-.37,.10]]
+const collegeGuidesNarrow: View[] = [[.16,.595,-.95,.13],[.84,.596,-.25,.075],[.17,.711,-.78,.08],[.84,.721,-.54,.10],[.83,.560,-1.15,.072],[.316,.738,.13,.055],[.695,.620,-.52,.071],[.303,.620,-.37,.052]]
+const closeEdges: View[] = [[.105,.377,-.52,.77],[.91,.255,-.46,.53],[.132,.747,-.43,.52],[.89,.735,-.31,.68],[.95,.52,-.67,.31],[.08,.59,-.51,.24],[.788,.84,-.92,.28],[.205,.24,-.87,.22]]
+const collegeTech: Record<string,View> = {react:[.497,.823,.08,.25],nodejs:[.425,.821,-.02,.22],express:[.574,.823,-.1,.26],mongodb:[.643,.818,-.1,.23]}
 const collegeTechNarrow: Record<string,View> = {react:[.461,.794,.08,.095],nodejs:[.337,.793,-.02,.1],express:[.573,.793,-.1,.103],mongodb:[.676,.787,-.1,.094]}
 const broad: View[] = [[.176,.276,.32,1.14],[.786,.259,.10,1.2],[.222,.747,.39,.99],[.837,.737,.11,1.2],[.960,.450,.66,.76],[.091,.534,-.10,.86],[.625,.805,-.94,.59],[.549,.136,-1.65,.55]]
 const narrow: View[] = [[.21,.19,.22,.54],[.792,.163,.09,.53],[.160,.797,.22,.465],[.783,.775,.08,.56],[.979,.442,.45,.37],[.115,.336,.09,.32],[.384,.885,-.27,.325],[.564,.112,-.65,.29]]
@@ -259,6 +261,8 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
   let colorProgress=-1
   let exhibitColor=-1
   let campusColor=-1
+  const toolAlignment=Array<number>(8).fill(0)
+  const toolDestinations=Array<number>(8).fill(.5)
 
   // Warm programs with the authored landing still covering the renderer.
   if(playground){
@@ -282,6 +286,7 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
   function render(timeline:number, entrance:number, dt:number, pointer:Hand, now:number){
     const project=playground?projectProgress(timeline):0
     const college=playground?collegeProgress(timeline):0
+    const finale=playground?finaleProgress(timeline):0
     if(replayStart&&(project<.93||college>.06))replayStart=0
     const replay=replayStart?clamp((now-replayStart)/1690):1
     const transfer=replayStart ? .36+replay*.64 : project
@@ -343,6 +348,7 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
     const receding=ease((project-.025)/.52)
     const campusSeats=mobile?collegeGuidesNarrow:collegeGuides
     const campusSupports=mobile?collegeTechNarrow:collegeTech
+    const conclusion=ease(finale)
     let settling=false
     forms.forEach((piece,i)=>{
       const technology=i>=objects.length
@@ -381,6 +387,23 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
           size*=1-receding
         }
       }
+      if(technology&&playground){
+        const lane=toolLanes[stage.dataset.toolLane??'']
+        const slot=lane?.indexOf(piece.name)??-1
+        const regroup=slot>=0&&scroll>.82&&project===0
+        if(regroup&&lane)toolDestinations[key]=lane.length===1?.5:.25+slot*.50/(lane.length-1)
+        let alignment=toolAlignment[key]
+        alignment+=((regroup?1:0)-alignment)*Math.min(1,dt*8)
+        if(alignment<.001)alignment=0
+        if(alignment>.999)alignment=1
+        toolAlignment[key]=alignment
+        settling ||= alignment>0&&alignment<1
+        if(alignment&&project===0){
+          place(projected,toolDestinations[key],mobile?.52:.55,.91)
+          pos.lerp(projected,alignment)
+          size=blend(size,size*.72,alignment)
+        }
+      }
       if(college>0){
         const destination=technology?campusSupports[piece.name]:campusSeats[i]
         const connect=ease((college-.04-(i%3)*.024)/.73)
@@ -390,6 +413,15 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
           pos.lerp(projected,connect)
           pos.z-=1.3*Math.sin(Math.PI*connect)
           size=blend(size,ts,connect)
+        }
+      }
+      if(finale>0){
+        if(technology)size*=1-conclusion
+        else{
+          const [tx,ty,tz,ts]=closeEdges[i]
+          place(projected,mobile?(tx<.5?-.055:1.055):tx,ty,tz)
+          pos.lerp(projected,conclusion)
+          size=blend(size,mobile?ts*.39:ts,conclusion)
         }
       }
       piece.visible=size>.012&&(!technology||emerge>.017)
@@ -487,7 +519,7 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
       stage.style.setProperty('--discovered',(ease((scroll-.44)/.23)*(1-ease((project-.018)/.10))).toFixed(4))
       if(exhibit?.imageReady)stage.setAttribute('data-screen-ready','')
       exhibit?.render(project,transfer,camera,place,mobile,width,height,ease(college/.43))
-      campus?.render(college,place,mobile,Number(stage.dataset.collegeSelection??-1))
+      campus?.render(college,place,mobile,Number(stage.dataset.collegeSelection??-1),conclusion)
     }
 
     if(timer){

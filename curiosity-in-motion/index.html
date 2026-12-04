@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Farhan Ali, aspiring full-stack developer. The Curiosity Field is an interactive study.">
+  <meta name="description" content="Farhan Ali is a BCA graduate in New Delhi seeking his first developer role. Explore his independent frontend work and AI-assisted full-stack projects.">
   <link rel="icon" href="data:,">
   <link rel="preload" as="image" media="(min-width: 681px)" href="../interaction-lab/field-still-desktop.webp">
   <link rel="preload" as="image" media="(max-width: 680px)" href="../interaction-lab/field-still-mobile.webp">
@@ -24,10 +24,13 @@
           <details class="work-navigator">
             <summary>Work</summary>
             <ul>
+              <li><a href="#capabilities">Capabilities</a></li>
               <li><a href="#clipme">ClipMe</a></li>
               <li><a href="#smartcollege">SmartCollege</a></li>
+              <li><a href="#independent">Independent frontend work</a></li>
             </ul>
           </details>
+          <a href="#profile">Profile</a>
           <a href="/?resume=1">Résumé</a>
         </nav>
       </header>
@@ -35,42 +38,40 @@
       <section class="identity" id="identity" aria-labelledby="name">
         <h1 id="name" tabindex="-1">Farhan Ali</h1>
         <p class="role">Aspiring Full-Stack Developer</p>
+        <p class="identity-background">BCA Graduate · New Delhi, India</p>
         <p class="intro">Driven by curiosity. Always exploring, learning and building something new.</p>
+        <p class="identity-availability">Open to full-time developer roles and internships.</p>
         <nav aria-label="Portfolio destinations">
-          <a class="primary" href="#clipme">View work</a>
-          <a class="secondary" href="/?resume=1">Résumé</a>
+          <a class="primary" href="/?resume=1">View résumé</a>
+          <a class="secondary" href="#clipme">Explore my work</a>
         </nav>
       </section>
       <header class="playground-heading">
         <h2 id="playground-title" tabindex="-1">Technology playground</h2>
-        <p>Tools I use and skills I’m building.</p>
+        <p>What I’ve built with these tools and what I’m learning.</p>
       </header>
       <details class="technology-index" hidden>
-        <summary>Technology index</summary>
+        <summary>Capabilities and evidence</summary>
         <div class="index-content">
-          <ul aria-label="Technologies in the playground">
-            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>MongoDB</li><li>Git</li>
-          </ul>
-          <p>Used in ClipMe</p>
-          <ul aria-label="Technologies used in ClipMe">
-            <li><a href="#clipme" data-association="react">React</a></li>
-            <li><a href="#clipme" data-association="nodejs">Node.js</a></li>
-            <li><a href="#clipme" data-association="express">Express</a></li>
-          </ul>
+          <h3><button type="button" data-tool-lane="frontend" aria-pressed="false">Frontend</button></h3>
+          <p>HTML, CSS and JavaScript in my <a href="#independent">independent work</a>. React components and client state in <a href="#clipme" data-association="react">AI-assisted projects</a>.</p>
+          <h3><button type="button" data-tool-lane="backend" aria-pressed="false">Backend</button></h3>
+          <p><a href="#clipme" data-association="nodejs">Node.js</a>, <a href="#clipme" data-association="express">Express</a> and REST APIs in room and account flows. I’m strengthening these fundamentals.</p>
+          <h3><button type="button" data-tool-lane="data" aria-pressed="false">Data and workflow</button></h3>
+          <p>MongoDB-backed data in <a href="#smartcollege">SmartCollege</a>. I’m learning SQL and using Git and GitHub for development.</p>
         </div>
       </details>
-      <section class="playground-fallback" aria-labelledby="fallback-title">
+      <section class="playground-fallback" id="capabilities" aria-labelledby="fallback-title">
         <h2 id="fallback-title">Technology playground</h2>
-        <p><a href="#clipme">React, Node.js and Express in ClipMe</a></p>
-        <ul aria-label="Other technologies in the playground">
-          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>MongoDB</li><li>Git</li>
-        </ul>
+        <p><a href="#independent">Independent HTML, CSS and JavaScript work</a></p>
+        <p><a href="#clipme">React, Node.js and Express in ClipMe</a> · <a href="#smartcollege">MongoDB in SmartCollege</a></p>
+        <p>I’m building my SQL, JavaScript, React and backend fundamentals and using Git and GitHub in my projects.</p>
       </section>
       <section class="project-story" id="clipme" aria-labelledby="clipme-title">
         <header class="project-heading">
           <h2 id="clipme-title" tabindex="-1">ClipMe</h2>
-          <p class="project-tagline">One clipboard. Multiple devices.</p>
-          <p class="project-description">I built ClipMe to move clipboard text between my devices using short room codes.</p>
+          <p class="project-tagline">Personal full-stack project · AI-assisted</p>
+          <p class="project-description">My idea grew out of moving clipboard text between my devices. I developed ClipMe with AI assistance to explore room-based client–server communication.</p>
         </header>
         <div class="project-devices" aria-hidden="true">
           <span class="device-source">Source</span>
@@ -91,7 +92,7 @@
           <details class="project-overview">
             <summary>Project overview</summary>
             <div class="overview-content">
-              <p>I built ClipMe because I kept running into the same problem when moving clipboard text between my own devices.</p>
+              <p>I originated the idea and developed the project with AI assistance to solve a recurring problem of my own.</p>
               <p>ClipTags identify rooms. The React room interface lets visitors send and fetch clipboard text. Express handles the room and clipboard routes on Node.js, and the room client uses WebSockets for updates.</p>
               <p>The transfer shown here is an illustration. The screen shows the audited ClipMe landing interface.</p>
               <a href="/projects/clipme.webp">View interface screenshot</a>
@@ -103,7 +104,7 @@
       <section class="college-story" id="smartcollege" aria-labelledby="college-title">
         <header class="college-heading">
           <h2 id="college-title" tabindex="-1">SmartCollege</h2>
-          <p>College information. One connected space.</p>
+          <p>BCA major project · AI-assisted development</p>
         </header>
         <ul class="college-branches" aria-label="Academic information categories">
           <li><button data-college-branch="0" type="button" aria-pressed="false">Timetable</button></li>
@@ -113,29 +114,51 @@
         </ul>
         <div class="college-reading">
           <figure class="college-interface">
-            <img src="/projects/smartcollege-signin.png" width="780" height="620" loading="lazy" alt="SmartCollege public sign-in screen with username and password fields">
-            <figcaption>Actual SmartCollege sign-in · local frontend</figcaption>
+            <img src="/projects/smartcollege-dashboard.webp" width="1440" height="900" loading="lazy" alt="SmartCollege student dashboard with synthetic course updates">
+            <figcaption>Student dashboard · local application with synthetic data</figcaption>
           </figure>
           <div class="college-evidence" aria-live="polite">
-            <h3>Academic information in one place</h3>
-            <p>My major college project brought classroom information together.</p>
+            <h3>Student dashboard</h3>
+            <p>I used the project to learn how a React frontend, Express routes, session authentication and MongoDB fit together.</p>
             <a hidden>Inspect this feature in the source</a>
           </div>
         </div>
         <div class="college-actions">
-          <p class="college-stack">React · Node.js · Express · MongoDB</p>
+          <p class="college-stack">React · TypeScript · Node.js · Express · MongoDB</p>
+          <button type="button" class="college-dashboard">Dashboard</button>
           <a href="https://github.com/farhanisthis/SmartCollege">View source <span aria-hidden="true">↗</span></a>
-          <a class="college-fullsize" href="/projects/smartcollege-signin.png">View sign-in full size <span aria-hidden="true">↗</span></a>
+          <a class="college-fullsize" href="/projects/smartcollege-dashboard.webp">Inspect screenshot <span aria-hidden="true">↗</span></a>
           <details class="college-overview">
             <summary>Technical overview</summary>
             <div class="overview-content">
-              <p>I built SmartCollege as a major college project to bring related academic information together.</p>
+              <p>I originated the idea and developed SmartCollege with AI assistance for my BCA major project. I wanted to make related classroom information easier to find.</p>
               <p>The TypeScript React client uses Vite and React Query. Express provides the API, MongoDB stores the application data, and Socket.IO handles update events. The repository includes session-based sign-in and protected client routes.</p>
-              <p>The four branches summarize repository evidence. The notification routes return sample data and the signed-in workflows and live deployment remain unverified.</p>
+              <p>The local audit exercised real sign-in, dashboard queries and seeded academic data. Notifications are sample-based. The disconnected feature views required temporary protected routes in the audit copy.</p>
             </div>
           </details>
         </div>
       </section>
+      <div class="recruiter-close">
+        <section id="independent" aria-labelledby="independent-title">
+          <h2 id="independent-title" tabindex="-1">Independent frontend work</h2>
+          <p>I built both practice projects independently, without AI assistance.</p>
+          <ul>
+            <li><strong>Netflix Clone</strong><span>HTML and CSS layout</span><a href="/projects/netflix-practice.webp">Screenshot</a><a href="https://github.com/farhanisthis/Netflix-Clone-Project">Source</a></li>
+            <li><strong>Spotify Clone</strong><span>HTML, CSS and JavaScript audio controls</span><a href="/projects/spotify.webp">Screenshot</a><a href="https://github.com/farhanisthis/Spotify-Clone">Source</a></li>
+          </ul>
+        </section>
+        <section id="profile" aria-labelledby="profile-title">
+          <h2 id="profile-title" tabindex="-1">Ready for the next chapter.</h2>
+          <p>Bachelor of Computer Applications, Guru Gobind Singh Indraprastha University · 2026 · New Delhi, India</p>
+          <p>I’m looking to join a development team and grow in frontend, backend or full-stack development. I’m strengthening JavaScript, React and backend fundamentals.</p>
+          <p>Open to full-time roles and internships · On-site, hybrid or remote</p>
+          <nav aria-label="Résumé and professional profiles">
+            <a class="primary" href="/?resume=1">View résumé</a>
+            <a href="https://www.linkedin.com/in/farhanisthis">LinkedIn</a>
+            <a href="https://github.com/farhanisthis">GitHub</a>
+          </nav>
+        </section>
+      </div>
       <div class='field-footer'>
         <a class="scroll-link" href="#unfold">Scroll to unfold<span aria-hidden="true"></span></a>
       </div>

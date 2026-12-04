@@ -1,5 +1,7 @@
 # Curiosity in Motion · The Connected World
 
+The recruiter-first follow-up replaces the sign-in image in the exhibit with an authenticated dashboard and selectable feature captures. See [local verification and limits](PROJECT_AUDIT.md#full-stack-local-follow-up) and [the recruiter review](RECRUITER_FIRST.md). The Phase 4 notes below describe the earlier checkpoint.
+
 Phase 4 extends the development-only Curiosity in Motion route through SmartCollege. ClipMe remains a complete stop. The review feedback on its typography, screenshot prominence and transfer bridge is reserved for the unified art pass.
 
 | Beat | Narrative and information | Physical reveal, hold and continuation |

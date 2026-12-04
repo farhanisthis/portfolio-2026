@@ -109,3 +109,7 @@ The owner declined the three candidates and moved approval to one static browser
 ## Original sculpture and dynamic material validation
 
 The owner conditionally approved the structured modelling direction and authorized the three original concepts in [the motion review](ORIGINAL_SCULPTURES.md). Preserve the static benchmark at `checkpoint/pre-original-sculptures`. The motion studies are limited to camera orbit, object rotation, bending, stretching and compression. Further transformations and portfolio integration still require approval.
+
+## Curiosity in Motion recruiter review
+
+The subsequent [recruiter-first correction](RECRUITER_FIRST.md) supersedes the earlier stopping point for Curiosity in Motion. The owner authorized verified SmartCollege feature evidence, independent frontend work and an education and interview-oriented closing. The main portfolio and public deployment remain separate.

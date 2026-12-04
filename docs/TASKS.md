@@ -67,3 +67,9 @@
 - [x] Obtain conditional approval to model original sculpture concepts
 - [x] Create three original concepts and compare the fixed studio response in motion
 - [ ] Obtain owner approval of a sculpture and its motion before portfolio integration
+
+- [x] Document the recruiter-first direction and revise the Curiosity in Motion narrative
+- [x] Verify SmartCollege locally with real sessions and a fresh synthetic database
+- [x] Replace the sign-in exhibit with authentic dashboard and feature captures
+- [x] Check full-size inspection, navigation, forward and reverse scroll, touch and reduced-motion layouts
+- [ ] Confirm an email address and obtain final artistic and deployment approval
