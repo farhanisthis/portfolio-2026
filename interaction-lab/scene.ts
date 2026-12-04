@@ -1,8 +1,11 @@
 import * as T from 'three'
 import { ConvexHull } from 'three/addons/math/ConvexHull.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { loadStudio, studioEnvironment } from './studio'
 import { clamp, contactAxes, ease, makeBody, makeSolver } from './physics'
 import type { Hand } from './physics'
+import { playgroundProgress, projectProgress, usesClipMeTechnology } from '../curiosity-in-motion/timeline'
+import type { createClipMe } from '../curiosity-in-motion/clipme-scene'
 
 type View = [number, number, number, number]
 type Angles = [number,number,number]
@@ -20,6 +23,10 @@ const guideEnd: View[] = [[.08,.27,-1,.42],[.91,.23,-1.3,.49],[.11,.73,-1.4,.42]
 const mobileGuideEnd: View[] = [[.10,.30,-1.2,.20],[.91,.31,-1.3,.22],[.11,.79,-1.4,.20],[.91,.78,-1.38,.20],[.91,.52,-1.45,.17],[.09,.53,-1.34,.16],[.39,.91,-1.60,.18],[.58,.94,-1.63,.15]]
 const technologyEnd: View[] = [[.22,.39,.50,.92],[.30,.67,.20,.88],[.45,.409,.77,1.00],[.59,.55,1.14,1.04],[.78,.391,.48,.98],[.78,.69,.46,.89],[.57,.79,.73,.92],[.905,.56,.22,.83]]
 const technologyMobile: View[] = [[.28,.35,.26,.35],[.72,.345,.20,.35],[.27,.505,.43,.39],[.71,.497,.62,.41],[.28,.665,.28,.38],[.72,.645,.24,.38],[.29,.815,.40,.37],[.71,.81,.28,.37]]
+const guideBridge: View[] = [[.238,.515,-.80,.71],[.458,.510,-.42,.28],[.623,.633,-.51,.52],[.357,.503,-.38,.53],[.818,.624,-.71,.25],[.286,.515,.11,.14],[.530,.606,-.68,.23],[.430,.463,.15,.14]]
+const guideBridgeNarrow: View[] = [[.215,.49,-.65,.26],[.352,.50,-.79,.098],[.688,.571,-.80,.25],[.315,.517,-.36,.22],[.87,.574,-.46,.13],[.22,.543,-.21,.08],[.525,.58,-.68,.11],[.347,.482,.07,.066]]
+const projectSupports: Record<string,View> = {react:[.746,.72,.43,.36],nodejs:[.474,.72,.24,.34],express:[.605,.72,.21,.33]}
+const narrowSupports: Record<string,View> = {react:[.725,.702,.43,.16],nodejs:[.275,.702,.24,.16],express:[.50,.702,.21,.16]}
 const broad: View[] = [[.176,.276,.32,1.14],[.786,.259,.10,1.2],[.222,.747,.39,.99],[.837,.737,.11,1.2],[.960,.450,.66,.76],[.091,.534,-.10,.86],[.625,.805,-.94,.59],[.549,.136,-1.65,.55]]
 const narrow: View[] = [[.21,.19,.22,.54],[.792,.163,.09,.53],[.160,.797,.22,.465],[.783,.775,.08,.56],[.979,.442,.45,.37],[.115,.336,.09,.32],[.384,.885,-.27,.325],[.564,.112,-.65,.29]]
 const sweptBroad: View[] = [[.232,.778,.77,.98],[.715,.620,-.05,1.19],[.390,.635,1.05,.98],[.602,.777,.18,.99],[.871,.558,-.83,.67],[.090,.868,.37,.68],[.771,.802,.75,.60],[.899,.704,-1,.48]]
@@ -29,46 +36,26 @@ const sweepTilts: Angles[] = [[.74,.26,-.39],[.8,-.15,.28],[.35,-.49,.02],[.72,-
 const fov=35, cameraZ=12.5, tangent=Math.tan(fov*Math.PI/360)
 const blend=T.MathUtils.lerp
 
-function fieldBackground(cool=false){
+function fieldBackground(theme:'warm'|'cool'|'project'='warm'){
+  const cool=theme==='cool', project=theme==='project'
   const surface=document.createElement('canvas')
   surface.width=512;surface.height=384
   const ctx=surface.getContext('2d')!
   const base=ctx.createLinearGradient(0,0,378,384)
-  base.addColorStop(0,cool?'#0e2534':'#211728');base.addColorStop(.53,cool?'#1b404c':'#33243c');base.addColorStop(1,cool?'#12202e':'#181320')
+  base.addColorStop(0,project?'#242336':cool?'#0e2534':'#211728');base.addColorStop(.53,project?'#3d334c':cool?'#1b404c':'#33243c');base.addColorStop(1,project?'#191828':cool?'#12202e':'#181320')
   ctx.fillStyle=base;ctx.fillRect(0,0,512,384)
   const soft=(x:number,y:number,r:number,rgba:string)=>{
     const gradient=ctx.createRadialGradient(x,y,0,x,y,r)
     gradient.addColorStop(0,rgba);gradient.addColorStop(1,'#00000000')
     ctx.fillStyle=gradient;ctx.fillRect(0,0,512,384)
   }
-  soft(398,98,236,cool?'#51929885':'#78618c85');soft(125,339,235,cool?'#486d905a':'#8a55405a');soft(258,192,214,'#110d2088')
+  soft(398,98,236,project?'#a58fbc6e':cool?'#51929885':'#78618c85');soft(125,339,235,project?'#91735e76':cool?'#486d905a':'#8a55405a');soft(258,192,214,'#110d2088')
   const texture=new T.CanvasTexture(surface)
   texture.colorSpace=T.SRGBColorSpace
   return texture
 }
 
-function studioEnvironment(renderer:T.WebGLRenderer){
-  const dome=new T.Scene()
-  dome.background=new T.Color(.27,.21,.31)
-  const panels=[
-    {position:[-3.2,5.5,5.8],size:[4.6,3.2],color:[4.8,3.17,2.35]},
-    {position:[5.1,3.7,-3.9],size:[3.1,5.8],color:[2.8,3.15,5.9]},
-    {position:[-5.1,-.7,3.9],size:[1.65,5.5],color:[4.4,2.07,1.42]},
-    {position:[2.8,-2.0,6.1],size:[2.0,2.35],color:[1.30,1.15,1.5]},
-    {position:[0,6.6,-1.2],size:[5,1.4],color:[3.2,2.65,4.04]},
-  ]
-  for(const {position,size,color} of panels){
-    const mesh=new T.Mesh(new T.PlaneGeometry(...size as [number,number]),new T.MeshBasicMaterial({color:new T.Color(...color as [number,number,number])}))
-    mesh.position.set(...position as [number,number,number])
-    mesh.lookAt(0,0,0)
-    dome.add(mesh)
-  }
-  const pmrem=new T.PMREMGenerator(renderer)
-  const baked=pmrem.fromScene(dome,.075,.1,30,{size:128})
-  for(const mesh of dome.children as T.Mesh<T.PlaneGeometry,T.MeshBasicMaterial>[]){mesh.geometry.dispose();mesh.material.dispose()}
-  pmrem.dispose()
-  return baked
-}
+
 
 function studioMaterials(){
   const coat = (color:number, roughness:number, metalness=0) => new T.MeshPhysicalMaterial({color,roughness,metalness,clearcoat:metalness?.15:.36,clearcoatRoughness:.29})
@@ -128,17 +115,19 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
   const scene=new T.Scene(), camera=new T.PerspectiveCamera(fov,1,.1,60)
   const background=fieldBackground()
   scene.background=background
-  const coolBackground=playground?fieldBackground(true):null
+  const coolBackground=playground?fieldBackground('cool'):null
+  const projectBackground=playground?fieldBackground('project'):null
   const warmTint=new T.Color(0xffded2), coolTint=new T.Color(0xd6f4f8)
   const warmRim=new T.Color(0xe0cbff), coolRim=new T.Color(0x96e4e7)
+  const projectTint=new T.Color(0xf2dfd3), projectRim=new T.Color(0xcbb4fa)
   const mixScene=playground?new T.Scene():null
   const mixCamera=new T.OrthographicCamera(-1,1,1,-1,0,1)
   const mixGeometry=mixScene?new T.PlaneGeometry(2,2):null
   const mixMaterial=mixScene?new T.ShaderMaterial({
-    uniforms:{warm:{value:background},cool:{value:coolBackground},amount:{value:0}},
+    uniforms:{warm:{value:background},cool:{value:coolBackground},project:{value:projectBackground},amount:{value:0},exhibit:{value:0}},
     vertexShader:'varying vec2 tex; void main(){tex=uv;gl_Position=vec4(position.xy,.999,1.0);}',
-    fragmentShader:`varying vec2 tex;uniform sampler2D warm,cool;uniform float amount;
-      void main(){gl_FragColor=mix(texture2D(warm,tex),texture2D(cool,tex),amount);
+    fragmentShader:`varying vec2 tex;uniform sampler2D warm,cool,project;uniform float amount,exhibit;
+      void main(){gl_FragColor=mix(mix(texture2D(warm,tex),texture2D(cool,tex),amount),texture2D(project,tex),exhibit);
       #include <colorspace_fragment>
       }`,
     depthTest:false,depthWrite:false,toneMapped:false,
@@ -152,8 +141,12 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
   startupStage('Renderer and backgrounds')
   if(playground)await nextPaint()
   startupStage('Paint before environment')
-  const env=studioEnvironment(renderer)
-  startupStage('Studio environment')
+  const generate=()=>studioEnvironment(renderer)
+  const useBakedStudio=import.meta.env.DEV&&profile&&new URLSearchParams(location.search).get('studio')==='baked'
+  const env=playground&&useBakedStudio
+    ? await loadStudio(renderer).catch(generate)
+    : generate()
+  startupStage(env.texture.name==='Curiosity prefiltered studio'?'Load baked studio':'Studio environment')
   scene.environment=env.texture
   scene.environmentIntensity=1.02
   const key=new T.DirectionalLight(0xffded2,2.08)
@@ -246,12 +239,16 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
   let grabIndex:number|null=null
   let width=1,height=1,aspect=1,density=1,mobile=false
   let dirty=true,moving=true, lastScroll=-1,lastEntrance=-1,lastTime=-1,lastHeld:number|null=null,lastActive=false
+  let exhibit: ReturnType<typeof createClipMe> | undefined
+  let exhibitRequest: Promise<void> | undefined
+  let replayStart=0, disposed=false
 
   const timer=profile?gl.getExtension('EXT_disjoint_timer_query_webgl2'):null
   const queries:WebGLQuery[]=[]
   const gpu:number[]=[]
   let counter=0
   let colorProgress=-1
+  let exhibitColor=-1
 
   // Warm programs with the authored landing still covering the renderer.
   if(playground){
@@ -272,31 +269,57 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
     dirty=true
   }
 
-  function render(scroll:number, entrance:number, dt:number, pointer:Hand, now:number){
-    if (!dirty&&!moving&&scroll===lastScroll&&entrance===lastEntrance&&pointer.time===lastTime&&pointer.active===lastActive&&pointer.held===lastHeld) return false
-    dirty=false;lastScroll=scroll;lastEntrance=entrance;lastTime=pointer.time;lastActive=pointer.active;lastHeld=pointer.held
+  function render(timeline:number, entrance:number, dt:number, pointer:Hand, now:number){
+    const project=playground?projectProgress(timeline):0
+    if(replayStart&&project<.93)replayStart=0
+    const replay=replayStart?clamp((now-replayStart)/1690):1
+    const transfer=replayStart ? .36+replay*.64 : project
+    if(replay>=1)replayStart=0
+    if (!dirty&&!moving&&replay>=1&&timeline===lastScroll&&entrance===lastEntrance&&pointer.time===lastTime&&pointer.active===lastActive&&pointer.held===lastHeld) return false
+    dirty=false;lastScroll=timeline;lastEntrance=entrance;lastTime=pointer.time;lastActive=pointer.active;lastHeld=pointer.held
+    const scroll=playground?playgroundProgress(timeline):timeline
+    if(playground&&timeline>.245&&!exhibitRequest){
+      exhibitRequest=import('../curiosity-in-motion/clipme-scene').then(async ({createClipMe})=>{
+        if(disposed)return
+        exhibit=createClipMe(scene)
+        const ready=await exhibit.prepare()
+        if(disposed)return
+        if(!ready)stage.dataset.exhibitError=''
+        await renderer.compileAsync(exhibit.assembly,camera,scene)
+        dirty=true
+      }).catch(()=>{stage.dataset.exhibitError='';dirty=true})
+    }
     const gatherScroll=playground?clamp(scroll/.43):scroll
     const unfold=ease(gatherScroll)
-    const discover=playground?ease((scroll-.39)/.46):0
+    const discover=playground?ease((scroll-.39)/.44):0
     const cool=playground?ease((scroll-.42)/.54):0
-    if(backgroundTarget&&mixScene&&mixMaterial&&cool!==colorProgress){
+    const projectLight=ease((project-.014)/.80)
+    if(backgroundTarget&&mixScene&&mixMaterial&&(cool!==colorProgress||projectLight!==exhibitColor)){
       colorProgress=cool
+      exhibitColor=projectLight
       mixMaterial.uniforms.amount.value=cool
+      mixMaterial.uniforms.exhibit.value=projectLight
       renderer.setRenderTarget(backgroundTarget)
       renderer.render(mixScene,mixCamera)
       renderer.setRenderTarget(null)
       scene.background=backgroundTarget.texture
-      key.color.copy(warmTint).lerp(coolTint,cool)
-      rim.color.copy(warmRim).lerp(coolRim,cool)
+      key.color.copy(warmTint).lerp(coolTint,cool).lerp(projectTint,projectLight)
+      rim.color.copy(warmRim).lerp(coolRim,cool).lerp(projectRim,projectLight)
     }
-    camera.position.set(-.49*unfold,.075+.38*unfold,cameraZ+.52*unfold)
-    camera.lookAt(keyTarget.set(.13*unfold,-.28*unfold,0))
+    camera.position.set(-.49*unfold+.49*projectLight,.075+.38*unfold-.22*projectLight,cameraZ+.52*unfold+.28*projectLight)
+    camera.lookAt(keyTarget.set(.13*(unfold-projectLight),-.28*(unfold-projectLight),0))
     camera.updateMatrixWorld()
     viewProjection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
     const start=mobile?narrow:broad
     const end=mobile?sweptNarrow:sweptBroad
     const support=mobile?mobileGuideEnd:guideEnd
     const techSeats=mobile?technologyMobile:technologyEnd
+    const projectBridge=mobile?guideBridgeNarrow:guideBridge
+    const techSupport=mobile?narrowSupports:projectSupports
+    const attached=ease((project-.08)/.53)
+    const selecting=ease(project/.43)
+    const receding=ease((project-.025)/.52)
+    let settling=false
     forms.forEach((piece,i)=>{
       const technology=i>=objects.length
       const key=technology?i-objects.length:i
@@ -304,7 +327,7 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
       const [gx,gy,gz,gs]=technology?techSeats[key]:support[i]
       const [ex,ey,ez,es]=end[key]
       const group=ease((gatherScroll-.035*(i%3))/(.87+.025*(i%4)))
-      const emerge=ease((scroll-.447-.020*(key%4))/.395)
+      const emerge=ease((scroll-.37-.017*(key%4))/.43)
       const phase=technology?emerge:discover
       const gather=.79*ease(entrance/.24)*(1-ease((entrance-.228-.028*i)/.58))
       const body=solver.bodies[i], pos=body.home
@@ -316,11 +339,33 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
       pos.y=(1-yAnchor*2+arriveY)*scale
       pos.y+=Math.sin(group*Math.PI)*(i%2?-.18:.42)*(mobile?.56:1)
       pos.z+=Math.sin(group*Math.PI)*(i%2?-.98:.68)
-      const size=technology?gs*emerge:blend(blend(s,es,group),gs,discover)
-      piece.visible=!technology||emerge>.017
+      let size=technology?gs*emerge:blend(blend(s,es,group),gs,discover)
+      const placement=technology?techSupport[piece.name]:projectBridge[i]
+      if(project>0){
+        if(placement){
+          const [tx,ty,tz,ts]=placement
+          const arrive=technology?selecting:attached
+          place(projected,tx,ty,tz)
+          pos.lerp(projected,arrive)
+          pos.z+=(technology?.72:-.28)*Math.sin(arrive*Math.PI)
+          const highlighted=technology&&usesClipMeTechnology(piece.name)&&stage.dataset.selectedTech===piece.name
+          size=blend(size,ts*(highlighted?1.24:1),arrive)
+        }else{
+          pos.x+=Math.sign(pos.x||1)*receding*(mobile?.50:2.2)
+          pos.y+=receding*(key%2?-.32:.44)
+          pos.z-=5.7*receding
+          size*=1-receding
+        }
+      }
+      piece.visible=size>.012&&(!technology||emerge>.017)
       if(playground){
-        body.enabled=!technology||emerge>.42
-        if(technology&&!body.enabled){body.offset.setScalar(0);body.velocity.setScalar(0);body.tilt.setScalar(0);body.spin.setScalar(0)}
+        body.enabled=project<.085&&(!technology||emerge>.42)
+        if(!body.enabled){
+          const damping=Math.exp(-dt*14)
+          body.offset.multiplyScalar(damping);body.velocity.multiplyScalar(damping)
+          body.tilt.multiplyScalar(damping);body.spin.multiplyScalar(damping)
+          settling ||= body.offset.lengthSq()+body.tilt.lengthSq()>.000001
+        }
       }
       piece.scale.setScalar(size)
       body.radius=specs[i].radius*size
@@ -330,7 +375,7 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
     const cursorScale=(cameraZ-.16)*tangent
     hand.x=pointer.x*cursorScale*aspect+camera.position.x*.22
     hand.y=pointer.y*cursorScale+camera.position.y*.12
-    hand.vx=pointer.vx;hand.vy=pointer.vy;hand.time=pointer.time;hand.held=pointer.held;hand.active=pointer.active
+    hand.vx=pointer.vx;hand.vy=pointer.vy;hand.time=pointer.time;hand.held=project<.085?pointer.held:null;hand.active=pointer.active&&project<.085
     hand.direct=playground
     hand.top=playground&&scroll>.64?cursorScale*.59:undefined
     if(playground&&hand.held!==null&&grabIndex===hand.held){
@@ -346,10 +391,16 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
       const rest=tilts[j], next=sweepTilts[j]
       piece.position.copy(body.home).addScaledVector(projected.set(body.offset.x,body.offset.y,0),1)
       const delay=.81*ease(entrance/.27)*(1-ease((entrance-.24-.036*(i%4))/.62))
-      const reveal=technology?ease((scroll-.447-.020*(j%4))/.40):0
+      const reveal=technology?ease((scroll-.37-.017*(j%4))/.43):0
       piece.rotation.set((technology?blend(.67,.05,reveal):blend(rest[0],next[0],unfold))+body.tilt.x+delay*.31,
         (technology?blend(j%2?.75:-.69,.08,reveal):blend(rest[1],next[1],unfold))+body.tilt.y-delay*.27,
         (technology?blend(j%2?.40:-.40,j%2?.08:-.08,reveal):blend(rest[2],next[2],unfold))+body.tilt.z+delay*(i%2?.24:-.27))
+      if(project>0){
+        const align=technology?selecting:attached
+        piece.rotation.x=blend(piece.rotation.x,technology?.135:.42,align)
+        piece.rotation.y=blend(piece.rotation.y,technology?-.21:(i%2?.32:-.31),align)
+        piece.rotation.z=blend(piece.rotation.z,technology?0:(i===3?.28:-.19),align)
+      }
       piece.updateMatrix()
       if(body.enabled===false)return
       contactProjection.multiplyMatrices(viewProjection,piece.matrix)
@@ -373,7 +424,7 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
         body.contactMax[axis] -= shift - .026
       }
     })
-    if(playground)moving=advance()
+    if(playground)moving=advance()||settling
     solver.separate(now)
     forms.forEach((piece,i)=>{
       const body=solver.bodies[i]
@@ -390,10 +441,12 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
       button.style.setProperty('--d',`${diameter.toFixed(1)}px`)
     })
     stage.style.setProperty('--unfold',unfold.toFixed(4))
-    stage.toggleAttribute('data-settled',scroll>.92)
+    stage.toggleAttribute('data-settled',playground?timeline>.92:scroll>.92)
     if(playground){
-      stage.style.setProperty('--departure',ease((scroll-.315)/.30).toFixed(4))
-      stage.style.setProperty('--discovered',ease((scroll-.62)/.22).toFixed(4))
+      stage.style.setProperty('--departure',ease((scroll-.42)/.28).toFixed(4))
+      stage.style.setProperty('--discovered',(ease((scroll-.44)/.23)*(1-ease((project-.018)/.10))).toFixed(4))
+      if(exhibit?.imageReady)stage.setAttribute('data-screen-ready','')
+      exhibit?.render(project,transfer,camera,place,mobile,width,height)
     }
 
     if(timer){
@@ -414,6 +467,10 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
   }
 
   function nudge(index:number, direction?:number){solver.nudge(index,direction);dirty=true}
+  function place(out:T.Vector3,x:number,y:number,z:number){
+    worldPoint(x*2-1,1-y*2,z)
+    return out.copy(ray)
+  }
   function worldPoint(x:number,y:number,z:number){
     ray.set(x,y,.5).unproject(camera).sub(camera.position)
     ray.multiplyScalar((z-camera.position.z)/ray.z).add(camera.position)
@@ -431,17 +488,20 @@ export async function createField(canvas:HTMLCanvasElement, stage:HTMLElement, c
     grabIndex=null;dirty=true
   }
   function reset(){solver.reset();dirty=true}
+  function replay(now:number){replayStart=now;dirty=true}
   function dispose(){
+    disposed=true
+    exhibit?.dispose()
     for(const geometry of modelGeometries)geometry.dispose()
     for(const material of Object.values(palette))material.dispose()
     for(const query of queries)gl.deleteQuery(query)
     for(const material of techMaterials)material.dispose()
     for(const map of techMaps)map.dispose()
     floorGeometry.dispose();floorMaterial.dispose();background.dispose();env.dispose();renderer.dispose()
-    coolBackground?.dispose();mixGeometry?.dispose();mixMaterial?.dispose();backgroundTarget?.dispose()
+    coolBackground?.dispose();projectBackground?.dispose();mixGeometry?.dispose();mixMaterial?.dispose();backgroundTarget?.dispose()
   }
 
-  return {resize,render,reset,nudge,grab,release,dispose,adapter,gpu,startup,inputLatency:solver.inputSamples,get density(){return density},get contacts(){return solver.contacts},get penetration(){return solver.penetration},
+  return {resize,render,reset,nudge,grab,release,replay,dispose,adapter,gpu,startup,inputLatency:solver.inputSamples,get density(){return density},get contacts(){return solver.contacts},get penetration(){return solver.penetration},
     get positions(){return forms.map(piece=>piece.position.toArray())},
     get offsets(){return solver.bodies.map(body=>[body.offset.length(),body.tilt.length()])}}
 }

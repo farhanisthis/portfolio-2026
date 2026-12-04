@@ -12,13 +12,13 @@ export const technologies = [
 ] as const
 
 type Technology = typeof technologies[number]['id']
-const enamel = (color:number,roughness=.24) => new T.MeshPhysicalMaterial({
-  color,roughness,metalness:.09,clearcoat:.4,clearcoatRoughness:.22,
+const enamel = (color:number,roughness=.32) => new T.MeshPhysicalMaterial({
+  color,roughness,metalness:.14,clearcoat:.26,clearcoatRoughness:.28,
 })
 
 function plaque(shape:T.Shape, depth:number,color:number,bevel=.075){
   const geometry=new T.ExtrudeGeometry(shape,{steps:1,depth,bevelEnabled:true,
-    bevelSegments:3,bevelSize:bevel,bevelThickness:bevel,curveSegments:16})
+    bevelSegments:5,bevelSize:bevel,bevelThickness:bevel,curveSegments:20})
   geometry.translate(0,0,-depth/2)
   return new T.Mesh(geometry,enamel(color))
 }
@@ -52,14 +52,15 @@ function front(group:T.Group,id:Technology,width:number,height:number,z:number,m
   const img=new Image()
   const ready=new Promise<void>(resolve=>{
     img.onload=()=>{
-      paint.drawImage(img,12,12,168,168)
+      if(id==='nodejs')paint.drawImage(img,17,47,158,98)
+      else paint.drawImage(img,12,12,168,168)
       if(mask){paint.globalCompositeOperation='source-in';paint.fillStyle='#f2f4eb';paint.fillRect(0,0,192,192)}
       map.needsUpdate=true
       resolve()
     }
     img.onerror=()=>resolve()
   })
-  img.src='/icons/skills/'+id+'.svg'
+  img.src=id==='nodejs'?new URL('./nodejs-stacked-white.svg',import.meta.url).href:'/icons/skills/'+id+'.svg'
   return ready
 }
 
@@ -90,8 +91,8 @@ export async function technologyMeshes(){
       form.add(new T.Mesh(new T.IcosahedronGeometry(.144,2),enamel(0xbeeff5,.20)))
     }else if(id==='nodejs'){
       const vertices=Array.from({length:6},(_,i)=>[Math.sin(i*Math.PI/3)*.78,Math.cos(i*Math.PI/3)*.78] as [number,number])
-      form.add(plaque(polygon(vertices),.31,0x58985c,.095))
-      loading.push(front(form,id,1.51,1.58,.254))
+      form.add(plaque(polygon(vertices),.29,0x326343,.095))
+      loading.push(front(form,id,1.59,1.66,.244))
     }else if(id==='express'){
       form.add(plaque(pill(1.58,.89),.33,0x464e56,.11))
       loading.push(front(form,id,1.29,.96,.277,true))

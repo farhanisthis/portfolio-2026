@@ -28,3 +28,9 @@ All six repositories were accessible. The observations below describe checked-in
 - ClipMe. Captured the public-facing landing interface from a local Vite render of the audited frontend revision. The bookmarked public domain did not resolve. No room or backend operation was exercised.
 - AttendEase and Spotify Clone. Viewed the public deployment landing pages and captured the actual browser viewport. No sign-in or audio workflow was exercised.
 - SmartCollege, Netflix Clone and recomp. Source evidence only in the exhibition. Chrome blocked navigation to the Netflix deployment. No screenshot from that deployment is included.
+
+## ClipMe exhibition
+
+The featured project links to [Farhan Ali's public ClipMe repository](https://github.com/farhanisthis/ClipMe). The audited revision records Farhan Ali as package author, lists React and Express, and explicitly builds and runs its server on Node.js. The room page shows ClipTag handling, sending and fetching clipboard text, and a WebSocket client for room updates. Farhan reported that the project grew out of his own need to move clipboard content between devices. [Manifest](https://github.com/farhanisthis/ClipMe/blob/a0cd142314e4467fbd6af01fdefcf7c0f06db190/package.json) · [Room client](https://github.com/farhanisthis/ClipMe/blob/a0cd142314e4467fbd6af01fdefcf7c0f06db190/client/src/pages/room.tsx) · [Server entry](https://github.com/farhanisthis/ClipMe/blob/a0cd142314e4467fbd6af01fdefcf7c0f06db190/server/index.ts)
+
+The embedded still shows the previously captured landing screen from the same revision. The animated device pair illustrates clipboard sharing. The exhibition links to the source and the original screenshot. No live version is verified.

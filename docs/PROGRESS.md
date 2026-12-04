@@ -191,4 +191,10 @@ Update after each milestone: implemented work, changed files, preview URL/proces
 - Extended the approved landing through gathering, emergence and a cool settled technology field at `/curiosity-in-motion/`. The original interaction lab remains available for comparison.
 - Built eight reproducible technology solids with persistent IDs, shape-derived contact footprints, hover and focus labels, and touch and keyboard interaction. Improved direct dragging and checked the return to rest after reverse scrolling.
 - Passed the build, type check and Chromium forward, reverse, fallback and 320/390 px layout checks. Recorded the matched before-and-after drag and the full extension for local review. See [choreography, editing and measurements](TECHNOLOGY_PLAYGROUND.md).
-- The owner review is pending. Project presentation and integration remain outside this milestone.
+- The owner approved Phase 2 as a working foundation. The exact revision is tagged `checkpoint/curiosity-phase-2`.
+
+## Curiosity in Motion · ClipMe
+
+- Extended the same scene from the Technology Playground into the first featured project. The original guides frame the source and support the connection, three existing technology bodies travel into the exhibit, and the arriving clipboard uncovers the audited screenshot.
+- Added direct Work access, a technology index with verified associations, an optional project overview and replay from the source device or an accessible button. The original study routes remain available.
+- See the [ClipMe review and reproducible asset notes](CLIPME_EXPERIENCE.md). Further projects, contact and final portfolio integration are outside Phase 3.

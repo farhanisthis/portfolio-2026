@@ -20,7 +20,10 @@
       <canvas id="world" aria-hidden="true"></canvas>
       <header class="masthead">
         <a class="field-name" href="#start">Curiosity in Motion</a>
-        <a class="home-link" href="/">Portfolio</a>
+        <nav aria-label="Quick navigation">
+          <a href="#clipme">Work</a>
+          <a href="/?resume=1">Résumé</a>
+        </nav>
       </header>
       <div class="interaction-controls" role="group" aria-label="Objects in the field"></div>
       <section class="identity" id="identity" aria-labelledby="name">
@@ -28,7 +31,7 @@
         <p class="role">Aspiring Full-Stack Developer</p>
         <p class="intro">Driven by curiosity. Always exploring, learning and building something new.</p>
         <nav aria-label="Portfolio destinations">
-          <a class="primary" href="/#work">View work</a>
+          <a class="primary" href="#clipme">View work</a>
           <a class="secondary" href="/?resume=1">Résumé</a>
         </nav>
       </section>
@@ -36,19 +39,67 @@
         <h2 id="playground-title" tabindex="-1">Technology playground</h2>
         <p>Tools I use and skills I’m building.</p>
       </header>
+      <details class="technology-index" hidden>
+        <summary>Technology index</summary>
+        <div class="index-content">
+          <ul aria-label="Technologies in the playground">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>MongoDB</li><li>Git</li>
+          </ul>
+          <p>Used in ClipMe</p>
+          <ul aria-label="Technologies used in ClipMe">
+            <li><a href="#clipme" data-association="react">React</a></li>
+            <li><a href="#clipme" data-association="nodejs">Node.js</a></li>
+            <li><a href="#clipme" data-association="express">Express</a></li>
+          </ul>
+        </div>
+      </details>
+      <section class="playground-fallback" aria-labelledby="fallback-title">
+        <h2 id="fallback-title">Technology playground</h2>
+        <p><a href="#clipme">React, Node.js and Express in ClipMe</a></p>
+        <ul aria-label="Other technologies in the playground">
+          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>MongoDB</li><li>Git</li>
+        </ul>
+      </section>
+      <section class="project-story" id="clipme" aria-labelledby="clipme-title">
+        <header class="project-heading">
+          <h2 id="clipme-title" tabindex="-1">ClipMe</h2>
+          <p class="project-tagline">One clipboard. Multiple devices.</p>
+          <p class="project-description">I built ClipMe to move clipboard text between my devices using short room codes.</p>
+        </header>
+        <div class="project-devices" aria-hidden="true">
+          <span class="device-source">Source</span>
+          <span class="device-target">Destination</span>
+        </div>
+        <figure class="project-image">
+          <img src="/projects/clipme.webp" loading="lazy" width="1008" height="482" alt="ClipMe landing interface with a four-character ClipTag input and a Create Room control.">
+          <figcaption>ClipMe landing interface</figcaption>
+        </figure>
+        <button class="device-replay" type="button" hidden aria-label="Replay transfer from the source device"></button>
+        <ul class="project-technologies" aria-label="Technologies used in ClipMe">
+          <li data-credit="nodejs">Node.js</li><li data-credit="express">Express</li><li data-credit="react">React</li>
+        </ul>
+        <div class="project-actions">
+          <p class="project-relationship" hidden></p>
+          <a class="project-source" href="https://github.com/farhanisthis/ClipMe">View source <span aria-hidden="true">↗</span></a>
+          <button class="project-replay" type="button" hidden>Replay transfer <span aria-hidden="true">↻</span></button>
+          <details class="project-overview">
+            <summary>Project overview</summary>
+            <div class="overview-content">
+              <p>I built ClipMe because I kept running into the same problem when moving clipboard text between my own devices.</p>
+              <p>ClipTags identify rooms. The React room interface lets visitors send and fetch clipboard text. Express handles the room and clipboard routes on Node.js, and the room client uses WebSockets for updates.</p>
+              <p>The transfer shown here is an illustration. The screen shows the audited ClipMe landing interface.</p>
+              <a href="/projects/clipme.webp">View interface screenshot</a>
+            </div>
+          </details>
+          <p class="project-status" role="status"></p>
+        </div>
+      </section>
       <div class='field-footer'>
         <a class="scroll-link" href="#unfold">Scroll to unfold<span aria-hidden="true"></span></a>
       </div>
     </div>
     <div id="start" class="marker marker-start" aria-hidden="true"></div>
     <div id="unfold" class="marker marker-end" aria-hidden="true"></div>
-    <section class="playground-fallback" aria-labelledby="fallback-title">
-      <h2 id="fallback-title">Technology playground</h2>
-      <h3>Intermediate</h3>
-      <ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-      <h3>Beginner</h3>
-      <ul><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Git</li></ul>
-    </section>
   </main>
   <aside class="inspector" hidden aria-label="Development inspection">
     <details open>

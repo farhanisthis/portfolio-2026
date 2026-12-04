@@ -1,6 +1,7 @@
-import { clamp } from './physics'
+import { clamp, ease } from './physics'
 import type { Hand } from './physics'
 import type { createField } from './scene'
+import { clipmeTech, playgroundEnd, playgroundProgress, projectProgress, projectTitle, usesClipMeTechnology } from '../curiosity-in-motion/timeline'
 
 const started = performance.now()
 const journey = document.querySelector<HTMLElement>('#journey')!
@@ -8,6 +9,14 @@ const stage = document.querySelector<HTMLElement>('#field')!
 const playground = document.body.hasAttribute('data-playground')
 const identity = document.querySelector<HTMLElement>('#identity')!
 const technologyHeading = document.querySelector<HTMLElement>('#playground-title')
+const technologyIndex = document.querySelector<HTMLDetailsElement>('.technology-index')
+const exhibit = document.querySelector<HTMLElement>('#clipme')
+const exhibitHeading = document.querySelector<HTMLElement>('#clipme-title')
+const actions = document.querySelector<HTMLElement>('.project-actions')
+const replayButton = document.querySelector<HTMLButtonElement>('.project-replay')
+const deviceReplay = document.querySelector<HTMLButtonElement>('.device-replay')
+const relationship = document.querySelector<HTMLElement>('.project-relationship')
+const status = document.querySelector<HTMLElement>('.project-status')
 const scrollLink = document.querySelector<HTMLAnchorElement>('.scroll-link')
 const canvas = document.querySelector<HTMLCanvasElement>('#world')!
 const controls = document.querySelector<HTMLElement>('.interaction-controls')!
@@ -29,6 +38,7 @@ let revision=0, captured=false, unavailable=false, priorTarget:number|undefined
 let armed: {index:number; id:number; x:number; y:number}|undefined
 const dragSamples:{time:number;x:number;y:number}[]=[]
 let lastPhase=''
+let replayAnnouncement=0
 let createPromise: Promise<Awaited<ReturnType<typeof createField>>> | undefined
 let bounds=stage.getBoundingClientRect()
 
@@ -45,15 +55,38 @@ function draw(time:number,dt:number,step?:number){
   if(!world)return false
   const entrance=step??clamp((time-entranceStart)/1120)
   const rendered=world.render(progress,entrance,dt,pointer,time)
-  if(playground){
-    const phase=progress<.28?'identity':progress<.46?'gathering':progress<.78?'discovery':'playground'
+  if(playground&&rendered){
+    const skill=playgroundProgress(progress), project=projectProgress(progress)
+    const phase=project>.075?'project':skill<.28?'identity':skill<.48?'gathering':skill<.86?'discovery':'playground'
     if(phase!==lastPhase){
       lastPhase=phase
       stage.dataset.phase=phase
-      const away=phase==='discovery'||phase==='playground'
-      if(away&&identity.contains(document.activeElement))technologyHeading?.focus({preventScroll:true})
-      identity.inert=away
-      if(scrollLink)scrollLink.firstChild!.textContent=away?'Explore technologies':'Scroll to unfold'
+      if(technologyIndex){
+        if(phase!=='playground')technologyIndex.open=false
+        technologyIndex.hidden=phase!=='playground'
+      }
+      if(scrollLink){
+        scrollLink.href=phase==='playground'?'#clipme':'#unfold'
+        scrollLink.firstChild!.textContent=phase==='playground'?'See what I built':phase==='discovery'?'Explore technologies':'Scroll to unfold'
+      }
+    }
+    const away=skill>=.70
+    if(away&&!identity.inert&&identity.contains(document.activeElement)){
+      (phase==='project'?exhibitHeading:technologyHeading)?.focus({preventScroll:true})
+    }
+    identity.inert=away
+    stage.style.setProperty('--project-title',String(projectTitle(project)))
+    stage.style.setProperty('--project-detail',String(ease((project-.20)/.20)))
+    stage.style.setProperty('--device-labels',String(ease((project-.33)/.19)))
+    stage.toggleAttribute('data-project-arrived',project>=.87)
+    if(exhibit)exhibit.inert=project<.12
+    if(actions)actions.hidden=project<.87
+    const canReplay=project>=.94&&stage.hasAttribute('data-screen-ready')
+    if(replayButton)replayButton.hidden=!canReplay
+    if(deviceReplay)deviceReplay.hidden=!canReplay
+    if(project<.87){
+      const overview=exhibit?.querySelector<HTMLDetailsElement>('details')
+      if(overview)overview.open=false
     }
   }
   if(rendered&&!firstFrame)firstFrame=performance.now()-started
@@ -96,6 +129,12 @@ function fallback(reason:string){
   stage.style.removeProperty('--departure')
   stage.style.removeProperty('--discovered')
   identity.inert=false
+  if(exhibit)exhibit.inert=false
+  if(actions)actions.hidden=false
+  if(replayButton)replayButton.hidden=true
+  if(deviceReplay)deviceReplay.hidden=true
+  if(technologyIndex)technologyIndex.hidden=true
+  window.clearTimeout(replayAnnouncement)
   lastPhase=''
   controls.inert=true
   pointer.active=false
@@ -148,7 +187,8 @@ async function activate(){
     bounds=stage.getBoundingClientRect()
     world.resize()
     if(priorTarget!==undefined){jump(priorTarget);priorTarget=undefined}
-    else if(location.hash==='#unfold')jump(1)
+    else if(playground&&location.hash==='#clipme')jump(1)
+    else if(location.hash==='#unfold')jump(playground?playgroundEnd:1)
     else {syncScroll();progress=target}
     entranceStart=performance.now()-(progress>.1?1300:0)
     prior=0
@@ -237,17 +277,47 @@ window.addEventListener('resize',()=>{
 document.addEventListener('click',event=>{
   if(journey.dataset.mode!=='live'||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
   const link=event.target instanceof Element?event.target.closest<HTMLAnchorElement>('a'):null
-  if(link?.getAttribute('href')==='#unfold'||link?.getAttribute('href')==='#start'){
+  const hash=link?.getAttribute('href')
+  if(hash==='#unfold'||hash==='#start'||(playground&&hash==='#clipme')){
     event.preventDefault()
-    const value=link.hash==='#unfold'?1:0
-    history.replaceState(null,'',link.hash)
-    jump(value)
-    if(playground&&value===1){
-      draw(performance.now(),0)
-      technologyHeading?.focus({preventScroll:true})
-    }else document.querySelector<HTMLElement>('#name')?.focus({preventScroll:true})
+    history.replaceState(null,'',hash)
+    const id=link?.dataset.association
+    if(relationship&&hash==='#clipme'){
+      if(id&&usesClipMeTechnology(id)){
+        stage.dataset.selectedTech=id
+        relationship.textContent=clipmeTech[id]
+        relationship.hidden=false
+      }else{
+        delete stage.dataset.selectedTech
+        relationship.hidden=true
+      }
+    }
+    navigate(hash)
   }
 })
+function navigate(hash:string){
+  if(hash==='#clipme'&&playground)jump(1)
+  else if(hash==='#unfold')jump(playground?playgroundEnd:1)
+  else if(hash==='#start')jump(0)
+  else return
+  draw(performance.now(),0)
+  const heading=hash==='#clipme'?exhibitHeading:hash==='#unfold'&&playground?technologyHeading:identity.querySelector('h1')
+  heading?.focus({preventScroll:true})
+}
+if(playground){
+  window.addEventListener('hashchange',()=>{if(journey.dataset.mode==='live')navigate(location.hash)})
+  const replayTransfer=()=>{
+    if(!world||projectProgress(progress)<.94)return
+    world.replay(performance.now())
+    window.clearTimeout(replayAnnouncement)
+    if(status)status.textContent='Clipboard transfer illustration playing.'
+    replayAnnouncement=window.setTimeout(()=>{
+      if(status&&projectProgress(progress)>=.94)status.textContent='The clipboard reached the destination. The ClipMe interface is visible.'
+    },1690)
+  }
+  replayButton?.addEventListener('click',replayTransfer)
+  deviceReplay?.addEventListener('click',replayTransfer)
+}
 canvas.addEventListener('webglcontextlost',event=>{
   event.preventDefault()
   unavailable=true
