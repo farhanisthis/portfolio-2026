@@ -66,20 +66,16 @@
         </header>
         <div class="hosted-app">
           <section id="clipme-live" class="clipme-stage" aria-label="Two ClipMe devices">
-          <div class="clipme-stage-bar">
-            <span id="clipme-connection" role="status">Preparing device views…</span>
-            <a id="clipme-external" href="https://clipme-n9we.onrender.com/" target="_blank" rel="noopener">Open full-size app ↗</a>
-          </div>
           <div class="clipme-guide" hidden>
-            <div>
-              <p>Shared room <strong id="clipme-room"></strong></p>
-              <p id="clipme-instructions">Choose <strong>Paste &amp; Sync</strong> for text or <strong>File Sharing</strong> to upload the sample file.</p>
+            <div class="clipme-room-status">
+              <span id="clipme-connection" role="status">Preparing device views…</span>
+              <span class="clipme-room-label">Room <strong id="clipme-room"></strong></span>
             </div>
             <div class="clipme-guide-actions">
-              <button type="button" id="clipme-copy-sample">Copy sample text</button>
-              <a href="data:text/plain;charset=utf-8,Hello%20from%20the%20ClipMe%20portfolio%20exhibit.%0A" download="clipme-sample.txt">Sample file ↓</a>
-              <button type="button" id="clipme-prepare-file" hidden>Prepare sample file</button>
-              <button type="button" id="clipme-new-room">Reset room</button>
+              <button type="button" id="clipme-copy-sample"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></svg><span>Copy sample text</span></button>
+              <a href="data:text/plain;charset=utf-8,Hello%20from%20the%20ClipMe%20portfolio%20exhibit.%0A" download="clipme-sample.txt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg>Sample file</a>
+              <button type="button" id="clipme-prepare-file" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10Zm0 0v7h7M8 14h8m-8 3h5"/></svg>Prepare sample file</button>
+              <button type="button" id="clipme-new-room"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-2 8m2-13v5h-5"/></svg>Reset room</button>
             </div>
             <p id="clipme-guide-status" role="status"></p>
           </div>
@@ -89,14 +85,24 @@
           </div>
           <div class="hosted-devices" hidden>
             <section class="hosted-device" id="clipme-device-a" aria-labelledby="clipme-device-a-title">
-              <h4 id="clipme-device-a-title"><span>Phone</span><span>Device A</span></h4>
-              <div class="device-shell"></div>
+              <h4 id="clipme-device-a-title" class="visually-hidden">Phone · Device A</h4>
+              <div class="device-shell">
+                <img class="device-frame" src="/projects/clipme-phone-frame.webp" width="897" height="1752" alt="" loading="lazy">
+                <div class="device-screen"></div>
+              </div>
             </section>
             <span class="device-connection" aria-hidden="true">⇄</span>
             <section class="hosted-device" id="clipme-device-b" aria-labelledby="clipme-device-b-title">
-              <h4 id="clipme-device-b-title"><span>Laptop</span><span>Device B</span></h4>
-              <div class="device-shell"></div>
+              <h4 id="clipme-device-b-title" class="visually-hidden">Laptop · Device B</h4>
+              <div class="device-shell">
+                <img class="device-frame" src="/projects/clipme-laptop-frame.webp" width="1586" height="992" alt="" loading="lazy">
+                <div class="device-screen"></div>
+              </div>
             </section>
+          </div>
+          <div class="clipme-stage-bar">
+            <p id="clipme-instructions">Choose <strong>Paste &amp; Sync</strong> for text or <strong>File Sharing</strong> to upload the sample file.</p>
+            <a id="clipme-external" class="button-primary" href="https://clipme-n9we.onrender.com/" target="_blank" rel="noopener">Open full-size app ↗</a>
           </div>
           <noscript><p class="clipme-guide">Open ClipMe in a new tab using the link above.</p></noscript>
           </section>
@@ -139,6 +145,12 @@
             <h4 id="evidence-title">Authenticated dashboard</h4>
             <p id="evidence-text" aria-live="polite">The local audit verified real sign-in and dashboard queries against MongoDB. The capture uses synthetic student records.</p>
         </div>
+        <details class="college-live">
+          <summary>Open live SmartCollege</summary>
+          <p>The hosted app requires a SmartCollege account. The student screenshots above are available without signing in.</p>
+          <a href="https://smartcollege.onrender.com/" target="_blank" rel="noopener">Open in new tab ↗</a>
+          <div class="college-live-screen"></div>
+        </details>
         </div>
       </article>
     </section>

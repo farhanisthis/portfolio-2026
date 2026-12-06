@@ -14,6 +14,7 @@ const status = exhibit.querySelector<HTMLElement>('#clipme-guide-status')!
 const connection = exhibit.querySelector<HTMLElement>('#clipme-connection')!
 const instructions = exhibit.querySelector<HTMLElement>('#clipme-instructions')!
 const copySample = exhibit.querySelector<HTMLButtonElement>('#clipme-copy-sample')!
+const sampleLabel = copySample.querySelector('span')!
 const downloadSample = exhibit.querySelector<HTMLAnchorElement>('a[download]')!
 const prepareFile = exhibit.querySelector<HTMLButtonElement>('#clipme-prepare-file')!
 const reset = exhibit.querySelector<HTMLButtonElement>('#clipme-new-room')!
@@ -21,7 +22,7 @@ const switcher = exhibit.querySelector<HTMLElement>('.clipme-device-switch')!
 const switches = [...switcher.querySelectorAll('button')]
 const devices = exhibit.querySelector<HTMLElement>('.hosted-devices')!
 const panels = [...devices.querySelectorAll<HTMLElement>('.hosted-device')]
-const compact = matchMedia('(max-width: 960px)')
+const compact = matchMedia('(max-width: 1080px)')
 let active = 0
 let room = ''
 let starting = false
@@ -52,7 +53,7 @@ function mountFrames(urls: string[], frameOrigin: string, isolated: boolean) {
       if (!isolated && frame.isConnected && loaded === panels.length) connection.textContent = 'Both views opened · Connection status in ClipMe'
     }, { once: true })
     frame.src = urls[index]
-    panel.querySelector('.device-shell')!.replaceChildren(frame)
+    panel.querySelector('.device-screen')!.replaceChildren(frame)
   }
   devices.hidden = false
   showDevice(0)
@@ -118,8 +119,8 @@ async function openRoom() {
       connection.textContent = 'Connecting the two devices…'
       external.href = origin + '/'
       external.textContent = 'Open standalone app ↗'
-      instructions.textContent = 'Try Sync now on the phone. The laptop will show the received text.'
-      copySample.textContent = 'Load sample text'
+      instructions.textContent = 'Press Sync now on the phone to see the text on the laptop.'
+      sampleLabel.textContent = 'Load sample text'
       downloadSample.hidden = true
       prepareFile.hidden = false
       mountFrames(deviceNames.map(device => new URL(session!.frames[device],session!.origin).href),session.origin,true)
@@ -154,8 +155,8 @@ addEventListener('message', event => {
     exhibit.toggleAttribute('data-connected',online.size === 2)
     connection.textContent = online.size === 2 ? 'Both devices connected' : unavailable ? 'Connection unavailable · Reset room' : 'Connecting the two devices…'
   }
-  if (data.type === 'text-received' || data.type === 'file-received') {
-    status.textContent = `${index === 0 ? 'Phone' : 'Laptop'} received ${data.type === 'text-received' ? 'text' : 'a file'}.`
+  if (data.type === 'file-received') {
+    status.textContent = `${index === 0 ? 'Phone' : 'Laptop'} received a file.`
   }
   if (data.type === 'transfer-failed') status.textContent = 'The transfer failed. Check the sending device for details.'
 })

@@ -36,6 +36,15 @@ new ResizeObserver(scheduleReadingPosition).observe(document.body)
 scheduleReadingPosition()
 
 const evidenceControls = document.querySelector<HTMLElement>('.evidence-controls')!
+const collegeLive = document.querySelector<HTMLDetailsElement>('.college-live')!
+const collegeLiveScreen = collegeLive.querySelector<HTMLElement>('.college-live-screen')!
+collegeLive.addEventListener('toggle', () => {
+  if (!collegeLive.open || collegeLiveScreen.firstChild) return
+  const frame = document.createElement('iframe')
+  frame.title = 'Live SmartCollege application'
+  frame.src = collegeLive.querySelector<HTMLAnchorElement>('a')!.href
+  collegeLiveScreen.append(frame)
+})
 const evidenceButtons = [...evidenceControls.querySelectorAll<HTMLButtonElement>('[data-view]')]
 const evidenceImage = document.querySelector<HTMLImageElement>('#college-image')!
 const evidenceFrame = evidenceImage.closest<HTMLElement>('.college-capture')!
