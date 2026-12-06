@@ -1,31 +1,26 @@
 import './style.css'
 import './hosted-clipme'
-import { collegeCategories } from '../curiosity-in-motion/college-layout'
+import { collegeCategories } from '../curiosity-in-motion/college-evidence'
 
 const sectionLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-section-link]')].map(link => ({
   link,
   section: document.getElementById(link.hash.slice(1))!,
 }))
-const scrollRoot = document.documentElement
 const about = document.getElementById('about')!
+const contact = document.getElementById('contact')!
 const work = document.getElementById('work')!
-const clipme = document.getElementById('clipme')!
-const smartcollege = document.getElementById('smartcollege')!
 let scrollFrame = 0
 
 function updateReadingPosition() {
   scrollFrame = 0
-  const maxScroll = Math.max(1, scrollRoot.scrollHeight - innerHeight)
-  const progress = Math.min(1, Math.max(0, scrollY / maxScroll))
-  scrollRoot.style.setProperty('--reading', String(progress))
   const focusLine = Math.min(160, innerHeight / 3)
   const reached = (element: HTMLElement) => element.getBoundingClientRect().top <= focusLine
-  const activeWork = !reached(work) ? null : progress > .995 || reached(about) ? about : work
-  const activeProject = activeWork === work && reached(clipme)
-    ? (reached(smartcollege) ? smartcollege : clipme)
-    : null
+  const atBottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+  const active = location.hash === '#contact' && (reached(about) || atBottom) ? contact
+    : reached(contact) && contact.offsetTop > about.offsetTop ? contact
+    : reached(about) || atBottom ? about : reached(work) ? work : null
   for (const { link, section } of sectionLinks) {
-    if (section === activeWork || section === activeProject) link.setAttribute('aria-current', 'location')
+    if (section === active) link.setAttribute('aria-current', 'location')
     else link.removeAttribute('aria-current')
   }
 }
@@ -36,12 +31,14 @@ function scheduleReadingPosition() {
 
 addEventListener('scroll', scheduleReadingPosition, { passive: true })
 addEventListener('resize', scheduleReadingPosition)
+addEventListener('hashchange', scheduleReadingPosition)
 new ResizeObserver(scheduleReadingPosition).observe(document.body)
 scheduleReadingPosition()
 
 const evidenceControls = document.querySelector<HTMLElement>('.evidence-controls')!
 const evidenceButtons = [...evidenceControls.querySelectorAll<HTMLButtonElement>('[data-view]')]
 const evidenceImage = document.querySelector<HTMLImageElement>('#college-image')!
+const evidenceFrame = evidenceImage.closest<HTMLElement>('.college-capture')!
 const evidenceLink = document.querySelector<HTMLAnchorElement>('#college-full')!
 const evidenceLabel = document.querySelector<HTMLElement>('#college-view')!
 const evidenceTitle = document.querySelector<HTMLElement>('#evidence-title')!
@@ -78,6 +75,7 @@ for (const button of evidenceButtons) {
     if (request !== selection) return
     evidenceImage.src = src
     evidenceImage.alt = view.caption
+    evidenceFrame.dataset.view = view.id
     evidenceLink.href = src
     evidenceLabel.textContent = view.name
     evidenceTitle.textContent = view.title

@@ -12,42 +12,41 @@
   <a class="skip" href="#content">Skip to content</a>
   <header class="mast">
     <div class="wrap mast-row">
-      <a class="wordmark" href="#top">Farhan Ali</a>
+      <a class="wordmark" href="#top">Farhan Ali<span aria-hidden="true">.</span></a>
       <nav aria-label="Main navigation">
         <a href="#work" data-section-link>Work</a>
         <a href="#about" data-section-link>About</a>
+        <a href="#contact" data-section-link>Contact</a>
         <a class="resume-link" href="/?resume=1">Résumé <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
-    <div class="reading-progress" aria-hidden="true"></div>
   </header>
 
   <main class="wrap" id="content">
     <section class="intro" id="top" aria-labelledby="name">
-      <h1 id="name">Farhan Ali<span aria-hidden="true">.</span></h1>
       <div class="intro-text">
         <p class="role">Aspiring full-stack developer</p>
-        <p>I’m a BCA graduate in New Delhi. I’ve built frontend projects independently and used AI assistance to explore how full-stack apps work.</p>
+        <h1 id="name">Farhan Ali<span aria-hidden="true">.</span></h1>
+        <p>I’m a BCA graduate in New Delhi seeking my first frontend or full-stack developer role. I build practical web applications and care about how they feel to use.</p>
         <div class="text-links">
+          <a class="button-primary" href="#work">View my work ↓</a>
           <a href="https://github.com/farhanisthis">GitHub ↗</a>
           <a href="https://www.linkedin.com/in/farhanisthis">LinkedIn ↗</a>
         </div>
       </div>
+      <img class="workspace-photo" src="/projects/workspace-hero.webp" width="1440" height="720" fetchpriority="high" alt="Sunlight falling across a desk with a laptop, books and greenery.">
     </section>
 
     <section id="work" aria-labelledby="work-title">
       <div class="section-heading">
-        <h2 id="work-title">Selected work</h2>
-        <nav aria-label="Selected work">
-          <a href="#clipme" data-section-link>ClipMe</a>
-          <a href="#smartcollege" data-section-link>SmartCollege</a>
-        </nav>
+        <h2 id="work-title">Selected Work</h2>
+        <p>Try ClipMe live and explore SmartCollege’s student interface.</p>
       </div>
 
       <article class="project" id="clipme" aria-labelledby="clipme-title">
         <header class="clipme-intro">
           <div>
-            <p class="meta">Personal project · AI-assisted</p>
+            <p class="meta">01 / Personal project</p>
             <h3 id="clipme-title">ClipMe</h3>
             <p>Share text and files between devices in a temporary room.</p>
           </div>
@@ -59,6 +58,11 @@
             </ul>
             <a class="source-link" href="https://github.com/farhanisthis/ClipMe">View source ↗</a>
           </div>
+          <details class="audit-note">
+            <summary>Technical notes</summary>
+            <p>I came up with ClipMe to move clipboard text between my devices and developed it with AI assistance. React renders each room. Node.js and Express handle clipboard and file requests, and WebSockets notify connected devices about updates.</p>
+            <p><a href="/projects/clipme.webp">View saved interface screenshot ↗</a></p>
+          </details>
         </header>
         <div class="hosted-app">
           <section id="clipme-live" class="clipme-stage" aria-label="Two ClipMe devices">
@@ -69,11 +73,12 @@
           <div class="clipme-guide" hidden>
             <div>
               <p>Shared room <strong id="clipme-room"></strong></p>
-              <p>Choose <strong>Paste &amp; Sync</strong> for text or <strong>File Sharing</strong> to upload the sample file.</p>
+              <p id="clipme-instructions">Choose <strong>Paste &amp; Sync</strong> for text or <strong>File Sharing</strong> to upload the sample file.</p>
             </div>
             <div class="clipme-guide-actions">
               <button type="button" id="clipme-copy-sample">Copy sample text</button>
               <a href="data:text/plain;charset=utf-8,Hello%20from%20the%20ClipMe%20portfolio%20exhibit.%0A" download="clipme-sample.txt">Sample file ↓</a>
+              <button type="button" id="clipme-prepare-file" hidden>Prepare sample file</button>
               <button type="button" id="clipme-new-room">Reset room</button>
             </div>
             <p id="clipme-guide-status" role="status"></p>
@@ -87,6 +92,7 @@
               <h4 id="clipme-device-a-title"><span>Phone</span><span>Device A</span></h4>
               <div class="device-shell"></div>
             </section>
+            <span class="device-connection" aria-hidden="true">⇄</span>
             <section class="hosted-device" id="clipme-device-b" aria-labelledby="clipme-device-b-title">
               <h4 id="clipme-device-b-title"><span>Laptop</span><span>Device B</span></h4>
               <div class="device-shell"></div>
@@ -95,29 +101,30 @@
           <noscript><p class="clipme-guide">Open ClipMe in a new tab using the link above.</p></noscript>
           </section>
         </div>
-        <div class="project-detail">
-          <div>
-            <h4>How it works</h4>
-            <p>I came up with ClipMe because I wanted a simpler way to move clipboard text between my devices. I developed it with AI assistance.</p>
-            <p>One browser creates a room and the other joins with a short ClipTag. React renders the room interface. The Node.js and Express backend handles room and clipboard requests.</p>
-          </div>
-          <details class="audit-note">
-            <summary>View saved interface screenshot</summary>
-            <p><a href="/projects/clipme.webp"><img class="clipme-still" src="/projects/clipme.webp" width="1008" height="482" loading="lazy" alt="ClipMe room entry with a ClipTag input and Create Room button."></a></p>
-          </details>
-        </div>
       </article>
 
       <article class="project" id="smartcollege" aria-labelledby="college-title">
-        <div class="project-intro">
-          <div>
-            <p class="meta">Major college project · AI-assisted</p>
+        <header class="project-intro">
+            <p class="meta">02 / Major college project</p>
             <h3 id="college-title">SmartCollege</h3>
-          </div>
-          <p>I originated the idea and developed it with AI assistance. It gave me a way to work through authentication, session-scoped queries, and how a React frontend reads academic records.</p>
+            <p>A college management application for academic schedules, attendance and student information.</p>
+            <ul class="tools" aria-label="SmartCollege technologies">
+              <li><img src="/icons/skills/react.svg" alt="" width="18" height="18">React</li>
+              <li><img src="/icons/skills/express.svg" alt="" width="18" height="18">Express</li>
+              <li><img src="/icons/skills/mongodb.svg" alt="" width="18" height="18">MongoDB</li>
+            </ul>
+            <a class="source-link" href="https://github.com/farhanisthis/SmartCollege">View source ↗</a>
+            <details class="audit-note">
+              <summary>Technical notes</summary>
+              <p>I originated the idea and developed it with AI assistance. React reads the Express API, which uses the signed-in session to query MongoDB. Some views used temporary authenticated routes in the local audit copy.</p>
+            </details>
+        </header>
+        <div class="college-exhibit">
+        <p class="student-view">Explore verified screenshots from the student account.</p>
+        <div class="college-roles" aria-label="SmartCollege role availability">
+          <span aria-current="true">Student</span><span>Teacher <small>Pending</small></span><span>Admin <small>Pending</small></span>
         </div>
-        <p class="student-view"><strong>Student perspective</strong> · Verified local captures with synthetic academic data.</p>
-        <div class="capture college-capture">
+        <div class="capture college-capture" data-view="dashboard">
           <div class="capture-bar"><span>SmartCollege / <span id="college-view">Dashboard</span></span><a id="college-full" href="/projects/smartcollege-dashboard.webp">Open image ↗</a></div>
           <div class="capture-image"><img id="college-image" src="/projects/smartcollege-dashboard.webp" width="1440" height="900" loading="lazy" alt="Signed-in SmartCollege dashboard populated with synthetic student records."></div>
         </div>
@@ -128,55 +135,47 @@
           <button type="button" data-view="subjects" aria-pressed="false">Subjects</button>
           <button type="button" data-view="notifications" aria-pressed="false">Notifications</button>
         </div>
-        <div class="project-detail">
-          <div>
+        <div class="college-note">
             <h4 id="evidence-title">Authenticated dashboard</h4>
             <p id="evidence-text" aria-live="polite">The local audit verified real sign-in and dashboard queries against MongoDB. The capture uses synthetic student records.</p>
-          </div>
-          <div>
-            <ul class="tools" aria-label="SmartCollege technologies">
-              <li><img src="/icons/skills/react.svg" alt="" width="18" height="18">React</li>
-              <li><img src="/icons/skills/express.svg" alt="" width="18" height="18">Express</li>
-              <li><img src="/icons/skills/mongodb.svg" alt="" width="18" height="18">MongoDB</li>
-            </ul>
-            <a class="source-link" href="https://github.com/farhanisthis/SmartCollege">View source ↗</a>
-          </div>
         </div>
-        <details class="audit-note">
-          <summary>Inspect the architecture and verification</summary>
-          <p>These are captures of the actual application running locally. The feature views used temporary authenticated routes in an audit copy where they lacked navigation. The notification feed uses sample items, and the subject editor only changes browser state.</p>
-          <p>React reads the Express API, which uses the signed-in session to query MongoDB. This preview shows the student perspective. Teacher and administrator access require separate authenticated demo sessions and a shared synthetic dataset.</p>
-        </details>
+        </div>
       </article>
     </section>
 
     <section class="practice" aria-labelledby="practice-title">
-      <div class="section-heading"><h2 id="practice-title">Independent frontend work</h2></div>
+      <div class="section-heading"><h2 id="practice-title">Other Projects</h2><p>Independent frontend work</p></div>
       <ul>
         <li>
-          <h3>Netflix Clone</h3><p>Page structure and styling with HTML and CSS.</p>
-          <a href="https://github.com/farhanisthis/Netflix-Clone-Project">Source ↗</a>
-          <details><summary>Inspect interface</summary><img src="/projects/netflix-practice.webp" alt="Captured interface of the Netflix frontend practice build." loading="lazy"><a href="/projects/netflix-practice.webp">Open image ↗</a></details>
+          <a class="practice-image" href="/projects/spotify.webp"><img src="/projects/spotify.webp" alt="Open the captured Spotify practice interface" loading="lazy"></a>
+          <div><h3>Spotify Clone</h3><p>A music player interface with JavaScript audio controls.</p>
+          <ul class="tools" aria-label="Spotify Clone technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <div class="practice-links"><a href="https://myownspotify.netlify.app/">Open project ↗</a><a href="https://github.com/farhanisthis/Spotify-Clone">Source ↗</a></div></div>
         </li>
         <li>
-          <h3>Spotify Clone</h3><p>HTML and CSS layout with JavaScript audio controls.</p>
-          <a href="https://github.com/farhanisthis/Spotify-Clone">Source ↗</a>
-          <details><summary>Inspect interface</summary><img src="/projects/spotify.webp" alt="Captured interface of the Spotify frontend practice build." loading="lazy"><a href="/projects/spotify.webp">Open image ↗</a></details>
+          <a class="practice-image" href="/projects/netflix-practice.webp"><img src="/projects/netflix-practice.webp" alt="Open the captured Netflix practice interface" loading="lazy"></a>
+          <div><h3>Netflix Clone</h3><p>A responsive landing-page recreation built with HTML and CSS.</p>
+          <ul class="tools" aria-label="Netflix Clone technologies"><li>HTML</li><li>CSS</li></ul>
+          <div class="practice-links"><a href="https://farhanisthis.netlify.app/">Open project ↗</a><a href="https://github.com/farhanisthis/Netflix-Clone-Project">Source ↗</a></div></div>
         </li>
       </ul>
     </section>
 
-    <section class="about" id="about" aria-labelledby="about-title">
-      <h2 id="about-title">About &amp; contact</h2>
-      <div>
-        <p>I’m strengthening my JavaScript, React, backend and SQL fundamentals. I’m open to full-time developer roles and internships.</p>
+    <div class="about">
+      <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About Me</h2>
+        <p>I graduated with a BCA from Guru Gobind Singh Indraprastha University in 2026 and am based in New Delhi. I’m interested in frontend and full-stack development, and I’m strengthening my JavaScript, React, backend and SQL fundamentals through practical projects.</p>
+      </section>
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Let’s Connect</h2>
+        <p>I’m open to full-time developer roles and internships.</p>
         <div class="text-links">
-          <a href="/?resume=1">View résumé ↗</a>
-          <a href="https://www.linkedin.com/in/farhanisthis">LinkedIn ↗</a>
+          <a class="button-primary" href="https://www.linkedin.com/in/farhanisthis">LinkedIn ↗</a>
           <a href="https://github.com/farhanisthis">GitHub ↗</a>
+          <a href="/?resume=1">View résumé ↗</a>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
   <footer class="wrap site-footer"><span>Farhan Ali</span><a href="#top">Back to top ↑</a></footer>
 </body>
