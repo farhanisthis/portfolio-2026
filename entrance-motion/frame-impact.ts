@@ -1,9 +1,10 @@
-import { frameDuration, frameRelease, loadingHold, mix, smooth } from './physics'
+import { frameDuration, frameHeightHold, frameRelease, loadingHalfWidth, loadingHold, mix, smooth } from './physics'
 import type { Point } from './physics'
 
 export type Study = 'A' | 'B' | 'C'
 const release = frameRelease
-const motionLength = frameDuration - loadingHold
+const heightStop = .70
+const motionLength = frameDuration - loadingHold - frameHeightHold
 const dt = 1 / 240
 const profiles = {
   A: { speed: 17, damping: 25, transfer: 19, recoil: .56, cornerDelay: .032 },
@@ -83,7 +84,7 @@ export function frameImpact(center: Point, half: Point, study: Study) {
         point.y += point.vy * dt
       })
     }
-    const settle = smooth((t - (motionLength - .15)) / .15)
+    const settle = smooth((t - .50) / (heightStop - .50))
     states.push(points.map(({ x, y }, j) => ({
       x: center.x + mix(x, targets[j].x, settle),
       y: center.y + mix(y, targets[j].y, settle),
@@ -91,12 +92,17 @@ export function frameImpact(center: Point, half: Point, study: Study) {
   }
   return (time: number) => {
     const holding = time >= release && time < release + loadingHold
-    const active = time < release ? time : holding ? release : time - loadingHold
+    const afterLoading = time < release ? time : holding ? release : time - loadingHold
+    // Hold the tall, narrow shape before drawing the corners apart on the second impulse.
+    const active = afterLoading <= heightStop ? afterLoading : Math.max(heightStop, afterLoading - frameHeightHold)
     const index = Math.min(Math.max(0, active) / dt, states.length - 1)
     const from = states[Math.floor(index)]
     const to = states[Math.ceil(index)]
+    const widthTime = active - heightStop
+    const spread = widthTime <= .23 ? mix(loadingHalfWidth(half.x) / half.x, 1.025, smooth(widthTime / .23))
+      : mix(1.025, 1, smooth((widthTime - .23) / .16))
     const edges = indices.map(edge => edge.map(j => ({
-      x: mix(from[j].x, to[j].x, index % 1),
+      x: center.x + (mix(from[j].x, to[j].x, index % 1) - center.x) * spread,
       y: mix(from[j].y, to[j].y, index % 1),
     })))
     return { edges, compressed: active <= release, holding }

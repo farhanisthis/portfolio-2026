@@ -1,16 +1,19 @@
 export const frameRelease = .175
-export const loadingHold = .24
-export const frameDuration = 1.46 + loadingHold
+export const loadingHold = .28
+export const frameHeightHold = .23
+export const frameDuration = 1.18 + loadingHold + frameHeightHold
 export const escapeDuration = 2.9
 export const fallDelay = .115
 export const fallDuration = .51
 export const deflectedFall = .29
+export const cursorReturnDuration = .145
+export const latchHold = cursorReturnDuration + .195
 
 export const phases = [
   ['loading', 'Loading line', 4],
   ['enclosure', 'Hollow enclosure', frameDuration],
   ['typing', 'Name formation', 1.55],
-  ['hold', 'Anticipation', .3],
+  ['hold', 'Anticipation', latchHold],
   ['hinges', 'Hinged sides', 1.08],
   ['escape', 'Flexible borders and name', escapeDuration],
   ['period', 'Red period', fallDelay + fallDuration + deflectedFall],
@@ -25,6 +28,8 @@ export const phaseIndex = (time: number) => Math.max(0, chapters.filter(chapter 
 export const defaults = { gravity: 24, rebound: .16, tension: .88, drag: 10, elasticity: 1, impact: 1 }
 export type Physics = typeof defaults
 export type Point = { x: number; y: number }
+
+export const loadingHalfWidth = (halfWidth: number) => halfWidth * .30
 
 
 
@@ -77,15 +82,14 @@ export function periodFlight(time: number, startY: number, tittleContact: Point,
   const outgoing = -.23 * incomingGravity * fallDuration
   const fallGravity = 2 * (period.y - tittleContact.y - outgoing * deflectedFall) / deflectedFall ** 2
   const redirected = fall - fallDuration
-  // A glancing contact applies an angular impulse at the edge of the period.
-  const angularDrag = 3.7
-  const spin = Math.min(12.5, incomingGravity * fallDuration / Math.max(1, size.x) * .24)
-  const tumbling = (t: number) => spin * -Math.expm1(-angularDrag * t) / angularDrag
+  // The glancing contact supplies one turn. Airborne rotation brakes before the original face lands.
+  const turn = 2 * Math.PI
+  const tumbling = (u: number) => turn * (1 - (1 - u) ** 3)
   const groundSupport = (rotation: number) =>
     (Math.abs(Math.cos(rotation)) - 1) * size.y / 2 + Math.abs(Math.sin(rotation)) * size.x / 2
   if (redirected < deflectedFall) {
     const u = redirected / deflectedFall
-    const rotation = tumbling(redirected)
+    const rotation = tumbling(u)
     return {
       x: mix(tittleContact.x, period.x, 1 - (1 - u) ** 2.5),
       y: tittleContact.y + outgoing * redirected + .5 * fallGravity * redirected ** 2 - groundSupport(rotation) * smooth((u - .55) / .45),
@@ -94,12 +98,8 @@ export function periodFlight(time: number, startY: number, tittleContact: Point,
   }
 
   let elapsed = redirected - deflectedFall
-  const contactAngle = tumbling(deflectedFall)
-  const contactSpin = spin * Math.exp(-angularDrag * deflectedFall)
-  const damping = 13
-  const frequency = 16
-  const rotation = Math.exp(-damping * elapsed) * (contactAngle * Math.cos(frequency * elapsed)
-    + (contactSpin + damping * contactAngle) / frequency * Math.sin(frequency * elapsed))
+  const rock = clamp(elapsed / .18)
+  const rotation = turn + .17 * Math.sin(Math.PI * rock) * (1 - rock)
   let velocity = (outgoing + fallGravity * deflectedFall) * rebound
   while (velocity > 7) {
     const flight = 2 * velocity / fallGravity

@@ -13,6 +13,7 @@
   --green: #118348;
   --forest: #172e28;
   --red: #b22d20;
+  --mast-height: 4.05rem;
   --mono: "JetBrains Mono Variable", monospace;
   color: var(--ink);
   background: var(--paper);
@@ -24,13 +25,16 @@ a { color: inherit; text-underline-offset: .22em; }
 a:hover { color: var(--accent); }
 button { font: inherit; }
 :is(a,button,summary):focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
-[id] { scroll-margin-top: 5rem; }
+html { scroll-padding-top: var(--mast-height); }
+[id] { scroll-margin-top: .75rem; }
+.chapter { min-height: calc(100svh - var(--mast-height)); align-content:center; padding-block:clamp(1.15rem,3vh,2.5rem); }
+.chapter[id] { scroll-margin-top:0; }
 .wrap { width: min(90vw, 96rem); margin-inline: auto; }
 .skip { position: fixed; top: .6rem; left: .6rem; z-index: 10; padding: .55rem; background: var(--paper); transform: translateY(-200%); }
 .skip:focus { transform: none; }
 .mast { position: sticky; top: 0; z-index: 5; background: var(--paper); }
 .mast-row,.mast nav,.text-links { display: flex; align-items: center; gap: clamp(.75rem,2.5vw,2.1rem); }
-.mast-row { min-height: 4.05rem; justify-content: space-between; border-bottom: 1px solid var(--rule); }
+.mast-row { min-height:var(--mast-height); justify-content: space-between; border-bottom: 1px solid var(--rule); }
 .mast a { text-decoration: none; font-size: .9rem; font-weight: 660; white-space: nowrap; }
 .mast .wordmark { font-size: 1.14rem; font-weight: 850; letter-spacing: -.045em; }
 .wordmark span,.intro h1 span { color: var(--red); }
@@ -48,6 +52,11 @@ button { font: inherit; }
 .intro-text > p:last-of-type,.project-intro > p:not(.meta),.clipme-intro p:not(.meta),.about p,.practice p { color: var(--muted); }
 .intro-text > p:last-of-type { font-size: clamp(1rem,1.3vw,1.19rem); max-width: 47ch; }
 .workspace-photo { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-radius: clamp(.8rem,2.15vw,1.75rem); }
+.workspace-media { position:relative; }
+.desk-position { position:absolute; display:block; pointer-events:none; }
+.desk-position img { display:block; width:100%; height:auto; transform-origin:0 0; transform:matrix(var(--desk-x-scale,1),0,var(--desk-skew),var(--desk-y-scale),0,0); filter:brightness(var(--desk-light)) drop-shadow(.4rem .35rem .27rem #23170c60); }
+.desk-phone { width:9%; bottom:15%; left:33%; --desk-skew:.09; --desk-y-scale:.83; --desk-light:.74; z-index:4; }
+.desk-laptop { width:39%; bottom:13%; left:47%; --desk-skew:.12; --desk-x-scale:.92; --desk-y-scale:.85; --desk-light:.78; z-index:3; }
 .text-links { flex-wrap: wrap; margin-top: 1.05rem; gap: .65rem 1.35rem; }
 .text-links a,.source-link { font-size: .92rem; font-weight: 730; }
 .section-heading { display: flex; justify-content: space-between; align-items: center; gap: .45rem 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
@@ -137,7 +146,7 @@ button { font: inherit; }
 .college-live summary { cursor:pointer; font-weight:760; color:var(--accent); }
 .college-live p { margin:.45rem 0 .2rem; color:var(--muted); }
 .college-live-screen iframe { display:block; width:100%; height:clamp(27rem,72svh,45rem); margin-top:.65rem; border:1px solid var(--rule); border-radius:.55rem; background:white; }
-.practice { margin-top:1.55rem; }
+.practice { margin-top:0; }
 .practice > ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:0; padding:0; list-style:none; }
 .practice > ul > li { display:grid; grid-template-columns: minmax(0,1.02fr) minmax(0,1fr); align-items:center; gap: clamp(.7rem,1.45vw,1.4rem); padding:clamp(.65rem,1.5vw,1.4rem); border:1px solid var(--rule); border-radius:1rem; background:var(--panel); }
 .practice h3 { font-size:clamp(1.15rem,1.65vw,1.53rem); line-height:1.12; letter-spacing:-.04em; margin-bottom:.31rem; }
@@ -146,14 +155,16 @@ button { font: inherit; }
 .practice-links { display:flex; flex-wrap:wrap; gap:.3rem .8rem; }
 .practice-image { display:block; }
 .practice-image img { display:block; width:100%; aspect-ratio:1.7 / 1; object-fit:cover; object-position:center top; border:1px solid #cbc4b8; border-radius:.6rem; }
-.about { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.3rem,5vw,5rem); padding:clamp(1.9rem,3.8vw,3.9rem) clamp(0rem,1.6vw,1.3rem); }
+.about { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.3rem,5vw,5rem); padding-inline:clamp(0rem,1.6vw,1.3rem); }
 .about section + section { border-left:1px solid var(--rule); padding-left:clamp(1.2rem,4vw,4.75rem); }
 .about h2 { font-size:clamp(1.45rem,2.35vw,2.2rem); letter-spacing:-.05em; margin-bottom:.38rem; }
 .about p { max-width:53ch; }
 .site-footer { display:flex; justify-content:space-between; gap:1rem; padding-block:1rem 1.5rem; border-top:1px solid var(--rule); color:var(--muted); font-size:.84rem; }
+.about .site-footer { grid-column:1 / -1; }
 
 @media (prefers-reduced-motion:no-preference) {
-  html { scroll-behavior:smooth; }
+  html:not([data-entrance]) { scroll-behavior:smooth; scroll-snap-type:y proximity; }
+  .chapter { scroll-snap-align:start; }
 }
 @media (max-width:1340px) {
   .hosted-app::before { display:none; }
@@ -170,6 +181,7 @@ button { font: inherit; }
   .practice > ul > li { align-items:start; }
 }
 @media (max-width:700px) {
+  :root { --mast-height:3.55rem; }
   .wrap { width:calc(100% - 1.75rem); }
   .intro,.practice > ul,.about { grid-template-columns:minmax(0,1fr); }
   .about section + section { border-left:0; padding:0; }
@@ -182,6 +194,16 @@ button { font: inherit; }
   .project { border-radius:.82rem; }
   .college-roles { gap:.32rem; }
   .college-roles span { font-size:.82rem; }
+}
+@media (min-width:1081px) {
+  #clipme { grid-template-columns:minmax(0,clamp(10.5rem,15vw,14rem)) minmax(0,1fr); }
+  #clipme > header { padding-top:clamp(.4rem,3vh,2.4rem); }
+  .clipme-intro { display:block; }
+  #work .hosted-devices { width:min(100%,max(45rem,calc((100svh - 15rem) * 2.05))); margin-inline:auto; }
+}
+@media (min-width:1081px) and (max-height:800px) {
+  .work-chapter { padding-block:.8rem; }
+  #clipme .hosted-devices { margin-top:.95rem; padding-bottom:.45rem; }
 }
 @media (max-width:360px) {
   .mast nav { gap:.39rem; }

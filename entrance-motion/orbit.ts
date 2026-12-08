@@ -109,11 +109,18 @@ export function sampledTrack(start: Point, heading: Point) {
         push(point, point.velocity)
       }
     },
-    circle(center: Point, radius: number, from: number, through: number) {
+    circle(center: Point, radius: number, from: number, through: number, drift: Point = { x: 0, y: 0 }) {
       const count = Math.ceil(Math.abs(through - from) * 54)
       for (let j = 1; j <= count; j++) {
-        const angle = mix(from, through, j / count)
-        push(orbitPoint(center, radius, angle), orbitTangent(angle, Math.sign(through - from)))
+        const u = j / count
+        const angle = mix(from, through, u)
+        const horizontal = clamp((u - .37) / .60)
+        const vertical = clamp((u - .035) / .52)
+        const glide = (t: number) => t ** 3 * (10 - 15 * t + 6 * t ** 2)
+        const rate = (t: number, span: number) => 30 * t ** 2 * (1 - t) ** 2 / span / (Math.abs(through - from) * radius)
+        const position = { x: center.x + drift.x * glide(horizontal), y: center.y + drift.y * glide(vertical) }
+        const tangent = orbitTangent(angle, Math.sign(through - from))
+        push(orbitPoint(position, radius, angle), { x: tangent.x + drift.x * rate(horizontal, .60), y: tangent.y + drift.y * rate(vertical, .52) })
       }
     },
     at(distance: number) {

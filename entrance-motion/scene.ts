@@ -1,5 +1,5 @@
 import './motion.css'
-import { chapters, duration, phaseIndex, defaults, hingeSimulation, fallDelay, fallDuration, periodFlight, loadProgress, clamp, mix, smooth } from './physics'
+import { chapters, duration, phaseIndex, defaults, hingeSimulation, fallDelay, fallDuration, periodFlight, loadProgress, loadingHalfWidth, cursorReturnDuration, latchHold, clamp, mix, smooth } from './physics'
 import type { Point, Physics } from './physics'
 import { frameImpact } from './frame-impact'
 import type { Study } from './frame-impact'
@@ -41,7 +41,7 @@ export function createEntranceScene() {
   name.textContent = title.firstChild!.textContent
   title.firstChild!.replaceWith(name)
   const targets = [...document.querySelectorAll<HTMLElement>(
-    '.mast-row, .intro-text > p, .text-links, .workspace-photo, #work > .section-heading, #clipme, #smartcollege',
+    '.mast-row, .intro-text > p, .text-links, .workspace-media, #work > .section-heading, #clipme, #smartcollege',
   )]
   const measureRange = (node: Node, end: number) => {
     const range = document.createRange()
@@ -107,6 +107,11 @@ export function createEntranceScene() {
     const padding = 4
     const textureWidth = inkWidth + 2 * padding
     const textureHeight = ascent + descent + 2 * padding
+    const width = textureWidth * startScale
+    const height = textureHeight * startScale
+    const x = center.x - width / 2
+    const blurBand = Math.max(12, height * .25)
+    const nameReveal = { x, width, height, blurBand, end: x + width + blurBand }
     const textureDensity = 2
     source.width = Math.ceil(textureWidth * textureDensity)
     source.height = Math.ceil(textureHeight * textureDensity)
@@ -114,9 +119,13 @@ export function createEntranceScene() {
     setupFont()
     raster.fillStyle = '#fff'
     raster.fillText(text, padding + glyphs.actualBoundingBoxLeft, padding + ascent)
+    const dotInk = tittleBounds(raster.getImageData(0, 0, source.width, source.height), textureDensity, fontSize)
+    const dotRadius = Math.min(dotInk.width, dotInk.height) / 2
+    raster.clearRect(dotInk.left - .6, dotInk.top - .6, dotInk.width + 1.2, dotInk.height + 1.2)
+    raster.beginPath()
+    raster.arc(dotInk.left + dotInk.width / 2, dotInk.top + dotInk.height / 2, dotRadius, 0, 2 * Math.PI)
+    raster.fill()
     glyphMesh?.update(source, view.x, view.y, dpr)
-    const glyphRaster = raster.getImageData(0, 0, source.width, source.height)
-    const dotInk = tittleBounds(glyphRaster, textureDensity, fontSize)
     const tittleBox = {
       ...dotInk,
       left: box.left - padding - glyphs.actualBoundingBoxLeft + dotInk.left,
@@ -126,7 +135,7 @@ export function createEntranceScene() {
     const cutout = glyphCutout(name.getBoundingClientRect(), tittleBox)
     const tittleContact = {
       x: tittleCenter.x + Math.min(tittleBox.width * .24, (dotCenter.x - tittleCenter.x) * .3),
-      y: tittleBox.top - (dotShape.actualBoundingBoxAscent + dotShape.actualBoundingBoxDescent) / 2,
+      y: tittleCenter.y - dotRadius - periodSize.y / 2,
     }
     const stops = [...text].map((_, index) => measureRange(node, index + 1).right - box.left)
     const textStart = name.getBoundingClientRect().left - box.left
@@ -134,7 +143,7 @@ export function createEntranceScene() {
       const left = index === 0 ? textStart : stops[index - 1]
       return { glyph, u: clamp(((left + stops[index]) / 2 + padding + glyphs.actualBoundingBoxLeft) / textureWidth) }
     })
-    const glyphInk = guides ? sampleGlyphInk(glyphRaster, glyphAnchors) : []
+    const glyphInk = guides ? sampleGlyphInk(raster.getImageData(0, 0, source.width, source.height), glyphAnchors) : []
     const hinge = hingeSimulation(settings)
     const frame = frameImpact(center, half, studies.frame)
     const cables = [cableTrack(view, half, true, settings.tension), cableTrack(view, half, false, settings.tension)]
@@ -147,7 +156,7 @@ export function createEntranceScene() {
     })
     svg.setAttribute('stroke-width', '3.4')
     return { view, center, dpr, box, fontSize, nameWidth, destination, dotCenter, periodSize, tittleBox, tittleCenter, tittleContact, cutout, half, startScale,
-      textureWidth, textureHeight, stops, glyphAnchors, glyphInk, hinge, frame, cables, wordmark, wave, revealTargets }
+      textureWidth, textureHeight, nameReveal, glyphAnchors, glyphInk, hinge, frame, cables, wordmark, wave, revealTargets }
   }
   function createImpact(origin: Point, view: Point, fluidity: number) {
     const context = surface.getContext('2d')!
@@ -160,8 +169,10 @@ export function createEntranceScene() {
       const dy = y - origin.y
       const radius = Math.hypot(dx, dy)
       const angle = Math.atan2(dy, dx)
-      const variation = .018 * Math.cos(angle * 2 + .55) + .008 * Math.sin(angle * 3 - .65)
-      return radius * (1 + fluidity * variation * smooth(radius / 330))
+      // Phase changes with distance so the outline evolves as it expands from the first contact.
+      const lobes = .08 * Math.cos(angle * 3 + .75) + .048 * Math.sin(angle * 5 - radius * .008)
+        + .024 * Math.cos(angle * 8 + radius * .012)
+      return radius * (1 + fluidity * lobes * smooth(radius / 290))
     }
     const field = new Float32Array(w * h)
     let maximum = 0
@@ -239,7 +250,11 @@ export function createEntranceScene() {
       const height = h / 2 * sample.normalScale * Math.max(.91, Math.min(1.09, (sample.normalScale / stretch) ** (strength * settings.elasticity)))
       const curve = Math.atan2(ax * by - ay * bx, ax * bx + ay * by)
       const radius = length * .5 / Math.max(.00001, Math.abs(curve))
-      const inside = Math.min(height, radius * .72)
+      // Blend into the curvature limit before reaching it, so adjacent strips cannot hit a hard crease.
+      const limit = radius * .72
+      const blend = height * .16
+      const excess = clamp((height - limit + blend) / (2 * blend))
+      const inside = excess === 1 ? limit : height - blend * excess ** 2
       const upper = curve < 0 ? inside : height
       const lower = curve > 0 ? inside : height
       const nx = -dy / length, ny = dx / length
@@ -263,39 +278,77 @@ export function createEntranceScene() {
       if (debugMode && guideContext) drawTrackGuides(guideContext, view, dpr, wordmark, model.glyphAnchors, t, rails, columns, ink, lastInspection)
     }
   }
+  function paintRevealCursor(x: number, height: number, motion: number) {
+    caret.style.height = height + 'px'
+    caret.style.transform = 'translate(' + x + 'px,' + (model.center.y - height / 2) + 'px)'
+    caret.style.setProperty('--trail-offset', -12 * motion + 'px')
+    caret.style.setProperty('--trail-opacity', String(.7 * Math.abs(motion)))
+  }
+
+  function paintNameReveal(progress: number) {
+    const { center, view, dpr, nameReveal: { x, width, height, blurBand, end } } = model
+    const y = center.y - height / 2
+    const front = mix(x - 2, end, smooth(progress))
+    mesh.setTransform(dpr, 0, 0, dpr, 0, 0)
+    mesh.clearRect(0, 0, view.x, view.y)
+    // The moving mask fades from blurred ink into the sharp raster behind the line.
+    mesh.save()
+    mesh.beginPath()
+    mesh.rect(x - 8, y - 8, Math.max(0, front - x + 8), height + 16)
+    mesh.clip()
+    mesh.drawImage(source, x, y, width, height)
+    const mask = mesh.createLinearGradient(front - blurBand, 0, front, 0)
+    mask.addColorStop(0, 'transparent')
+    mask.addColorStop(1, 'black')
+    mesh.globalCompositeOperation = 'destination-out'
+    mesh.fillStyle = mask
+    mesh.fillRect(front - blurBand, y - 8, blurBand, height + 16)
+    mesh.beginPath()
+    mesh.rect(front - blurBand, y - 8, blurBand, height + 16)
+    mesh.clip()
+    mesh.globalCompositeOperation = 'destination-over'
+    mesh.globalAlpha = .83
+    mesh.filter = 'blur(' + 3.2 * dpr + 'px)'
+    mesh.drawImage(source, x, y, width, height)
+    mesh.restore()
+    paintRevealCursor(front, height, 2.4 * progress * (1 - progress))
+  }
+
   function draw(seconds: number, loading?: number) {
     time = Math.min(duration, Math.max(0, seconds))
     const phase = chapters[phaseIndex(time)]
     const elapsed = time - phase.start
     const u = clamp(elapsed / phase.duration)
-    const { center, half, box, destination, startScale, stops, hinge, frame, cables, wave, revealTargets, dotCenter } = model
+    const { center, half, box, destination, startScale, hinge, frame, cables, wave, revealTargets, dotCenter } = model
     const x0 = center.x - half.x
     const x1 = center.x + half.x
     const impact = phase.id === 'impact' && time < duration
     const complete = time >= duration
     const moving = phase.id === 'escape'
-    const nameVisible = ['typing', 'hold', 'hinges', 'period', 'impact'].includes(phase.id)
-    const centered = ['typing', 'hold', 'hinges'].includes(phase.id)
+    const typing = phase.id === 'typing'
+    const releasing = phase.id === 'hold'
+    const latchContact = cursorReturnDuration
+    const leftHingeLead = latchHold - latchContact - .025
+    const centered = phase.id === 'hold' || phase.id === 'hinges'
     const angle = phase.id === 'hinges' ? hinge(elapsed) : 0
     const periodVisible = phase.id === 'period' || phase.id === 'impact'
     black.hidden = impact || complete
     surface.hidden = !impact
-    elastic.hidden = !moving
+    elastic.hidden = !moving && !typing
     if (guides) guides.hidden = !moving || !debugMode
-    caret.hidden = phase.id !== 'typing' || u > .99
-    title.toggleAttribute('data-preview-title', !complete && nameVisible)
+    caret.hidden = !typing && (!releasing || elapsed >= latchContact)
+    title.toggleAttribute('data-preview-title', !complete && (centered || periodVisible))
     title.toggleAttribute('data-impact-title', impact)
     title.style.transformOrigin = (destination.x - box.left) + 'px ' + (destination.y - box.top) + 'px'
     title.style.transform = centered
       ? 'translate(' + (center.x - destination.x) + 'px,' + (center.y - destination.y) + 'px) scale(' + startScale + ')' : ''
-    title.style.clipPath = ''
-    name.style.visibility = ''
     const periodInFlight = periodVisible && !complete && (!impact || u < .78)
     dot.style.visibility = periodVisible && !periodInFlight ? '' : 'hidden'
     fallingPeriod.hidden = !periodInFlight
     for (const path of paths) path.removeAttribute('d')
     if (phase.id === 'loading') {
-      line(0, { x: x0, y: center.y }, { x: mix(x0 + 4, x1, (loading ?? loadProgress(elapsed))), y: center.y })
+      const narrow = loadingHalfWidth(half.x)
+      line(0, { x: center.x - narrow, y: center.y }, { x: center.x - narrow + mix(4, 2 * narrow, loading ?? loadProgress(elapsed)), y: center.y })
     }
     if (phase.id === 'enclosure') {
       const { edges, compressed } = frame(elapsed)
@@ -305,29 +358,37 @@ export function createEntranceScene() {
     if (['typing', 'hold', 'hinges'].includes(phase.id)) {
       const top = center.y - half.y
       const floor = center.y + half.y
-      line(0, { x: x0, y: top }, { x: x1, y: top })
+      if (releasing && elapsed >= latchContact) {
+        // Contact releases the left latch. The pulse travels along the top rail to the right latch.
+        const pulse = 1.35 * (elapsed - latchContact) / (phase.duration - latchContact)
+        const flex = Math.min(8, half.y * .12)
+        curve(0, Array.from({ length: 32 }, (_, i) => {
+          const along = i / 31
+          const distance = pulse - along
+          const wave = Math.sin(Math.PI * clamp(distance / .35)) ** 2
+          return { x: mix(x0, x1, along), y: top - flex * wave * Math.sin(Math.PI * along) }
+        }))
+      } else line(0, { x: x0, y: top }, { x: x1, y: top })
       line(1, { x: x0, y: floor }, { x: x1, y: floor })
-      rod(2, { x: x0, y: floor }, { x: -1, y: 0 }, half.y * 2, angle)
+      const leftAngle = phase.id === 'hinges' ? hinge(elapsed + leftHingeLead)
+        : releasing ? hinge(Math.max(0, elapsed - latchContact - .025)) : 0
+      rod(2, { x: x0, y: floor }, { x: -1, y: 0 }, half.y * 2, leftAngle)
       rod(3, { x: x1, y: floor }, { x: 1, y: 0 }, half.y * 2, angle)
+      if (releasing && elapsed < latchContact) {
+        const progress = elapsed / latchContact
+        const travel = smooth(progress)
+        const { end, height } = model.nameReveal
+        paintRevealCursor(mix(end, x0, travel), mix(height, half.y * 2, travel), -4 * progress * (1 - progress))
+      }
     }
-    if (phase.id === 'typing') {
-      const beats = [.06, .15, .24, .33, .42, .51, .58, .69, .81, .91]
-      const count = beats.filter(beat => u >= beat).length
-      const width = stops[count - 1] ?? 0
-      name.style.visibility = count === 0 ? 'hidden' : ''
-      title.style.clipPath = count === 0 ? '' : 'inset(-15px ' + (box.width - width - .65) + 'px -15px -15px)'
-      caret.hidden = count >= stops.length
-      caret.style.height = (model.fontSize * .69 * startScale) + 'px'
-      caret.style.transform = 'translate(' + (center.x + (box.left + width - destination.x) * startScale + 2)
-        + 'px,' + (center.y - model.fontSize * .34 * startScale) + 'px)'
-    }
+    if (typing) paintNameReveal(u)
     if (moving) {
       const rails = cables.map(sample => sample(elapsed))
       rails.forEach((rail, index) => curve(index, rail))
       paintElastic(elapsed, rails)
     }
     const front = impact ? mix(5, wave.maximum + 22, u * (.23 + u * (1.46 - .69 * u))) : -5
-    const replaceTittle = periodVisible && !complete
+    const replaceTittle = (centered || periodVisible) && !complete
     tittle.hidden = !replaceTittle
     name.style.clipPath = replaceTittle ? model.cutout : ''
     if (replaceTittle) {
@@ -337,8 +398,10 @@ export function createEntranceScene() {
         x + 'px,' + y + 'px) translate(-50%,-50%) rotate(' + rotation + 'rad)'
       const shape = tittleHit ? smooth((fall - fallDuration) / .062) : 0
       const pulse = tittleHit ? (1 - smooth((fall - fallDuration) / .082)) * shape : 0
-      const { tittleBox: bounds, tittleCenter: point } = model
-      const roundSize = Math.min(bounds.width, bounds.height)
+      const { tittleBox: bounds, tittleCenter } = model
+      const point = centered ? { x: center.x + (tittleCenter.x - destination.x) * startScale,
+        y: center.y + (tittleCenter.y - destination.y) * startScale } : tittleCenter
+      const roundSize = Math.min(bounds.width, bounds.height) * (centered ? startScale : 1)
       const squareSize = Math.sqrt(bounds.width * bounds.height)
       const native = impact ? smooth((u - .67) / .33) : 0
       const width = mix(mix(roundSize, squareSize, shape), bounds.width, native) * (1 + .11 * pulse)

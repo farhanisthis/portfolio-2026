@@ -73,7 +73,7 @@
   </header>
 
   <main class="wrap" id="content">
-    <section class="intro" id="top" aria-labelledby="name">
+    <section class="intro chapter" id="top" aria-labelledby="name">
       <div class="intro-text">
         <p class="role">Aspiring full-stack developer</p>
         <h1 id="name">Farhan Ali<span aria-hidden="true">.</span></h1>
@@ -84,10 +84,14 @@
           <a href="https://www.linkedin.com/in/farhanisthis">LinkedIn ↗</a>
         </div>
       </div>
-      <img class="workspace-photo" src="/projects/workspace-hero.webp" width="1440" height="720" fetchpriority="high" alt="Sunlight falling across a desk with a laptop, books and greenery.">
+      <div class="workspace-media" role="img" aria-label="Sunlight falling across a desk with a phone, laptop, books and greenery">
+        <img class="workspace-photo" src="/projects/workspace-desk.webp" width="1440" height="720" fetchpriority="high" alt="">
+        <span class="desk-position desk-phone" aria-hidden="true"><img src="/projects/clipme-phone-frame.webp" width="897" height="1752" alt=""></span>
+        <span class="desk-position desk-laptop" aria-hidden="true"><img src="/projects/clipme-laptop-frame.webp" width="1586" height="992" alt=""></span>
+      </div>
     </section>
 
-    <section id="work" aria-labelledby="work-title">
+    <section class="chapter work-chapter" id="work" aria-labelledby="work-title">
       <div class="section-heading">
         <h2 id="work-title">Selected Work</h2>
         <p>Try ClipMe live and explore SmartCollege’s student interface.</p>
@@ -157,7 +161,9 @@
           </section>
         </div>
       </article>
+    </section>
 
+    <section class="chapter college-chapter" aria-labelledby="college-title">
       <article class="project" id="smartcollege" aria-labelledby="college-title">
         <header class="project-intro">
             <p class="meta">02 / Major college project</p>
@@ -204,7 +210,7 @@
       </article>
     </section>
 
-    <section class="practice" aria-labelledby="practice-title">
+    <section class="practice chapter" aria-labelledby="practice-title" id="other-projects">
       <div class="section-heading"><h2 id="practice-title">Other Projects</h2><p>Independent frontend work</p></div>
       <ul>
         <li>
@@ -222,7 +228,7 @@
       </ul>
     </section>
 
-    <div class="about">
+    <div class="about chapter">
       <section id="about" aria-labelledby="about-title">
         <h2 id="about-title">About Me</h2>
         <p>I graduated with a BCA from Guru Gobind Singh Indraprastha University in 2026 and am based in New Delhi. I’m interested in frontend and full-stack development, and I’m strengthening my JavaScript, React, backend and SQL fundamentals through practical projects.</p>
@@ -236,8 +242,8 @@
           <a href="/classic/?resume=1">View résumé ↗</a>
         </div>
       </section>
+      <footer class="site-footer"><span>Farhan Ali</span><a href="#top">Back to top ↑</a></footer>
     </div>
   </main>
-  <footer class="wrap site-footer"><span>Farhan Ali</span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>

@@ -6,6 +6,10 @@
 #elastic { z-index:22; }
 #rails,#caret { z-index:23; }
 #caret { top:0; left:0; width:1.5px; background:white; }
+#caret::before {
+  content:""; position:absolute; inset:0 -8px; border-radius:50%; background:inherit;
+  filter:blur(5px); opacity:var(--trail-opacity,0); transform:translateX(var(--trail-offset,0px));
+}
 #i-tittle { z-index:21; background:white; }
 #falling-period { z-index:22; left:0; top:0; background:var(--red); }
 #name[data-preview-title] { position:relative; z-index:21; color:#fff; }
