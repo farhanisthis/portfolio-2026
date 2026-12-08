@@ -1,24 +1,195 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Farhan Ali, a computer applications graduate and developer in the making." />
-    <meta name="theme-color" content="#10161a" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2310161a'/%3E%3Ctext x='9' y='43' font-family='system-ui' font-weight='800' font-size='32' fill='%23f6f3ea'%3EFA%3C/text%3E%3Ccircle cx='54' cy='41' r='2' fill='%23dfbc87'/%3E%3C/svg%3E" />
-    <style>html,body{margin:0;background:#10161a;color:#f6f3ea;color-scheme:dark}</style>
-    <script>
-      if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
-      if (location.pathname === '/' && performance.getEntriesByType('navigation')[0]?.type === 'reload') {
-        history.replaceState({ ...history.state, portfolioPagePosition: 0 }, '', location.pathname + location.search)
-        scrollTo(0, 0)
-      }
-    </script>
-    <title>Farhan Ali — A developer in the making</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <noscript><main><h1>Farhan Ali</h1><p>Computer applications graduate in New Delhi, looking for my first developer role.</p><p><a href="https://github.com/farhanisthis">GitHub</a></p></main></noscript>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Farhan Ali, BCA graduate and aspiring full-stack developer in New Delhi. Selected work, project evidence and résumé.">
+  <title>Farhan Ali — Developer Portfolio</title>
+  <link rel="icon" href="data:,">
+  <script>if (new URLSearchParams(location.search).get("resume") === "1") location.replace("/classic/?resume=1")</script>
+  <script type="module" src="/portfolio-preview/main.ts"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="mast">
+    <div class="wrap mast-row">
+      <a class="wordmark" href="#top">Farhan Ali<span aria-hidden="true">.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#work" data-section-link>Work</a>
+        <a href="#about" data-section-link>About</a>
+        <a href="#contact" data-section-link>Contact</a>
+        <a class="resume-link" href="/classic/?resume=1">Résumé <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="content">
+    <section class="intro" id="top" aria-labelledby="name">
+      <div class="intro-text">
+        <p class="role">Aspiring full-stack developer</p>
+        <h1 id="name">Farhan Ali<span aria-hidden="true">.</span></h1>
+        <p>I’m a BCA graduate in New Delhi seeking my first frontend or full-stack developer role. I build practical web applications and care about how they feel to use.</p>
+        <div class="text-links">
+          <a class="button-primary" href="#work">View my work ↓</a>
+          <a href="https://github.com/farhanisthis">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/farhanisthis">LinkedIn ↗</a>
+        </div>
+      </div>
+      <img class="workspace-photo" src="/projects/workspace-hero.webp" width="1440" height="720" fetchpriority="high" alt="Sunlight falling across a desk with a laptop, books and greenery.">
+    </section>
+
+    <section id="work" aria-labelledby="work-title">
+      <div class="section-heading">
+        <h2 id="work-title">Selected Work</h2>
+        <p>Try ClipMe live and explore SmartCollege’s student interface.</p>
+      </div>
+
+      <article class="project" id="clipme" aria-labelledby="clipme-title">
+        <header class="clipme-intro">
+          <div>
+            <p class="meta">01 / Personal project</p>
+            <h3 id="clipme-title">ClipMe</h3>
+            <p>Share text and files between devices in a temporary room.</p>
+          </div>
+          <div class="clipme-intro-meta">
+            <ul class="tools" aria-label="ClipMe technologies">
+              <li><img src="/icons/skills/react.svg" alt="" width="18" height="18">React</li>
+              <li><img src="/icons/skills/nodejs.svg" alt="" width="18" height="18">Node.js</li>
+              <li><img src="/icons/skills/express.svg" alt="" width="18" height="18">Express</li>
+            </ul>
+            <a class="source-link" href="https://github.com/farhanisthis/ClipMe">View source ↗</a>
+          </div>
+          <details class="audit-note">
+            <summary>Technical notes</summary>
+            <p>I came up with ClipMe to move clipboard text between my devices and developed it with AI assistance. React renders each room. Node.js and Express handle clipboard and file requests, and WebSockets notify connected devices about updates.</p>
+            <p><a href="/projects/clipme.webp">View saved interface screenshot ↗</a></p>
+          </details>
+        </header>
+        <div class="hosted-app">
+          <section id="clipme-live" class="clipme-stage" aria-label="Two ClipMe devices">
+          <div class="clipme-guide" hidden>
+            <div class="clipme-room-status">
+              <span id="clipme-connection" role="status">Preparing device views…</span>
+              <span class="clipme-room-label">Room <strong id="clipme-room"></strong></span>
+            </div>
+            <div class="clipme-guide-actions">
+              <button type="button" id="clipme-copy-sample"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></svg><span>Copy sample text</span></button>
+              <a href="data:text/plain;charset=utf-8,Hello%20from%20the%20ClipMe%20portfolio%20exhibit.%0A" download="clipme-sample.txt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg>Sample file</a>
+              <button type="button" id="clipme-prepare-file" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10Zm0 0v7h7M8 14h8m-8 3h5"/></svg>Prepare sample file</button>
+              <button type="button" id="clipme-new-room"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-2 8m2-13v5h-5"/></svg>Reset room</button>
+            </div>
+            <p id="clipme-guide-status" role="status"></p>
+          </div>
+          <div class="clipme-device-switch" role="group" aria-label="Choose a ClipMe device" hidden>
+            <button type="button" aria-pressed="true" aria-controls="clipme-device-a">Phone</button>
+            <button type="button" aria-pressed="false" aria-controls="clipme-device-b">Laptop</button>
+          </div>
+          <div class="hosted-devices" hidden>
+            <section class="hosted-device" id="clipme-device-a" aria-labelledby="clipme-device-a-title">
+              <h4 id="clipme-device-a-title" class="visually-hidden">Phone · Device A</h4>
+              <div class="device-shell">
+                <img class="device-frame" src="/projects/clipme-phone-frame.webp" width="897" height="1752" alt="" loading="lazy">
+                <div class="device-screen"></div>
+              </div>
+            </section>
+            <span class="device-connection" aria-hidden="true">⇄</span>
+            <section class="hosted-device" id="clipme-device-b" aria-labelledby="clipme-device-b-title">
+              <h4 id="clipme-device-b-title" class="visually-hidden">Laptop · Device B</h4>
+              <div class="device-shell">
+                <img class="device-frame" src="/projects/clipme-laptop-frame.webp" width="1586" height="992" alt="" loading="lazy">
+                <div class="device-screen"></div>
+              </div>
+            </section>
+          </div>
+          <div class="clipme-stage-bar">
+            <p id="clipme-instructions">Choose <strong>Paste &amp; Sync</strong> for text or <strong>File Sharing</strong> to upload the sample file.</p>
+            <a id="clipme-external" class="button-primary" href="https://clipme.in/" target="_blank" rel="noopener">Open full-size app ↗</a>
+          </div>
+          <noscript><p class="clipme-guide">Open ClipMe in a new tab using the link above.</p></noscript>
+          </section>
+        </div>
+      </article>
+
+      <article class="project" id="smartcollege" aria-labelledby="college-title">
+        <header class="project-intro">
+            <p class="meta">02 / Major college project</p>
+            <h3 id="college-title">SmartCollege</h3>
+            <p>A college management application for academic schedules, attendance and student information.</p>
+            <ul class="tools" aria-label="SmartCollege technologies">
+              <li><img src="/icons/skills/react.svg" alt="" width="18" height="18">React</li>
+              <li><img src="/icons/skills/express.svg" alt="" width="18" height="18">Express</li>
+              <li><img src="/icons/skills/mongodb.svg" alt="" width="18" height="18">MongoDB</li>
+            </ul>
+            <a class="source-link" href="https://github.com/farhanisthis/SmartCollege">View source ↗</a>
+            <details class="audit-note">
+              <summary>Technical notes</summary>
+              <p>I originated the idea and developed it with AI assistance. React reads the Express API, which uses the signed-in session to query MongoDB. Some views used temporary authenticated routes in the local audit copy.</p>
+            </details>
+        </header>
+        <div class="college-exhibit">
+        <p class="student-view">Explore verified screenshots from the student account.</p>
+        <div class="college-roles" aria-label="SmartCollege role availability">
+          <span aria-current="true">Student</span><span>Teacher <small>Pending</small></span><span>Admin <small>Pending</small></span>
+        </div>
+        <div class="capture college-capture" data-view="dashboard">
+          <div class="capture-bar"><span>SmartCollege / <span id="college-view">Dashboard</span></span><a id="college-full" href="/projects/smartcollege-dashboard.webp">Open image ↗</a></div>
+          <div class="capture-image"><img id="college-image" src="/projects/smartcollege-dashboard.webp" width="1440" height="900" loading="lazy" alt="Signed-in SmartCollege dashboard populated with synthetic student records."></div>
+        </div>
+        <div class="evidence-controls" role="group" aria-label="SmartCollege screenshots" hidden>
+          <button type="button" data-view="dashboard" aria-pressed="true">Dashboard</button>
+          <button type="button" data-view="timetable" aria-pressed="false">Timetable</button>
+          <button type="button" data-view="attendance" aria-pressed="false">Attendance</button>
+          <button type="button" data-view="subjects" aria-pressed="false">Subjects</button>
+          <button type="button" data-view="notifications" aria-pressed="false">Notifications</button>
+        </div>
+        <div class="college-note">
+            <h4 id="evidence-title">Authenticated dashboard</h4>
+            <p id="evidence-text" aria-live="polite">The local audit verified real sign-in and dashboard queries against MongoDB. The capture uses synthetic student records.</p>
+        </div>
+        <details class="college-live">
+          <summary>Open live SmartCollege</summary>
+          <p>The hosted app requires a SmartCollege account. The student screenshots above are available without signing in.</p>
+          <a href="https://smartcollege.onrender.com/" target="_blank" rel="noopener">Open in new tab ↗</a>
+          <div class="college-live-screen"></div>
+        </details>
+        </div>
+      </article>
+    </section>
+
+    <section class="practice" aria-labelledby="practice-title">
+      <div class="section-heading"><h2 id="practice-title">Other Projects</h2><p>Independent frontend work</p></div>
+      <ul>
+        <li>
+          <a class="practice-image" href="/projects/spotify.webp"><img src="/projects/spotify.webp" alt="Open the captured Spotify practice interface" loading="lazy"></a>
+          <div><h3>Spotify Clone</h3><p>A music player interface with JavaScript audio controls.</p>
+          <ul class="tools" aria-label="Spotify Clone technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <div class="practice-links"><a href="https://myownspotify.netlify.app/">Open project ↗</a><a href="https://github.com/farhanisthis/Spotify-Clone">Source ↗</a></div></div>
+        </li>
+        <li>
+          <a class="practice-image" href="/projects/netflix-practice.webp"><img src="/projects/netflix-practice.webp" alt="Open the captured Netflix practice interface" loading="lazy"></a>
+          <div><h3>Netflix Clone</h3><p>A responsive landing-page recreation built with HTML and CSS.</p>
+          <ul class="tools" aria-label="Netflix Clone technologies"><li>HTML</li><li>CSS</li></ul>
+          <div class="practice-links"><a href="https://farhanisthis.netlify.app/">Open project ↗</a><a href="https://github.com/farhanisthis/Netflix-Clone-Project">Source ↗</a></div></div>
+        </li>
+      </ul>
+    </section>
+
+    <div class="about">
+      <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About Me</h2>
+        <p>I graduated with a BCA from Guru Gobind Singh Indraprastha University in 2026 and am based in New Delhi. I’m interested in frontend and full-stack development, and I’m strengthening my JavaScript, React, backend and SQL fundamentals through practical projects.</p>
+      </section>
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Let’s Connect</h2>
+        <p>I’m open to full-time developer roles and internships.</p>
+        <div class="text-links">
+          <a class="button-primary" href="https://www.linkedin.com/in/farhanisthis">LinkedIn ↗</a>
+          <a href="https://github.com/farhanisthis">GitHub ↗</a>
+          <a href="/classic/?resume=1">View résumé ↗</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap site-footer"><span>Farhan Ali</span><a href="#top">Back to top ↑</a></footer>
+</body>
 </html>

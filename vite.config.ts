@@ -27,6 +27,8 @@ export default defineConfig({
     rolldownOptions: {
       input: {
         portfolio: 'index.html',
+        portfolioPreview: 'portfolio-preview/index.html',
+        classicPortfolio: 'classic/index.html',
         interactionLab: 'interaction-lab/index.html',
       },
     },

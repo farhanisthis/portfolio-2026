@@ -1,6 +1,7 @@
 export {}
 
 const origin = 'https://clipme-n9we.onrender.com'
+const standaloneOrigin = 'https://clipme.in'
 const localOrigin = 'http://127.0.0.1:4320'
 const channel = 'clipme-demo/v1'
 const deviceNames = ['mobile','desktop'] as const
@@ -67,7 +68,7 @@ function openSharedRoom() {
   room = next
   const url = origin + '/room/' + room
   roomLabel.textContent = room
-  external.href = url
+  external.href = standaloneOrigin + '/room/' + room
   external.textContent = 'Open full-size app ↗'
   connection.textContent = 'Opening both devices…'
   mountFrames([url,url],origin,false)
@@ -117,7 +118,7 @@ async function openRoom() {
       room = session.id
       roomLabel.textContent = room.slice(-4)
       connection.textContent = 'Connecting the two devices…'
-      external.href = origin + '/'
+      external.href = standaloneOrigin + '/'
       external.textContent = 'Open standalone app ↗'
       instructions.textContent = 'Press Sync now on the phone to see the text on the laptop.'
       sampleLabel.textContent = 'Load sample text'
