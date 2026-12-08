@@ -6,10 +6,59 @@
   <meta name="description" content="Farhan Ali, BCA graduate and aspiring full-stack developer in New Delhi. Selected work, project evidence and résumé.">
   <title>Farhan Ali — Developer Portfolio</title>
   <link rel="icon" href="data:,">
-  <script>if (new URLSearchParams(location.search).get("resume") === "1") location.replace("/classic/?resume=1")</script>
+  <script>
+    if (new URLSearchParams(location.search).get("resume") === "1") {
+      location.replace("/classic/?resume=1")
+    } else {
+      if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+        history.scrollRestoration = "manual"
+        if (location.hash) history.replaceState(history.state, "", location.pathname + location.search)
+        scrollTo({ top: 0, behavior: "instant" })
+        addEventListener("pageshow", () => {
+          scrollTo({ top: 0, behavior: "instant" })
+          requestAnimationFrame(() => {
+            scrollTo({ top: 0, behavior: "instant" })
+            history.scrollRestoration = "auto"
+          })
+        }, { once: true })
+      }
+      if ((!location.hash || location.hash === "#top") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const root = document.documentElement
+        root.setAttribute("data-entrance", "")
+        const release = () => root.removeAttribute("data-entrance")
+        const watchdog = setTimeout(release, 15000)
+        const skip = event => { if (event.key === "Escape" || event.key === "Tab") release() }
+        addEventListener("keydown", skip)
+        new MutationObserver((_, observer) => {
+          if (root.hasAttribute("data-entrance")) return
+          clearTimeout(watchdog)
+          removeEventListener("keydown", skip)
+          observer.disconnect()
+        }).observe(root, { attributes: true, attributeFilter: ["data-entrance"] })
+      }
+    }
+  </script>
+  <style>
+    html{scrollbar-width:none}
+    html::-webkit-scrollbar{display:none}
+    #entrance-layer{display:none}
+    [data-entrance]{overflow-anchor:none;overscroll-behavior:none;touch-action:none;scroll-behavior:auto!important}
+    [data-entrance] #entrance-layer{display:contents}
+    [data-entrance] #black:not([hidden]){position:fixed;inset:0;z-index:20;background:#000}
+    @media(prefers-reduced-motion:reduce){[data-entrance] #entrance-layer{display:none}}
+  </style>
   <script type="module" src="/portfolio-preview/main.ts"></script>
 </head>
 <body>
+  <div id="entrance-layer" aria-hidden="true">
+    <div id="black"></div>
+    <canvas id="surface" hidden></canvas>
+    <canvas id="elastic" hidden></canvas>
+    <svg id="rails" fill="none" stroke="#fff"><path></path><path></path><path></path><path></path></svg>
+    <div id="caret" hidden></div>
+    <div id="i-tittle" hidden></div>
+    <div id="falling-period" hidden></div>
+  </div>
   <a class="skip" href="#content">Skip to content</a>
   <header class="mast">
     <div class="wrap mast-row">

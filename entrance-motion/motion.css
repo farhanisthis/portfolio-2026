@@ -1,0 +1,18 @@
+#black,#surface,#elastic,#rails,#caret,#i-tittle,#falling-period,#orbit-guides { position:fixed; pointer-events:none; }
+#black,#surface,#elastic,#rails,#orbit-guides { inset:0; width:100%; height:100%; }
+#orbit-guides { z-index:24; }
+#black { background:#000; z-index:20; }
+#surface { z-index:20; }
+#elastic { z-index:22; }
+#rails,#caret { z-index:23; }
+#caret { top:0; left:0; width:1.5px; background:white; }
+#i-tittle { z-index:21; background:white; }
+#falling-period { z-index:22; left:0; top:0; background:var(--red); }
+#name[data-preview-title] { position:relative; z-index:21; color:#fff; }
+.intro h1 .preview-name { color:inherit; }
+#name[data-preview-title] .preview-period { position:relative; color:var(--red); }
+#name[data-impact-title] .preview-name {
+  color:transparent; background:linear-gradient(90deg, white calc(var(--ink-edge) - 5px), var(--ink) calc(var(--ink-edge) + 4px));
+  background-clip:text;
+}
+[data-focus="borders"] :is(#name,#elastic,#caret,#i-tittle,#falling-period),[data-focus="wordmark"] #rails { visibility:hidden; }

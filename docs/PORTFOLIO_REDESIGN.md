@@ -11,6 +11,18 @@ The reference sets the ivory palette, forest-green controls, red name accent, tw
 
 ## Review evidence
 
+### Physics entrance review
+
+The development-only `/entrance-motion/` route lets reviewers play or step through each phase at normal, half or quarter speed. The preview uses the current portfolio markup, typography and photography. Demo controls shown in the preview are static because the lab creates no ClipMe rooms or SmartCollege sessions.
+
+The line gives loading feedback with a fixed origin. Its moving end compresses on contact, holds steady for 240 ms after the recoil, then releases into a connected frame. Three frame studies compare high-tension recoil, stronger expansion and a spring perimeter that transmits force around the corners. The typewriter starts after the frame returns to its exact rectangle. Its sides fall around fixed lower pivots and rest against the bottom rail.
+
+The wordmark holds still while the sides rotate around their fixed pivots. It starts leftward on the same release as the rails. The lettering is a connected texture mesh, with each strip following one complete circle at its arc-length offset in the original font. Two curvature-matched curves carry the leading glyphs onto the horizontal baseline while the trailing glyphs are still on the circle. The straight approach progressively restores the responsive hero spacing. The upper rail pulls right and the lower rail pulls left, each joining its nearby arc through a curvature-matched transition. In the development lab, enable **Orbit guides** to inspect the path, glyph anchors, tangent arrows, local bend radii, transformed ink outlines, and sampled spacing between glyphs and rails.
+
+After the name settles, its lowercase i has a white circular dot measured from the original glyph. The falling red period hits it off-centre, squaring the white dot and imparting spin to the period. The reveal starts on the first ground-contact frame. The period's remaining spin and rebound dissipate as the wave expands.
+
+The deterministic lab clock is about 13.55 seconds, including a 4-second loading study and a half-second pause at 10%. The main portfolio now shares the lab’s variant C renderer. The line gives feedback while the ClipMe demo, heading font, and hero image initialize. A failed or slow demo can finish independently after the entrance’s bounded wait. Escape or Tab skips the sequence. Reduced motion and direct section links open the content immediately.
+
 Chrome at 100% zoom covered 1280 × 720, 1366 × 768, 1440 × 900, 1920 × 1080, 768 × 1024, 390 × 844 and 320 × 700. The walkthrough verifies the initial text draft, live status, clipboard copy, bidirectional text and file transfers, downloaded bytes, room reset and SmartCollege attendance evidence. The viewport check covers mobile device switching, all five student evidence selectors and navigation.
 
 In the final unthrottled local Chrome navigation, DOMContentLoaded was 69 ms and first contentful paint was 604 ms. The portfolio transferred approximately 837 kB of response bodies after scrolling the page, including deferred project captures. The local ClipMe app transferred approximately 611 kB during that visit. These are local development measurements. A separate browser check verified the hosted fallback with compact setup blocked and observed no Three.js requests from the portfolio.

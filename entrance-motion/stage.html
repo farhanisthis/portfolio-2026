@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrance motion preview</title>
+  <style>html,body { overflow:hidden; }</style>
+</head>
+<body>
+  <div id="black" aria-hidden="true"></div>
+  <canvas id="surface" aria-hidden="true" hidden></canvas>
+  <canvas id="elastic" aria-hidden="true" hidden></canvas>
+  <canvas id="orbit-guides" aria-hidden="true" hidden></canvas>
+  <svg id="rails" aria-hidden="true" fill="none" stroke="#fff">
+    <path></path><path></path><path></path><path></path>
+  </svg>
+  <div id="caret" aria-hidden="true" hidden></div>
+  <div id="i-tittle" aria-hidden="true" hidden></div>
+  <div id="falling-period" aria-hidden="true" hidden></div>
+  <script type="module" src="./stage.ts"></script>
+</body>
+</html>

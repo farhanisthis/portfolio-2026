@@ -1,6 +1,11 @@
 import './style.css'
-import './hosted-clipme'
+import { clipMeStartup, initializeClipMe } from './hosted-clipme'
 import { collegeCategories } from '../curiosity-in-motion/college-evidence'
+if (document.documentElement.hasAttribute('data-entrance')) {
+  initializeClipMe()
+  void import('./entrance').then(({ startEntrance }) => startEntrance([clipMeStartup]))
+    .catch(() => document.documentElement.removeAttribute('data-entrance'))
+}
 
 const sectionLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-section-link]')].map(link => ({
   link,

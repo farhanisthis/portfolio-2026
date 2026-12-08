@@ -23,6 +23,10 @@ The development server prints [http://localhost:5173/](http://localhost:5173/) a
 
 ## Development-only lab
 
+The [main portfolio](http://localhost:5176/) now plays the cinematic entrance on top of the live site. Escape or Tab skips the animation.
+
+Open [Entrance motion review](http://localhost:5176/entrance-motion/) to inspect the revised entrance with phase playback, timeline scrubbing, frame stepping and physics controls. See the [entrance review notes](docs/PORTFOLIO_REDESIGN.md#physics-entrance-review).
+
 Open [Curiosity in Motion](http://localhost:5173/curiosity-in-motion/) to follow the recruiter-first review. The Work menu offers direct access to capabilities, ClipMe, SmartCollege and independently built frontend work. The [SmartCollege exhibit](http://localhost:5173/curiosity-in-motion/#smartcollege) shows the actual application running with synthetic records. See [the recruiter experience audit](docs/RECRUITER_FIRST.md).
 
 Open the [original sculpture motion review](http://localhost:5173/original-sculptures/) to compare Spur, Fold and Interlock under fixed studio lights. See the [geometry, optics and feasibility notes](docs/ORIGINAL_SCULPTURES.md).

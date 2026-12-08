@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio entrance · Motion review</title>
+  <link rel="stylesheet" href="./review.css">
+</head>
+<body>
+  <header>
+    <div><a href="/">← Portfolio</a><h1>Entrance motion review</h1><a href="?review=settlement">Review orbit settlement at ¼×</a></div>
+    <label>Viewport
+      <select id="viewport">
+        <option value="desktop">Desktop</option>
+        <option value="tablet">Tablet</option>
+        <option value="mobile">Mobile</option>
+      </select>
+    </label>
+  </header>
+  <main>
+    <section class="deck" aria-label="Playback controls">
+      <div class="transport">
+        <button id="play" type="button" disabled>Play</button>
+        <button id="replay" type="button" disabled>Replay</button>
+        <button id="previous" type="button" aria-label="Previous 60 Hz frame" disabled>−1 frame</button>
+        <button id="next" type="button" aria-label="Next 60 Hz frame" disabled>+1 frame</button>
+        <label>Speed
+          <select id="speed">
+            <option value="1">1×</option>
+            <option value=".5">½×</option>
+            <option value=".25">¼×</option>
+          </select>
+        </label>
+        <label>Focus
+          <select id="focus">
+            <option value="scene">Full scene</option>
+            <option value="borders">Borders only</option>
+            <option value="wordmark">Wordmark only</option>
+          </select>
+        </label>
+        <label><input id="orbit-toggle" type="checkbox"> Orbit guides</label>
+        <output id="time">0.00 s</output>
+      </div>
+      <label class="scrub">Timeline <input id="timeline" type="range" min="0" step="0.001" value="0" disabled></label>
+      <div id="chapters" aria-label="Play an individual phase"></div>
+      <div class="studies">
+        <label>Frame study
+          <select id="frame-study">
+            <option value="A">A · High tension</option>
+            <option value="B">B · Stronger expansion</option>
+            <option value="C" selected>C · Connected spring frame</option>
+          </select>
+        </label>
+        <label>Typography study
+          <select id="type-study">
+            <option value="A">A · Firmer lettering</option>
+            <option value="B">B · More elastic lettering</option>
+            <option value="C" selected>C · Balanced lettering</option>
+          </select>
+        </label>
+      </div>
+      <details>
+        <summary>Physics parameters</summary>
+        <div id="parameters"></div>
+        <button type="button" id="reset-physics">Restore defaults</button>
+      </details>
+    </section>
+    <section class="stage" aria-label="Entrance preview">
+      <iframe id="screen" title="Portfolio entrance motion preview" src="./stage.html?review=settlement" data-size="desktop"></iframe>
+    </section>
+  </main>
+  <script type="module" src="./review.ts"></script>
+</body>
+</html>

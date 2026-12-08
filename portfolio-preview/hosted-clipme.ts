@@ -26,6 +26,8 @@ type Session = { id: string; resetToken: string; frames: Record<typeof deviceNam
 let session: (Session & { origin: string }) | undefined
 const online = new Set<string>()
 const ready = new Set<string>()
+let settleStartup: (ready: boolean) => void
+export const clipMeStartup = new Promise<boolean>(resolve => { settleStartup = resolve })
 
 function showDevice(index: number) {
   active = index
@@ -101,6 +103,7 @@ async function openRoom() {
     } else {
       guide.hidden = true
       instructions.textContent = 'The embedded demo is unavailable here. Open ClipMe to share text or files.'
+      settleStartup(false)
     }
   } catch {
     connection.textContent = 'Room reset failed'
@@ -129,6 +132,8 @@ addEventListener('message', event => {
     if (data.state === 'connected' && data.peer === true) online.add(data.device)
     else online.delete(data.device)
     const unavailable = data.state === 'ended' || data.state === 'unavailable'
+    if (online.size === 2) settleStartup(true)
+    else if (unavailable) settleStartup(false)
     exhibit.toggleAttribute('data-connected',online.size === 2)
     connection.textContent = online.size === 2 ? 'Both devices connected' : unavailable ? 'Connection unavailable · Reset room' : 'Connecting the two devices…'
   }
@@ -153,9 +158,14 @@ switches.forEach((button, index) => button.addEventListener('click', () => showD
 compact.addEventListener('change', () => { if (session) showDevice(active) })
 
 const observer = new IntersectionObserver(([entry]) => {
-  if (!entry.isIntersecting) return
+  if (entry.isIntersecting) initializeClipMe()
+}, { rootMargin: '180px' })
+let initialized = false
+export function initializeClipMe() {
+  if (initialized) return
+  initialized = true
   observer.disconnect()
   guide.hidden = false
   void openRoom()
-}, { rootMargin: '180px' })
+}
 observer.observe(exhibit)
