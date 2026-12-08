@@ -1,22 +1,58 @@
 import { clamp, escapeDuration, mix, smooth } from './physics'
 import type { Point } from './physics'
-import { bridgeCurve, orbitCurvature, orbitLayout, orbitPoint, orbitTangent, sampledTrack } from './orbit'
+import { orbitCurvature, orbitLayout, orbitPoint, orbitTangent, sampledTrack, turnProfile } from './orbit'
 
-function fitBridge(start: Point, end: Point, tangentIn: Point, tangentOut: Point, curvatureIn: Point,
-  curvatureOut: Point, view: Point, margin: number, cap: number) {
-  const length = Math.hypot(end.x - start.x, end.y - start.y)
-  let best = { entry: length, exit: length, score: -Infinity }
-  for (const a of [.68, .92, 1.18, 1.47, 1.80, 2.12]) for (const b of [.68, .92, 1.18, 1.47, 1.80, 2.12]) {
-    const entry = length * a, speedOut = length * b
-    const geometry = bridgeCurve(start, end, tangentIn, tangentOut, entry, speedOut, curvatureIn, curvatureOut)
-    let radius = cap, penalty = 0
-    for (let i = 1; i < 36; i++) {
-      const p = geometry(i / 36)
-      radius = Math.min(radius, 1 / Math.max(.00001, Math.abs(p.curvature)))
-      penalty = Math.max(penalty, Math.max(0, p.velocity.y) * .82,
-        Math.max(0, p.x - view.x + margin) * 2, Math.max(0, margin - p.x) * 2)
+const turnSamples = 96
+
+function arcVector(headingAt: (u: number) => number) {
+  let x = 0, y = 0, left = 0, right = 0
+  for (let i = 0; i < turnSamples; i++) {
+    const angle = headingAt((i + .5) / turnSamples)
+    x += Math.cos(angle) / turnSamples
+    y += Math.sin(angle) / turnSamples
+    left = Math.min(left, x)
+    right = Math.max(right, x)
+  }
+  return { x, y, left, right }
+}
+
+function fitLanding(exit: Point, direction: Point, radius: number, heroY: number, minX: number, view: Point, margin: number) {
+  const start = Math.atan2(direction.y, direction.x)
+  const rise = Math.max(12, exit.y - heroY)
+  let best: { first: number; second: number; open: (u: number) => number; flatten: (u: number) => number; score: number } | undefined
+  for (let middle = -1.90; middle <= -.025; middle += .055) {
+    const closingTurn = -Math.PI - middle
+    const approaches = [.10, .20, .32].map(shoulder => {
+      const flatten = (u: number) => middle + closingTurn * turnProfile(u, shoulder)
+      return { shoulder, flatten, vector: arcVector(flatten) }
+    })
+    for (const inShoulder of [.10, .22, .34]) {
+      for (let length = rise * .32; length <= rise * 1.70; length += rise * .024) {
+        const initialSlope = length / radius
+        const diff = middle - start - initialSlope * inShoulder / 2
+        if (diff <= 0) continue
+        const open = (u: number) => {
+          const profile = turnProfile(u, inShoulder)
+          const initial = u < inShoulder ? u - (1 - inShoulder) * profile : inShoulder / 2
+          return start + diff * profile + initialSlope * initial
+        }
+        const opening = arcVector(open)
+        const x = exit.x + opening.x * length
+        const y = exit.y + opening.y * length
+        for (const { shoulder: outShoulder, flatten, vector: closing } of approaches) {
+          const stop = (heroY - y) / closing.y
+          if (stop <= 0) continue
+          const landingX = x + closing.x * stop
+          const left = Math.min(exit.x + opening.left * length, x + closing.left * stop)
+          const right = Math.max(exit.x + opening.right * length, x + closing.right * stop)
+          if (landingX < minX) continue
+          const minimumRadius = Math.min(radius, length * (1 - inShoulder) / diff, stop * (1 - outShoulder) / -closingTurn)
+          const overflow = Math.max(0, margin - left, right - (view.x - margin))
+          const score = minimumRadius - overflow * 3 - (length + stop) * .012
+          if (!best || score > best.score) best = { first: length, second: stop, open, flatten, score }
+        }
+      }
     }
-    if (radius - penalty > best.score) best = { entry, exit: speedOut, score: radius - penalty }
   }
   return best
 }
@@ -42,29 +78,20 @@ export function wordmarkPath(view: Point, origin: Point, hero: Point, width: num
   const curvature = orbitCurvature(through, radius)
   const baselineStart = hero.x + restingWidth / 2
   const expansion = (width - restingWidth) / 2
-  const minRunway = expansion * 1.45 + 14
-  const sweep = Math.max(glyphHeight, Math.abs(exit.y - hero.y))
-  const margin = glyphHeight * .63 + 12
-  let landing: { middle: Point; tangent: Point; point: Point; entry: ReturnType<typeof fitBridge>; leave: ReturnType<typeof fitBridge>; score: number } | undefined
-  // The two broad bends meet at zero curvature. Both are selected to leave room for the glyph outlines.
-  for (const across of [.17, .31, .46, .61]) for (const lift of [.43, .56, .69]) {
-    const middle = { x: Math.min(view.x - margin, exit.x + sweep * across), y: mix(hero.y, exit.y, lift) }
-    for (const angle of [-1.08, -.86, -.65]) {
-      const tangent = { x: Math.cos(angle), y: Math.sin(angle) }
-      const entry = fitBridge(exit, middle, direction, tangent, curvature, flatCurvature, view, margin, radius)
-      for (const room of [.07, .18, .30]) {
-        const point = { x: Math.max(baselineStart + minRunway, Math.min(view.x - margin, baselineStart + sweep * room)), y: hero.y }
-        const leave = fitBridge(middle, point, tangent, left, flatCurvature, flatCurvature, view, margin, radius)
-        const score = Math.min(entry.score, leave.score) + .18 * (entry.score + leave.score) - sweep * across * .025
-        if (!landing || score > landing.score) landing = { middle, tangent, point, entry, leave, score }
-      }
-    }
-  }
-  const straight = landing?.point ?? { x: baselineStart + minRunway, y: hero.y }
+  const minimumRunway = expansion * mix(1.45, 1.28, compact) + 14
+  const margin = glyphHeight * travellingScale * .55 + 6
+  const landing = fitLanding(exit, direction, radius, hero.y, baselineStart + minimumRunway, view, margin)
+  // The signed turn ramps from the circular curvature, reverses through zero, then
+  // gradually returns to zero. All glyphs traverse this same curve at arc-length offsets.
+  let straight: Point
   if (landing) {
-    track.bridge(landing.middle, direction, landing.tangent, landing.entry.entry, landing.entry.exit, curvature, flatCurvature)
-    track.bridge(straight, landing.tangent, left, landing.leave.entry, landing.leave.exit, flatCurvature, flatCurvature)
-  } else track.bridge(straight, direction, left, sweep, sweep, curvature, flatCurvature)
+    track.turn(landing.first, landing.open, turnSamples)
+    straight = track.turn(landing.second, landing.flatten, turnSamples)
+  } else {
+    straight = { x: baselineStart + minimumRunway, y: hero.y }
+    const reach = Math.hypot(straight.x - exit.x, straight.y - exit.y)
+    track.bridge(straight, direction, left, reach, reach, curvature, flatCurvature)
+  }
   const straightArc = track.length()
   const rest = { x: hero.x - restingWidth / 2, y: hero.y }
   const flat = straight.x - rest.x

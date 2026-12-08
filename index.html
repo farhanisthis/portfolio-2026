@@ -26,7 +26,7 @@
         const root = document.documentElement
         root.setAttribute("data-entrance", "")
         const release = () => root.removeAttribute("data-entrance")
-        const watchdog = setTimeout(release, 15000)
+        const watchdog = setTimeout(release, 18000)
         const skip = event => { if (event.key === "Escape" || event.key === "Tab") release() }
         addEventListener("keydown", skip)
         new MutationObserver((_, observer) => {

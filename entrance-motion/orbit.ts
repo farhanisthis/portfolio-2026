@@ -25,6 +25,13 @@ export const orbitTangent = (angle: number, winding = 1): Point =>
 export const orbitCurvature = (angle: number, radius: number): Point =>
   ({ x: -Math.cos(angle) / radius, y: -Math.sin(angle) / radius })
 
+export function turnProfile(u: number, shoulder: number) {
+  const integral = (t: number) => t ** 3 * (1 - t / 2)
+  if (u < shoulder) return shoulder * integral(u / shoulder) / (1 - shoulder)
+  if (u > 1 - shoulder) return 1 - shoulder * integral((1 - u) / shoulder) / (1 - shoulder)
+  return (u - shoulder / 2) / (1 - shoulder)
+}
+
 function bezier(points: Point[], t: number) {
   const work = [...points]
   for (let count = work.length - 1; count > 0; count--) {
@@ -73,6 +80,16 @@ export function sampledTrack(start: Point, heading: Point) {
   }
   return {
     length: () => last().arc,
+    turn(length: number, headingAt: (fraction: number) => number, steps = 96) {
+      const step = length / steps
+      for (let i = 1; i <= steps; i++) {
+        const middle = headingAt((i - .5) / steps)
+        const end = headingAt(i / steps)
+        const point = offset(last(), { x: Math.cos(middle), y: Math.sin(middle) }, step)
+        push(point, { x: Math.cos(end), y: Math.sin(end) })
+      }
+      return last()
+    },
     cubic(end: Point, leave: Point, arrive: Point, aLength: number, bLength: number) {
       const first = last()
       const a = offset(first, leave, aLength)

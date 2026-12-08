@@ -160,9 +160,8 @@ export function createEntranceScene() {
       const dy = y - origin.y
       const radius = Math.hypot(dx, dy)
       const angle = Math.atan2(dy, dx)
-      const lobes = .08 * Math.cos(angle * 3 + .75) + .048 * Math.sin(angle * 5 - radius * .008)
-        + .024 * Math.cos(angle * 8 + radius * .012)
-      return radius * (1 + fluidity * lobes * smooth(radius / 290))
+      const variation = .018 * Math.cos(angle * 2 + .55) + .008 * Math.sin(angle * 3 - .65)
+      return radius * (1 + fluidity * variation * smooth(radius / 330))
     }
     const field = new Float32Array(w * h)
     let maximum = 0
@@ -180,9 +179,8 @@ export function createEntranceScene() {
       draw(front: number) {
         for (let i = 0; i < field.length; i++) {
           const delta = field[i] - front
-          const alpha = clamp((delta + 3) / 7)
-          const rim = Math.floor(42 * Math.max(0, 1 - Math.abs(delta - 1) / 4))
-          bytes[i] = (Math.round(alpha * 255) << 24) | (rim << 16) | (rim << 8) | rim
+          const alpha = smooth((delta + 2) / 5)
+          bytes[i] = Math.round(alpha * 255) << 24
         }
         context.putImageData(pixels, 0, 0)
       },
@@ -328,7 +326,7 @@ export function createEntranceScene() {
       rails.forEach((rail, index) => curve(index, rail))
       paintElastic(elapsed, rails)
     }
-    const front = impact ? mix(5, wave.maximum + 22, .13 * u + .87 * u ** 2.18) : -5
+    const front = impact ? mix(5, wave.maximum + 22, u * (.23 + u * (1.46 - .69 * u))) : -5
     const replaceTittle = periodVisible && !complete
     tittle.hidden = !replaceTittle
     name.style.clipPath = replaceTittle ? model.cutout : ''
