@@ -73,8 +73,7 @@
               <span class="clipme-room-label">Room <strong id="clipme-room"></strong></span>
             </div>
             <div class="clipme-guide-actions">
-              <button type="button" id="clipme-copy-sample"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></svg><span>Copy sample text</span></button>
-              <a href="data:text/plain;charset=utf-8,Hello%20from%20the%20ClipMe%20portfolio%20exhibit.%0A" download="clipme-sample.txt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg>Sample file</a>
+              <button type="button" id="clipme-copy-sample"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></svg><span>Load sample text</span></button>
               <button type="button" id="clipme-prepare-file" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10Zm0 0v7h7M8 14h8m-8 3h5"/></svg>Prepare sample file</button>
               <button type="button" id="clipme-new-room"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-2 8m2-13v5h-5"/></svg>Reset room</button>
             </div>
@@ -102,8 +101,8 @@
             </section>
           </div>
           <div class="clipme-stage-bar">
-            <p id="clipme-instructions">Choose <strong>Paste &amp; Sync</strong> for text or <strong>File Sharing</strong> to upload the sample file.</p>
-            <a id="clipme-external" class="button-primary" href="https://clipme.in/" target="_blank" rel="noopener">Open full-size app ↗</a>
+            <p id="clipme-instructions" role="status"></p>
+            <a id="clipme-external" class="button-primary" href="https://clipme.in/" target="_blank" rel="noopener">Open ClipMe ↗</a>
           </div>
           <noscript><p class="clipme-guide">Open ClipMe in a new tab using the link above.</p></noscript>
           </section>

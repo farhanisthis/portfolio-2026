@@ -1,12 +1,10 @@
 export {}
 
-const origin = 'https://clipme-n9we.onrender.com'
+const origin = 'https://www.clipme.in'
 const standaloneOrigin = 'https://clipme.in'
 const localOrigin = 'http://127.0.0.1:4320'
 const channel = 'clipme-demo/v1'
 const deviceNames = ['mobile','desktop'] as const
-const sample = 'Hello from Device A! This text was shared through ClipMe.'
-const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
 const exhibit = document.querySelector<HTMLElement>('#clipme-live')!
 const guide = exhibit.querySelector<HTMLElement>('.clipme-guide')!
 const roomLabel = exhibit.querySelector<HTMLElement>('#clipme-room')!
@@ -15,8 +13,6 @@ const status = exhibit.querySelector<HTMLElement>('#clipme-guide-status')!
 const connection = exhibit.querySelector<HTMLElement>('#clipme-connection')!
 const instructions = exhibit.querySelector<HTMLElement>('#clipme-instructions')!
 const copySample = exhibit.querySelector<HTMLButtonElement>('#clipme-copy-sample')!
-const sampleLabel = copySample.querySelector('span')!
-const downloadSample = exhibit.querySelector<HTMLAnchorElement>('a[download]')!
 const prepareFile = exhibit.querySelector<HTMLButtonElement>('#clipme-prepare-file')!
 const reset = exhibit.querySelector<HTMLButtonElement>('#clipme-new-room')!
 const switcher = exhibit.querySelector<HTMLElement>('.clipme-device-switch')!
@@ -25,7 +21,6 @@ const devices = exhibit.querySelector<HTMLElement>('.hosted-devices')!
 const panels = [...devices.querySelectorAll<HTMLElement>('.hosted-device')]
 const compact = matchMedia('(max-width: 1080px)')
 let active = 0
-let room = ''
 let starting = false
 type Session = { id: string; resetToken: string; frames: Record<typeof deviceNames[number], string> }
 let session: (Session & { origin: string }) | undefined
@@ -41,37 +36,18 @@ function showDevice(index: number) {
   }
 }
 
-function mountFrames(urls: string[], frameOrigin: string, isolated: boolean) {
-  exhibit.toggleAttribute('data-compact-demo', isolated)
-  let loaded = 0
+function mountFrames(urls: string[], frameOrigin: string) {
+  exhibit.setAttribute('data-compact-demo', '')
   for (const [index, panel] of panels.entries()) {
     const frame = document.createElement('iframe')
     frame.title = 'ClipMe live app in Device ' + (index === 0 ? 'A' : 'B')
-    frame.allow = isolated ? `clipboard-write ${frameOrigin}` : `clipboard-read ${frameOrigin}; clipboard-write ${frameOrigin}`
+    frame.allow = `clipboard-write ${frameOrigin}`
     frame.referrerPolicy = 'no-referrer'
-    frame.addEventListener('load', () => {
-      loaded++
-      if (!isolated && frame.isConnected && loaded === panels.length) connection.textContent = 'Both views opened · Connection status in ClipMe'
-    }, { once: true })
     frame.src = urls[index]
     panel.querySelector('.device-screen')!.replaceChildren(frame)
   }
   devices.hidden = false
   showDevice(0)
-}
-
-function openSharedRoom() {
-  let next: string
-  do {
-    next = Array.from(crypto.getRandomValues(new Uint16Array(4)), value => alphabet[value % alphabet.length]).join('')
-  } while (next === room)
-  room = next
-  const url = origin + '/room/' + room
-  roomLabel.textContent = room
-  external.href = standaloneOrigin + '/room/' + room
-  external.textContent = 'Open full-size app ↗'
-  connection.textContent = 'Opening both devices…'
-  mountFrames([url,url],origin,false)
 }
 
 async function requestSession(at: string, previous?: Session) {
@@ -115,17 +91,17 @@ async function openRoom() {
     if (session) {
       online.clear()
       ready.clear()
-      room = session.id
-      roomLabel.textContent = room.slice(-4)
+      roomLabel.textContent = session.id.slice(-4)
       connection.textContent = 'Connecting the two devices…'
       external.href = standaloneOrigin + '/'
       external.textContent = 'Open standalone app ↗'
       instructions.textContent = 'Press Sync now on the phone to see the text on the laptop.'
-      sampleLabel.textContent = 'Load sample text'
-      downloadSample.hidden = true
       prepareFile.hidden = false
-      mountFrames(deviceNames.map(device => new URL(session!.frames[device],session!.origin).href),session.origin,true)
-    } else openSharedRoom()
+      mountFrames(deviceNames.map(device => new URL(session!.frames[device],session!.origin).href),session.origin)
+    } else {
+      guide.hidden = true
+      instructions.textContent = 'The embedded demo is unavailable here. Open ClipMe to share text or files.'
+    }
   } catch {
     connection.textContent = 'Room reset failed'
     status.textContent = 'Try resetting the room again.'
@@ -162,19 +138,10 @@ addEventListener('message', event => {
   if (data.type === 'transfer-failed') status.textContent = 'The transfer failed. Check the sending device for details.'
 })
 
-copySample.addEventListener('click', async () => {
-  if (session) {
-    showDevice(0)
-    send(0,'load-sample-text')
-    send(1,'show-text')
-    return
-  }
-  try {
-    await navigator.clipboard.writeText(sample)
-    status.textContent = 'Sample copied. Select Paste & Sync in Device A.'
-  } catch {
-    status.textContent = `Type or copy this sample into Device A: “${sample}”`
-  }
+copySample.addEventListener('click', () => {
+  showDevice(0)
+  send(0,'load-sample-text')
+  send(1,'show-text')
 })
 prepareFile.addEventListener('click', () => {
   showDevice(0)
@@ -183,7 +150,7 @@ prepareFile.addEventListener('click', () => {
 })
 reset.addEventListener('click', () => void openRoom())
 switches.forEach((button, index) => button.addEventListener('click', () => showDevice(index)))
-compact.addEventListener('change', () => { if (room) showDevice(active) })
+compact.addEventListener('change', () => { if (session) showDevice(active) })
 
 const observer = new IntersectionObserver(([entry]) => {
   if (!entry.isIntersecting) return
