@@ -99,12 +99,28 @@ export function frameImpact(center: Point, half: Point, study: Study) {
     const from = states[Math.floor(index)]
     const to = states[Math.ceil(index)]
     const widthTime = active - heightStop
-    const spread = widthTime <= .23 ? mix(loadingHalfWidth(half.x) / half.x, 1.025, smooth(widthTime / .23))
-      : mix(1.025, 1, smooth((widthTime - .23) / .16))
-    const edges = indices.map(edge => edge.map(j => ({
-      x: center.x + (mix(from[j].x, to[j].x, index % 1) - center.x) * spread,
-      y: mix(from[j].y, to[j].y, index % 1),
-    })))
+    const narrow = loadingHalfWidth(half.x) / half.x
+    const overshoot = 1.075
+    const recoil = .975
+    const spread = widthTime < .18 ? mix(narrow, overshoot, smooth((widthTime - .025) / .155))
+      : widthTime < .29 ? mix(overshoot, recoil, smooth((widthTime - .18) / .11))
+        : mix(recoil, 1, smooth((widthTime - .29) / .14))
+    const perimeter = points.map((_, j) => {
+      const target = targets[j]
+      const across = Math.abs(target.x / half.x)
+      const vertical = Math.abs(target.y / half.y)
+      // The force transfers through each corner and fades within the outer end of its rail.
+      const endWeight = smooth((across - .72) / .28)
+      const arrival = .065 * vertical + .135 * (1 - across)
+      const pulse = Math.sin(Math.PI * smooth((widthTime - arrival) / .15)) ** 2
+      const bow = pulse * endWeight * Math.min(22, half.x * .16) * (1 - .8 * vertical)
+      const flex = pulse * endWeight * Math.min(9, half.y * .13) * vertical ** 3
+      return {
+        x: center.x + (mix(from[j].x, to[j].x, index % 1) - center.x) * spread + Math.sign(target.x) * bow,
+        y: mix(from[j].y, to[j].y, index % 1) + Math.sign(target.y) * flex,
+      }
+    })
+    const edges = indices.map(edge => edge.map(j => perimeter[j]))
     return { edges, compressed: active <= release, holding }
   }
 }

@@ -1,0 +1,82 @@
+.intro-sequence { position:relative; width:100dvw; margin-inline:calc((100% - 100dvw) / 2); }
+.intro-sheet { background:var(--paper); }
+main > :is(.about-chapter,.technologies-chapter) { width:100dvw; margin-inline:calc((100% - 100dvw) / 2); }
+.chapter.about-chapter { background:#0b0b0b; color:#faf8f5; padding-block:clamp(2.8rem,6svh,5rem); }
+.about-content { display:grid; grid-template-columns:1fr 1fr; }
+.about-biography { padding-inline-end:clamp(2rem,6vw,7rem); }
+.about-education { padding-inline-start:clamp(2rem,6vw,7rem); border-inline-start:1px solid #262626; }
+.about-biography h2 { font-size:clamp(3.15rem,6.2vw,6.1rem); line-height:1.07; font-weight:850; letter-spacing:-.073em; margin-bottom:clamp(1.3rem,3vw,2.4rem); }
+.about-period { display:inline-block; width:.13em; height:.13em; margin-inline-start:.075em; background:var(--red); }
+.about-biography p { max-width:38ch; font-size:clamp(1rem,1.45vw,1.24rem); margin-bottom:.9em; color:#bdbab7; }
+.about-education > h2 { font-size:clamp(1.55rem,2.55vw,2.55rem); line-height:1.12; letter-spacing:-.052em; margin-bottom:1.3rem; }
+.education-entry + .education-entry { margin-top:1.35rem; padding-top:1.35rem; border-top:1px solid #424242; }
+.education-entry h3 { font-size:.83rem; font-weight:750; letter-spacing:.08em; color:#ded9d3; margin-bottom:.45rem; }
+.education-entry p { font-size:clamp(.9rem,1.25vw,1.08rem); line-height:1.46; color:#bdbab7; margin-bottom:.2rem; }
+.education-entry .education-degree { font-weight:760; color:#faf8f5; margin-bottom:.32rem; }
+.about-stop { display:none; }
+.intro-sequence[data-about-motion] { height:calc(var(--about-height) + var(--about-travel) + var(--technology-travel, 0px)); }
+[data-about-motion] .intro-stage { position:sticky; top:var(--mast-height); height:var(--about-height); isolation:isolate; overflow:clip; }
+[data-about-motion] :is(.intro-sheet,.about-chapter) { position:absolute; inset:0; }
+[data-about-motion] .about-chapter { min-height:0; }
+[data-technology-motion] .technologies-chapter { position:absolute; inset:0; min-height:0; z-index:0; }
+[data-technology-motion] .about-chapter { z-index:1; }
+[data-technology-motion] .technology-stop { display:block; position:absolute; top:calc(var(--about-travel) + var(--technology-travel)); scroll-margin:0; }
+.technology-stop { display:none; }
+.chapter.technologies-chapter { background:#0b0b0b; color:#faf8f5; padding-block:clamp(2.5rem,5svh,4rem); }
+.technology-content { display:grid; grid-template-columns:minmax(0,43fr) minmax(0,57fr); align-items:stretch; }
+.technology-intro { align-self:center; padding-inline-end:clamp(1.5rem,3vw,3.5rem); }
+.technology-intro h2 { font-size:clamp(3rem,6vw,6rem); line-height:1.04; font-weight:850; letter-spacing:-.073em; }
+.technology-intro p { max-width:31ch; font-size:clamp(1rem,1.45vw,1.24rem); margin-top:1.4rem; color:#bdbab7; }
+.technology-groups { border-inline-start:1px solid #424242; padding-inline-start:clamp(1.5rem,3.5vw,4rem); }
+.technology-group:first-child { position:relative; }
+.technology-impact-rule { position:absolute; inset-inline:0; top:-.65rem; height:1px; background:#373737; }
+.technology-group + .technology-group { border-top:1px solid #373737; margin-top:clamp(.55rem,1.8svh,1rem); padding-top:clamp(.55rem,1.7svh,.9rem); }
+.technology-group h3 { color:#ded9d3; font-size:clamp(.85rem,1vw,.99rem); font-weight:750; margin-bottom:.55rem; }
+.technology-group ul { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); list-style:none; margin:0; padding:0; gap:.3rem; }
+.technology-group li { display:grid; justify-items:start; justify-self:start; align-content:start; gap:.45rem; color:#bdbab7; font-size:clamp(.69rem,.88vw,.86rem); outline:1px solid transparent; outline-offset:.2rem; border-radius:.16rem; }
+@media (hover:hover) and (pointer:fine) {
+  .technology-group li:hover { outline-color:#737373; }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .technology-group li { transition:translate 150ms ease, outline-color 150ms ease; }
+  .technology-group li:hover { translate:0 -2px; }
+}
+.technology-group img { object-fit:contain; width:clamp(1.85rem,2.85vw,2.55rem); height:clamp(1.85rem,2.85vw,2.55rem); }
+.technology-group [data-technology="express"] img { filter:invert(1); }
+.technology-group [data-technology="github"] img { filter:brightness(0) invert(1); }
+.technology-group [data-technology="tailwindcss"] img { transform:scale(1.07); }
+.technology-motion-layer { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:3; }
+[data-about-motion] .intro-sheet { z-index:2; }
+[data-about-motion] .about-stop { position:absolute; display:block; top:var(--about-travel); scroll-margin:0; scroll-snap-align:start; }
+[data-about-motion] #top { scroll-snap-align:none; }
+.about-ink,.about-moving-period { position:absolute; pointer-events:none; }
+.about-ink { inset:0; z-index:1; width:100%; height:100%; }
+.about-moving-period { z-index:3; top:0; left:0; background:var(--red); }
+@media (prefers-reduced-motion:no-preference) { .intro-sequence { scroll-snap-align:start; } }
+@media (max-width:700px) {
+  .about-content { grid-template-columns:minmax(0,1fr); gap:1.8rem; }
+  .about-biography,.about-education { padding-inline:0; }
+  .about-education { border-inline:0; border-top:1px solid #262626; padding-top:1.65rem; }
+  .technology-content { grid-template-columns:minmax(0,1fr); gap:2rem; }
+  .technology-intro { padding-inline:0; }
+  .technology-groups { border-inline:0; border-top:1px solid #424242; padding:1.4rem 0 0; }
+}
+
+/* The two dark chapters share a column axis. The entry edge joins the warm project canvas. */
+main > :is(.technologies-chapter,.about-chapter) { position:relative; }
+main > .technologies-chapter { padding-block-start:clamp(3.9rem,8svh,6.25rem); }
+main > .technologies-chapter::before {
+  content:""; position:absolute; inset:0 0 auto; height:1px; pointer-events:none; background:#50443d;
+}
+main > .technologies-chapter::after {
+  content:""; position:absolute; top:0; left:max(5vw,calc((100vw - 96rem)/2)); width:clamp(2.4rem,7vw,6.5rem);
+  height:2px; background:var(--red); transform-origin:left; pointer-events:none;
+}
+main > .about-chapter::before {
+  content:""; position:absolute; inset:0 0 auto; width:min(90vw,96rem); height:1px; margin-inline:auto;
+  background:linear-gradient(to right,#b22d20 0 1.9rem,#262626 1.9rem);
+}
+@media (min-width:701px) {
+  main > .about-chapter .about-content { grid-template-columns:minmax(0,43fr) minmax(0,57fr); }
+  main > .about-chapter .about-education { padding-inline-start:clamp(1.5rem,3.5vw,4rem); }
+}

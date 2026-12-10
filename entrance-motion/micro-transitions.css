@@ -1,0 +1,80 @@
+html:has(.micro-study) { scroll-behavior:auto; scroll-snap-type:none; scroll-padding-top:var(--mast-height); }
+.micro-study .mast-row { gap:clamp(.38rem,2vw,1.15rem); }
+.micro-study .mast nav { gap:clamp(.45rem,2vw,1.25rem); }
+.micro-study .mast nav a { position:relative; padding-block:.45rem; }
+.micro-study .mast nav a[aria-current] { text-decoration:none; }
+.micro-study .mast nav a::after { content:""; position:absolute; inset:auto 0 0; height:2px; background:var(--green); transform:scaleX(0); transform-origin:left; }
+.micro-study .mast nav a[aria-current]::after, .micro-study .mast nav a:focus-visible::after { transform:scaleX(1); }
+#motion-toggle { background:transparent; border:1px solid var(--rule); border-radius:.35rem; color:var(--ink); padding:.3rem .55rem; white-space:nowrap; cursor:pointer; font-size:.8rem; }
+#motion-toggle:not(:disabled):hover { border-color:var(--green); }
+#motion-toggle:not(:disabled):active { background:var(--rule); }
+.study-intro { max-width:55ch; padding-block:clamp(1.25rem,4vw,3.4rem); }
+.study-intro h1 { font-size:clamp(2.35rem,5vw,4.2rem); line-height:1.05; letter-spacing:-.065em; margin:.35rem 0 .7rem; }
+.study-intro p, .study-note { color:var(--muted); font-size:.9rem; }
+.study-chooser { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem .65rem; margin-top:1.15rem; }
+.study-chooser label { font-size:.8rem; font-weight:750; }
+.study-chooser select { font:inherit; font-size:.84rem; color:var(--ink); background:var(--paper); border:1px solid var(--rule); border-radius:.3rem; padding:.28rem .55rem; }
+.study-chooser p { flex-basis:100%; }
+.micro-study .chapter { min-height:auto; padding-block:clamp(2.6rem,7vw,6.25rem); }
+.micro-study :is(.about-chapter,.technologies-chapter) { width:100dvw; margin-inline:calc((100% - 100dvw)/2); }
+.micro-study[data-motion][data-approach="counterpoint"] {
+  --about-bio-shift:clamp(-22px,-1.7vw,-12px); --about-edu-shift:clamp(14px,2.4vw,30px);
+  --tech-title-shift:-18px; --tech-row-shift:22px;
+}
+.micro-study[data-motion][data-approach="counterpoint"] .about-biography { translate:calc(var(--entry-offset,0)*var(--about-bio-shift)) calc(var(--entry-offset,0)*12px); }
+.micro-study[data-motion][data-approach="counterpoint"] .about-education { translate:calc(var(--entry-offset,0)*var(--about-edu-shift)) calc(var(--entry-offset,0)*-12px); }
+.micro-study[data-motion][data-approach="counterpoint"] .technology-intro { translate:calc(var(--entry-offset,0)*var(--tech-title-shift)) 0; }
+.micro-study[data-motion][data-approach="counterpoint"] .technology-group { translate:calc(var(--entry-offset,0)*var(--tech-row-shift)) 0; }
+.micro-study[data-motion][data-approach="counterpoint"] .technology-group:nth-child(even) { translate:calc(var(--entry-offset,0)*var(--tech-row-shift)*.45) 0; }
+.micro-study[data-motion][data-approach="alignment"] .about-biography { translate:0 calc(var(--entry-offset,0)*22px); }
+.micro-study[data-motion][data-approach="alignment"] .about-education { translate:0 calc(var(--entry-offset,0)*34px); }
+.micro-study[data-motion][data-approach="alignment"] .technology-intro { translate:0 calc(var(--entry-offset,0)*32px); }
+.micro-study[data-motion][data-approach="alignment"] .technology-group h3 { translate:0 calc(var(--entry-offset,0)*-4px); }
+.micro-study[data-motion][data-approach="alignment"] .technology-group ul { translate:calc(var(--entry-offset,0)*-12px) 0; }
+.micro-study[data-motion] .study-work .clipme-intro { transform:translateY(calc(var(--entry-offset,0)*14px)); }
+.micro-study[data-motion][data-approach="alignment"] .study-work .clipme-intro { transform:translateY(calc(var(--entry-offset,0)*-14px)); }
+.micro-study .study-note { max-width:70ch; }
+.micro-study :is(.about-chapter,.technologies-chapter) > .study-note { color:#bdbab7; margin-block-start:1.6rem; }
+.micro-study .about-education { position:relative; }
+.micro-study .about-education::before { content:""; position:absolute; inset:0 auto 0 -1px; width:1px; background:#62605c; transform:scaleY(var(--study-progress,0)); transform-origin:top; pointer-events:none; }
+.micro-study .education-entry + .education-entry, .micro-study .technology-group + .technology-group { position:relative; }
+.micro-study :is(.education-entry,.technology-group) + :is(.education-entry,.technology-group)::after { content:""; position:absolute; inset:-1px 0 auto; height:1px; background:#66635e; transform:scaleX(var(--study-progress,0)); transform-origin:left; pointer-events:none; }
+.micro-study .technology-group li { outline:none; }
+.micro-study .technology-group li:hover { translate:none; }
+.study-mark { display:grid; justify-items:start; gap:inherit; text-align:left; padding:0; background:none; color:inherit; border:0; border-radius:.13rem; }
+button.study-mark { cursor:pointer; }
+button.study-mark:is([data-hover],:focus-visible,[data-play]) { outline:1px solid #83817d; outline-offset:.25rem; }
+.micro-study[data-motion] .mast nav a::after,
+.micro-study[data-motion] .study-preview::before,
+.micro-study[data-motion] .study-mark img { transition:transform 200ms cubic-bezier(.2,.65,.3,1); }
+.micro-study[data-motion] [data-technology="react"] button:is([data-hover],:focus-visible,[data-play]) img { transform:rotate(17deg); }
+.micro-study[data-motion] [data-technology="tailwindcss"] button:is([data-hover],:focus-visible,[data-play]) img { transform:translate(1px,-2px) skewX(-9deg); }
+.micro-study[data-motion] [data-technology="git"] button:is([data-hover],:focus-visible,[data-play]) img { transform:translate(2px,-2px); }
+.micro-study[data-motion] [data-technology="python"] button:is([data-hover],:focus-visible,[data-play]) img { transform:rotate(-7deg) translateY(-1px); }
+.micro-study [data-technology="mongodb"] img { transform-origin:50% 78%; }
+.micro-study[data-motion] [data-technology="mongodb"] button:is([data-hover],:focus-visible,[data-play]) img { transform:rotate(8deg); }
+.micro-study .study-work #clipme { grid-template-columns:minmax(0,1fr) minmax(0,1.8fr); align-items:start; }
+.micro-study .study-work .clipme-intro { display:block; }
+.study-preview { margin:0; position:relative; align-self:start; }
+.study-preview::before { content:""; position:absolute; inset:0 auto 1.75rem -.75rem; width:2px; background:var(--green); transform:scaleY(0); transform-origin:top; }
+.micro-study .project:has(details[open]) .study-preview::before { transform:scaleY(1); }
+.study-preview img { display:block; width:100%; height:auto; border:1px solid var(--rule); border-radius:.55rem; }
+.study-preview figcaption { color:var(--muted); font-size:.8rem; margin-top:.45rem; }
+.study-work summary { width:fit-content; padding:.25rem .45rem; border-radius:.3rem; outline:1px solid transparent; outline-offset:1px; }
+.study-work summary:is(:hover,:focus-visible), .study-work details[open] summary { outline-color:#719385; color:var(--accent); }
+.study-work .source-link:is(:hover,:focus-visible), .study-preview figcaption a:is(:hover,:focus-visible) { text-decoration-color:var(--green); text-decoration-thickness:2px; }
+.study-work details p:last-child { display:none; }
+@supports (interpolate-size:allow-keywords) and selector(details::details-content) {
+  .micro-study[data-motion] .study-work details { interpolate-size:allow-keywords; }
+  .micro-study[data-motion] .study-work details::details-content { block-size:0; overflow:clip; transition:block-size 240ms ease, content-visibility 240ms allow-discrete; }
+  .micro-study[data-motion] .study-work details[open]::details-content { block-size:auto; }
+}
+@media (max-width:700px) {
+  .micro-study[data-motion][data-approach="counterpoint"] { --about-bio-shift:-4px; --about-edu-shift:6px; --tech-title-shift:-6px; --tech-row-shift:7px; }
+  .micro-study .mast .wordmark { font-size:.8rem; }
+  .micro-study .mast nav a, #motion-toggle { font-size:.7rem; }
+  #motion-toggle { padding:.25rem .34rem; }
+  .micro-study .about-education::before { inset:-1px 0 auto; width:auto; height:1px; transform:scaleX(var(--study-progress,0)); transform-origin:left; }
+  .micro-study .study-work #clipme { grid-template-columns:minmax(0,1fr); }
+  .study-preview::before { inset:0 auto 1.75rem -.4rem; }
+}

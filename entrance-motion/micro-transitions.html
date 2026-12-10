@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Portfolio micro-transition studies</title>
+</head>
+<body class="micro-study">
+  <header class="mast">
+    <div class="wrap mast-row">
+      <a class="wordmark" href="#study-top">Motion studies</a>
+      <nav aria-label="Studies">
+        <a href="#about">About</a>
+        <a href="#technologies">Technologies</a>
+        <a href="#work">Work</a>
+      </nav>
+      <button id="motion-toggle" type="button" aria-pressed="true">Motion on</button>
+    </div>
+  </header>
+  <main class="wrap" id="studies" aria-busy="true">
+    <div class="study-intro" id="study-top">
+      <p class="meta">Portfolio design review</p>
+      <h1>Micro-transitions</h1>
+      <p>Scroll normally, try the technology marks, and open ClipMe’s technical notes.</p>
+      <div class="study-chooser">
+        <label for="study-approach">Motion study</label>
+        <select id="study-approach">
+          <option value="counterpoint">Counterpoint</option>
+          <option value="alignment">Shared alignment</option>
+        </select>
+        <p id="study-description">The two columns and the technology groups close their gaps as the sections come into view.</p>
+      </div>
+    </div>
+    <p id="study-status" role="status">Preparing the studies…</p>
+    <template id="project-study">
+      <section class="chapter study-work" id="work" aria-labelledby="work-title">
+        <div class="section-heading"><h2 id="work-title">Selected Work</h2><p class="study-note">Open Technical notes to see how the build details relate to the application.</p></div>
+        <article class="project" id="clipme" aria-labelledby="clipme-title">
+          <figure class="study-preview">
+            <a href="/projects/clipme.webp" aria-label="Open full-size ClipMe screenshot"><img src="/projects/clipme.webp" alt="Saved screenshot of the ClipMe interface" width="1008" height="482"></a>
+            <figcaption>Saved ClipMe interface · <a href="https://clipme.in/">Open the live app ↗</a></figcaption>
+          </figure>
+        </article>
+      </section>
+    </template>
+    <noscript><p>Open the <a href="/#work">portfolio</a> for Selected Work.</p></noscript>
+  </main>
+  <script type="module" src="./micro-transitions.ts"></script>
+</body>
+</html>

@@ -28,11 +28,14 @@
         const release = () => root.removeAttribute("data-entrance")
         const watchdog = setTimeout(release, 18000)
         const skip = event => { if (event.key === "Escape" || event.key === "Tab") release() }
+        const skipFromPointer = event => { if (event.target.closest("#entrance-skip")) release() }
         addEventListener("keydown", skip)
+        document.addEventListener("click", skipFromPointer)
         new MutationObserver((_, observer) => {
           if (root.hasAttribute("data-entrance")) return
           clearTimeout(watchdog)
           removeEventListener("keydown", skip)
+          document.removeEventListener("click", skipFromPointer)
           observer.disconnect()
         }).observe(root, { attributes: true, attributeFilter: ["data-entrance"] })
       }
@@ -45,7 +48,11 @@
     [data-entrance]{overflow-anchor:none;overscroll-behavior:none;touch-action:none;scroll-behavior:auto!important}
     [data-entrance] #entrance-layer{display:contents}
     [data-entrance] #black:not([hidden]){position:fixed;inset:0;z-index:20;background:#000}
-    @media(prefers-reduced-motion:reduce){[data-entrance] #entrance-layer{display:none}}
+    #entrance-skip{display:none}
+    [data-entrance] #entrance-skip{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:30;padding:0;border:0;background:transparent;color:#e1ded9;cursor:pointer}
+    #entrance-skip span{position:absolute;inset-inline:1rem;bottom:max(1.35rem,calc(env(safe-area-inset-bottom) + .75rem));width:max-content;max-width:calc(100% - 2rem);margin-inline:auto;padding:.35rem .75rem;border-radius:1rem;background:#000b;font:500 .75rem/1.4 system-ui,sans-serif}
+    #entrance-skip:focus-visible span{outline:1px solid currentColor;outline-offset:3px}
+    @media(prefers-reduced-motion:reduce){[data-entrance] #entrance-layer,[data-entrance] #entrance-skip{display:none}}
   </style>
   <script type="module" src="/portfolio-preview/main.ts"></script>
 </head>
@@ -59,12 +66,14 @@
     <div id="i-tittle" hidden></div>
     <div id="falling-period" hidden></div>
   </div>
+  <button id="entrance-skip" type="button"><span>click anywhere to skip intro animation</span></button>
   <a class="skip" href="#content">Skip to content</a>
   <header class="mast">
     <div class="wrap mast-row">
       <a class="wordmark" href="#top">Farhan Ali<span aria-hidden="true">.</span></a>
       <nav aria-label="Main navigation">
         <a href="#work" data-section-link>Work</a>
+        <a href="#technologies" data-section-link>Tech</a>
         <a href="#about" data-section-link>About</a>
         <a href="#contact" data-section-link>Contact</a>
         <a class="resume-link" href="/classic/?resume=1">Resume</a>
@@ -73,7 +82,7 @@
   </header>
 
   <main class="wrap" id="content">
-    <section class="intro chapter" id="top" aria-labelledby="name">
+    <section class="intro chapter wrap" id="top" aria-labelledby="name">
       <div class="intro-text">
         <p class="role">Aspiring full-stack developer</p>
         <h1 id="name">Farhan Ali<span aria-hidden="true">.</span></h1>
@@ -94,7 +103,7 @@
     <section class="chapter work-chapter" id="work" aria-labelledby="work-title">
       <div class="section-heading">
         <h2 id="work-title">Selected Work</h2>
-        <p>Try ClipMe live and explore SmartCollege’s student interface.</p>
+        <p>Try ClipMe and explore SmartCollege’s live workspace.</p>
       </div>
 
       <article class="project" id="clipme" aria-labelledby="clipme-title">
@@ -136,12 +145,12 @@
             <button type="button" aria-pressed="true" aria-controls="clipme-device-a">Phone</button>
             <button type="button" aria-pressed="false" aria-controls="clipme-device-b">Laptop</button>
           </div>
-          <div class="hosted-devices" hidden>
+          <div class="hosted-devices">
             <section class="hosted-device" id="clipme-device-a" aria-labelledby="clipme-device-a-title">
               <h4 id="clipme-device-a-title" class="visually-hidden">Phone · Device A</h4>
               <div class="device-shell">
                 <img class="device-frame" src="/projects/clipme-phone-frame.webp" width="897" height="1752" alt="" loading="lazy">
-                <div class="device-screen"></div>
+                <div class="device-screen"><span class="device-placeholder">ClipMe · Phone</span></div>
               </div>
             </section>
             <span class="device-connection" aria-hidden="true">⇄</span>
@@ -149,7 +158,7 @@
               <h4 id="clipme-device-b-title" class="visually-hidden">Laptop · Device B</h4>
               <div class="device-shell">
                 <img class="device-frame" src="/projects/clipme-laptop-frame.webp" width="1586" height="992" alt="" loading="lazy">
-                <div class="device-screen"></div>
+                <div class="device-screen"><img class="device-capture" src="/projects/clipme.webp" width="1008" height="482" alt="Saved ClipMe interface"></div>
               </div>
             </section>
           </div>
@@ -180,32 +189,29 @@
               <p>I originated the idea and developed it with AI assistance. React reads the Express API, which uses the signed-in session to query MongoDB. Some views used temporary authenticated routes in the local audit copy.</p>
             </details>
         </header>
-        <div class="college-exhibit">
-        <p class="student-view">Explore verified screenshots from the student account.</p>
-        <div class="college-roles" aria-label="SmartCollege role availability">
-          <span aria-current="true">Student</span><span>Teacher <small>Pending</small></span><span>Admin <small>Pending</small></span>
-        </div>
-        <div class="capture college-capture" data-view="dashboard">
-          <div class="capture-bar"><span>SmartCollege / <span id="college-view">Dashboard</span></span><a id="college-full" href="/projects/smartcollege-dashboard.webp">Open image ↗</a></div>
-          <div class="capture-image"><img id="college-image" src="/projects/smartcollege-dashboard.webp" width="1440" height="900" loading="lazy" alt="Signed-in SmartCollege dashboard populated with synthetic student records."></div>
-        </div>
-        <div class="evidence-controls" role="group" aria-label="SmartCollege screenshots" hidden>
-          <button type="button" data-view="dashboard" aria-pressed="true">Dashboard</button>
-          <button type="button" data-view="timetable" aria-pressed="false">Timetable</button>
-          <button type="button" data-view="attendance" aria-pressed="false">Attendance</button>
-          <button type="button" data-view="subjects" aria-pressed="false">Subjects</button>
-          <button type="button" data-view="notifications" aria-pressed="false">Notifications</button>
-        </div>
-        <div class="college-note">
-            <h4 id="evidence-title">Authenticated dashboard</h4>
-            <p id="evidence-text" aria-live="polite">The local audit verified real sign-in and dashboard queries against MongoDB. The capture uses synthetic student records.</p>
-        </div>
-        <details class="college-live">
-          <summary>Open live SmartCollege</summary>
-          <p>The hosted app requires a SmartCollege account. The student screenshots above are available without signing in.</p>
-          <a href="https://smartcollege.onrender.com/" target="_blank" rel="noopener">Open in new tab ↗</a>
-          <div class="college-live-screen"></div>
-        </details>
+        <div class="college-exhibit" id="smartcollege-live">
+          <nav class="college-roles" aria-label="SmartCollege demo roles" hidden>
+            <button type="button" data-college-role="student" aria-pressed="false"><span aria-hidden="true">◈</span> Student</button>
+            <button type="button" data-college-role="cr" aria-pressed="false"><span aria-hidden="true">▤</span> Class Representative</button>
+            <button type="button" data-college-role="teacher" aria-pressed="false"><span aria-hidden="true">✎</span> Teacher</button>
+            <button type="button" data-college-role="admin" aria-pressed="false"><span aria-hidden="true">⚙</span> Administrator</button>
+          </nav>
+          <div class="college-toolbar">
+            <p id="college-status" role="status" aria-live="polite"></p>
+            <div>
+              <button type="button" id="college-retry" hidden>Try again</button>
+              <button type="button" id="college-reset" hidden>Reset demo</button>
+              <a id="college-expand" href="https://smartcollege.onrender.com/" target="_blank" rel="noopener">Open full workspace ↗</a>
+            </div>
+          </div>
+          <figure id="college-capture" class="college-capture">
+            <a href="/projects/smartcollege-dashboard.webp" target="_blank" rel="noopener">
+              <img src="/projects/smartcollege-dashboard.webp" width="1440" height="900" loading="lazy" alt="SmartCollege Student dashboard showing assignments, study notes and announcements">
+            </a>
+            <figcaption><span>Student dashboard · captured with sample data</span><a href="/projects/smartcollege-dashboard.webp" target="_blank" rel="noopener">Inspect full size ↗</a></figcaption>
+          </figure>
+          <iframe id="college-workspace" title="SmartCollege workspace" hidden></iframe>
+          <noscript><p><a href="https://smartcollege.onrender.com/">Open SmartCollege ↗</a></p></noscript>
         </div>
       </article>
     </section>
@@ -228,13 +234,84 @@
       </ul>
     </section>
 
-    <div class="about chapter">
-      <section id="about" aria-labelledby="about-title">
-        <h2 id="about-title">About Me</h2>
-        <p>I graduated with a BCA from Guru Gobind Singh Indraprastha University in 2026 and am based in New Delhi. I’m interested in frontend and full-stack development, and I’m strengthening my JavaScript, React, backend and SQL fundamentals through practical projects.</p>
-      </section>
+    <section class="technologies-chapter chapter" id="technologies" aria-labelledby="technologies-title">
+      <div class="technology-content wrap">
+        <div class="technology-intro">
+          <h2 id="technologies-title">What I<br>work with<span class="about-period" aria-hidden="true"></span></h2>
+          <p>The languages, frameworks and tools I use to turn ideas into applications.</p>
+        </div>
+        <div class="technology-groups">
+          <section class="technology-group">
+            <span class="technology-impact-rule" aria-hidden="true"></span>
+            <h3>Frontend</h3>
+            <ul>
+              <li data-technology="html5"><img src="/icons/skills/html5.svg" alt="" width="40" height="40"><span>HTML</span></li>
+              <li data-technology="css3"><img src="/icons/skills/css3.svg" alt="" width="40" height="40"><span>CSS</span></li>
+              <li data-technology="javascript"><img src="/icons/skills/javascript.svg" alt="" width="40" height="40"><span>JavaScript</span></li>
+              <li data-technology="react"><img src="/icons/skills/react.svg" alt="" width="40" height="40"><span>React</span></li>
+              <li data-technology="tailwindcss"><img src="/icons/skills/tailwindcss.svg" alt="" width="40" height="40"><span>Tailwind CSS</span></li>
+            </ul>
+          </section>
+          <section class="technology-group">
+            <h3>Backend</h3>
+            <ul>
+              <li data-technology="nodejs"><img src="/icons/skills/nodejs.svg" alt="" width="40" height="40"><span>Node.js</span></li>
+              <li data-technology="express"><img src="/icons/skills/express.svg" alt="" width="40" height="40"><span>Express.js</span></li>
+            </ul>
+          </section>
+          <section class="technology-group">
+            <h3>Databases &amp; Cloud</h3>
+            <ul>
+              <li data-technology="mongodb"><img src="/icons/skills/mongodb.svg" alt="" width="40" height="40"><span>MongoDB</span></li>
+            </ul>
+          </section>
+          <section class="technology-group">
+            <h3>Programming</h3>
+            <ul>
+              <li data-technology="python"><img src="/icons/skills/python.svg" alt="" width="40" height="40"><span>Python</span></li>
+              <li data-technology="c"><img src="/icons/skills/c.svg" alt="" width="40" height="40"><span>C</span></li>
+              <li data-technology="cplusplus"><img src="/icons/skills/cplusplus.svg" alt="" width="40" height="40"><span>C++</span></li>
+            </ul>
+          </section>
+          <section class="technology-group">
+            <h3>Tools</h3>
+            <ul>
+              <li data-technology="git"><img src="/icons/skills/git.svg" alt="" width="40" height="40"><span>Git</span></li>
+              <li data-technology="github"><img src="/icons/skills/github.svg" alt="" width="40" height="40"><span>GitHub</span></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-chapter chapter" id="about" aria-labelledby="about-title">
+      <div class="about-content wrap">
+        <div class="about-biography">
+          <h2 id="about-title">About me<span class="about-period" aria-hidden="true"></span></h2>
+          <p data-about-ink>I'm a BCA graduate based in New Delhi with an interest in web development and technology.</p>
+          <p data-about-ink>I enjoy understanding how things work, breaking down problems and turning ideas into practical applications.</p>
+          <p data-about-ink>Currently, I'm looking for my first professional opportunity as a developer.</p>
+        </div>
+        <div class="about-education">
+          <h2>Education</h2>
+          <div class="education-entry">
+            <h3>2023 — 2026</h3>
+            <p class="education-degree" data-about-ink>Bachelor of Computer Applications</p>
+            <p data-about-ink>Institute of Innovation in Technology and Management (IITM)</p>
+            <p data-about-ink>Affiliated with Guru Gobind Singh Indraprastha University</p>
+            <p data-about-ink>Graduated July 2026</p>
+          </div>
+          <div class="education-entry">
+            <h3>2022</h3>
+            <p class="education-degree" data-about-ink>Schooling completed</p>
+            <p data-about-ink>Swatantra Bharat Mills Senior Secondary School</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="about chapter contact-chapter">
       <section id="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">Let’s Connect</h2>
+        <h2 id="contact-title">Let’s Connect<span class="about-period" aria-hidden="true"></span></h2>
         <p>I’m open to full-time developer roles and internships.</p>
         <div class="text-links">
           <a class="button-primary" href="https://www.linkedin.com/in/farhanisthis">LinkedIn ↗</a>

@@ -20,8 +20,9 @@ const switches = [...switcher.querySelectorAll('button')]
 const devices = exhibit.querySelector<HTMLElement>('.hosted-devices')!
 const panels = [...devices.querySelectorAll<HTMLElement>('.hosted-device')]
 const compact = matchMedia('(max-width: 1080px)')
-let active = 0
+let active = compact.matches ? 1 : 0
 let starting = false
+let frameWatchdog = 0
 type Session = { id: string; resetToken: string; frames: Record<typeof deviceNames[number], string> }
 let session: (Session & { origin: string }) | undefined
 const online = new Set<string>()
@@ -45,11 +46,20 @@ function mountFrames(urls: string[], frameOrigin: string) {
     frame.title = 'ClipMe live app in Device ' + (index === 0 ? 'A' : 'B')
     frame.allow = `clipboard-write ${frameOrigin}`
     frame.referrerPolicy = 'no-referrer'
+    frame.hidden = true
     frame.src = urls[index]
-    panel.querySelector('.device-screen')!.replaceChildren(frame)
+    const screen = panel.querySelector('.device-screen')!
+    screen.querySelector('iframe')?.remove()
+    screen.append(frame)
   }
-  devices.hidden = false
-  showDevice(0)
+  showDevice(active)
+  clearTimeout(frameWatchdog)
+  frameWatchdog = window.setTimeout(() => {
+    if (ready.size === 2) return
+    connection.textContent = 'Live preview unavailable · Reset room'
+    instructions.textContent = 'The saved ClipMe interface is available on the laptop view.'
+    settleStartup(false)
+  },6500)
 }
 
 async function requestSession(at: string, previous?: Session) {
@@ -97,12 +107,12 @@ async function openRoom() {
       connection.textContent = 'Connecting the two devices…'
       external.href = standaloneOrigin + '/'
       external.textContent = 'Open standalone app ↗'
-      instructions.textContent = 'Press Sync now on the phone to see the text on the laptop.'
+      instructions.textContent = 'Share from either device to see it on the other.'
       prepareFile.hidden = false
       mountFrames(deviceNames.map(device => new URL(session!.frames[device],session!.origin).href),session.origin)
     } else {
       guide.hidden = true
-      instructions.textContent = 'The embedded demo is unavailable here. Open ClipMe to share text or files.'
+      instructions.textContent = 'Live demo unavailable. The laptop shows the saved interface.'
       settleStartup(false)
     }
   } catch {
@@ -126,12 +136,20 @@ addEventListener('message', event => {
   if (index < 0 || !data || data.channel !== channel || data.sessionId !== session.id || data.device !== deviceNames[index]) return
   if (data.type === 'app-ready' && !ready.has(data.device)) {
     ready.add(data.device)
+    panels[index].querySelector('iframe')!.hidden = false
+    if (ready.size === 2) {
+      clearTimeout(frameWatchdog)
+      instructions.textContent = 'Share from either device to see it on the other.'
+    }
     if (index === 0) send(0,'load-sample-text')
   }
   if (data.type === 'status') {
     if (data.state === 'connected' && data.peer === true) online.add(data.device)
     else online.delete(data.device)
     const unavailable = data.state === 'ended' || data.state === 'unavailable'
+    const frame = panels[index].querySelector('iframe')!
+    if (unavailable) frame.hidden = true
+    else if (data.state === 'connected' && ready.has(data.device)) frame.hidden = false
     if (online.size === 2) settleStartup(true)
     else if (unavailable) settleStartup(false)
     exhibit.toggleAttribute('data-connected',online.size === 2)
@@ -155,7 +173,7 @@ prepareFile.addEventListener('click', () => {
 })
 reset.addEventListener('click', () => void openRoom())
 switches.forEach((button, index) => button.addEventListener('click', () => showDevice(index)))
-compact.addEventListener('change', () => { if (session) showDevice(active) })
+compact.addEventListener('change', () => showDevice(active))
 
 const observer = new IntersectionObserver(([entry]) => {
   if (entry.isIntersecting) initializeClipMe()
@@ -169,3 +187,4 @@ export function initializeClipMe() {
   void openRoom()
 }
 observer.observe(exhibit)
+showDevice(active)
