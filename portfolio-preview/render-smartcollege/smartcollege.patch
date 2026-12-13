@@ -1,0 +1,324 @@
+diff --git a/client/src/contexts/WebSocketContext.tsx b/client/src/contexts/WebSocketContext.tsx
+index fe1c6d6..b1ae8e9 100644
+--- a/client/src/contexts/WebSocketContext.tsx
++++ b/client/src/contexts/WebSocketContext.tsx
+@@ -21,0 +22 @@ export function WebSocketProvider({ children }: { children: ReactNode }) {
++      ...(import.meta.env.VITE_PORTFOLIO_POLLING === "1" ? { transports: ["polling"] } : {}),
+diff --git a/client/src/index.css b/client/src/index.css
+index f1c0180..e1d3acc 100644
+--- a/client/src/index.css
++++ b/client/src/index.css
+@@ -303,0 +304,11 @@
++
++[data-portfolio-embed] .academic-shell { grid-template-columns: minmax(0, 1fr); min-height: 100dvh; }
++[data-portfolio-embed] .academic-sidebar { position: static; height: auto; padding: .45rem .65rem; }
++[data-portfolio-embed] .academic-brand, [data-portfolio-embed] .academic-role,
++[data-portfolio-embed] [data-testid="header"] { display: none; }
++[data-portfolio-embed] .academic-nav { display: flex; flex-wrap: wrap; }
++[data-portfolio-embed] .academic-nav a { min-height: 2.5rem; padding: .35rem .55rem; }
++[data-portfolio-embed] main { padding: .85rem .85rem 2rem; }
++[data-portfolio-embed] .overview-banner { padding: .9rem 1rem; }
++[data-portfolio-embed] .overview-banner h1 { font-size: 1.5rem; }
++[data-portfolio-embed] .academic-metric, [data-portfolio-embed] .academic-panel { padding: .85rem; }
+diff --git a/client/src/lib/auth.tsx b/client/src/lib/auth.tsx
+index ddf3d8d..6a6365a 100644
+--- a/client/src/lib/auth.tsx
++++ b/client/src/lib/auth.tsx
+@@ -31,0 +32,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
++  useEffect(() => {
++    if (user && document.documentElement.dataset.portfolioEmbed && window.parent !== window) {
++      window.parent.postMessage({ type: "smartcollege:workspace-ready", role: user.role }, window.location.origin);
++    }
++  }, [user]);
++
+diff --git a/client/src/pages/dashboard.tsx b/client/src/pages/dashboard.tsx
+index d0b808e..af62fe2 100644
+--- a/client/src/pages/dashboard.tsx
++++ b/client/src/pages/dashboard.tsx
+@@ -46 +46 @@ export default function Dashboard() {
+-  const [composerOpen, setComposerOpen] = useState(false);
++  const [composerOpen, setComposerOpen] = useState(() => new URLSearchParams(search).get("compose") === "1" && view === "updates");
+diff --git a/server/demo/portfolio.mjs b/server/demo/portfolio.mjs
+new file mode 100644
+index 0000000..4df9de1
+--- /dev/null
++++ b/server/demo/portfolio.mjs
+@@ -0,0 +1,232 @@
++import http from "node:http";
++import { fork } from "node:child_process";
++import { randomBytes } from "node:crypto";
++import { dirname, resolve } from "node:path";
++import { readFileSync } from "node:fs";
++import { tmpdir } from "node:os";
++import express from "express";
++import { fileURLToPath } from "node:url";
++
++process.chdir(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
++
++const port = Number(process.env.PORTFOLIO_PORT || 10400);
++const bind = process.env.PORTFOLIO_BIND || "127.0.0.1";
++const workerLimit = bind === "0.0.0.0" ? 2 : 5;
++const origin = process.env.PORTFOLIO_ORIGIN || `http://localhost:${port}`;
++const secure = new URL(origin).protocol === "https:";
++if (!secure && origin !== `http://localhost:${port}`) throw new Error("Use HTTPS for non-local portfolio origins.");
++const cookieName = secure ? "__Host-sc_demo" : "sc_demo";
++const idle = Number(process.env.PORTFOLIO_IDLE_MS || 15 * 60_000);
++const lifetime = Number(process.env.PORTFOLIO_LIFETIME_MS || 60 * 60_000);
++const roles = { student: "student", cr: "representative", teacher: "teacher", admin: "admin" };
++const realms = new Map();
++let workers = 0;
++const token = () => randomBytes(32).toString("base64url");
++const app = express();
++const server = http.createServer(app);
++
++function identify(req) {
++  const key = req.headers.cookie?.split(";").map((entry) => entry.trim()).find((entry) => entry.startsWith(cookieName + "="))?.split("=")[1];
++  const realm = realms.get(key);
++  if (realm && (Date.now() >= realm.expires || Date.now() >= realm.touched + idle)) {
++    retire(realm);
++    return null;
++  }
++  return realm ?? null;
++}
++
++function retire(realm) {
++  realms.delete(realm.key);
++  realm.closed = true;
++  for (const socket of realm.sockets) socket.destroy();
++  if (realm.child.connected) realm.child.send("stop", () => {});
++}
++
++async function startRealm() {
++  if (workers >= workerLimit) throw new Error("The demo is busy. Try again in a moment.");
++  workers++;
++  const env = Object.fromEntries(Object.entries(process.env).filter(([name]) =>
++    /^(PATH|SYSTEMROOT|WINDIR|COMSPEC|PATHEXT|TEMP|TMP|USERPROFILE|LOCALAPPDATA|APPDATA|MONGOMS_.*)$/i.test(name)));
++  const password = token();
++  const child = fork("demo/run.ts", [], {
++    execArgv: ["--import", "tsx"],
++    env: { ...env, DEMO_PORT: "0", PORTFOLIO_WORKER: "1", PORTFOLIO_DEMO_PASSWORD: password, DOTENV_CONFIG_PATH: resolve(tmpdir(), token()), SESSION_SECRET: token() },
++    stdio: ["ignore", "ignore", "ignore", "ipc"],
++  });
++  const realm = { child, password, sockets: new Set(), active: 0, touched: Date.now(), expires: Date.now() + lifetime };
++  child.once("exit", () => { workers--; retire(realm); });
++  try {
++    realm.port = await new Promise((done, fail) => {
++      const timer = setTimeout(() => fail(new Error("The demo is taking too long to start.")), 45_000);
++      timer.unref();
++      child.once("exit", () => { clearTimeout(timer); fail(new Error("The demo could not start.")); });
++      child.once("error", (error) => { clearTimeout(timer); fail(error); });
++      child.once("message", (address) => { clearTimeout(timer); done(address); });
++    });
++    await switchRole(realm, "student");
++    return realm;
++  } catch (error) {
++    retire(realm);
++    throw error;
++  }
++}
++
++async function switchRole(realm, role) {
++  const username = roles[role];
++  const response = await fetch(`http://127.0.0.1:${realm.port}/api/auth/login`, {
++    method: "POST",
++    headers: { "Content-Type": "application/json", ...(realm.cookie && { cookie: realm.cookie }) },
++    body: JSON.stringify({ username, password: realm.password }),
++    signal: AbortSignal.timeout(8000),
++  });
++  const user = (await response.json()).user;
++  const session = response.headers.getSetCookie()[0]?.split(";")[0];
++  if (!response.ok || user?.role !== role || !session) throw new Error("Could not open this demo role.");
++  for (const socket of realm.sockets) socket.destroy();
++  realm.cookie = session;
++  realm.role = role;
++}
++
++function issue(realm, res) {
++  if (realm.closed) throw new Error("The demo session has expired.");
++  realms.delete(realm.key);
++  realm.key = token();
++  realm.touched = Date.now();
++  realms.set(realm.key, realm);
++  res.cookie(cookieName, realm.key, { httpOnly: true, secure, sameSite: "strict", path: "/", maxAge: Math.max(1, realm.expires - Date.now()) });
++  res.json({ role: realm.role });
++}
++
++const safeRoutes = [
++  ["GET", /^\/api\/(auth\/me|profile|preferences|stats\/dashboard|updates(?:\/[\w-]+)?|(?:files|preview)\/[\w.-]+|subjects|timetable(?:\/[\w-]+)?|bulk-users\/(?:e1-)?students|attendance\/(?:daily|history|stats|timetable)|performance\/(?:metrics|dashboard)|admin)$/],
++  ["POST", /^\/api\/(updates\/unified|attendance\/(?:save-day|upload-text)|admin\/(?:users|subjects|slots)|performance\/(?:assignments|presentations)\/[\w-]+\/submit)$/],
++  ["PUT", /^\/api\/(preferences|profile|admin\/(?:users|sections|subjects|slots)\/[\w-]+|performance\/presentations\/[\w-]+\/complete)$/],
++  ["DELETE", /^\/api\/(updates\/[\w-]+|admin\/slots\/[\w-]+|attendance\/daily\/[\d-]+)$/],
++];
++
++app.use((req, res, next) => {
++  res.set({ "Cache-Control": "no-store", "Content-Security-Policy": "frame-ancestors 'self'", "X-Content-Type-Options": "nosniff" });
++  if (!["GET", "HEAD"].includes(req.method) && req.headers.origin !== origin) return res.sendStatus(403);
++  next();
++});
++app.get("/healthz", (_req, res) => res.type("text").send("ok"));
++app.use("/assets", express.static(resolve("../client/dist/assets")));
++app.get("/api/demo/session", (req, res) => {
++  const realm = identify(req);
++  if (!realm) return res.status(401).json({ message: "The demo session has expired." });
++  res.json({ role: realm.role });
++});
++const attempts = new Map();
++app.post("/api/demo/:action", express.json({ limit: "1kb" }), async (req, res) => {
++  const { action } = req.params;
++  const realm = identify(req);
++  const role = req.body?.role;
++  if (!["start", "role", "reset"].includes(action) || (action === "role" && !Object.hasOwn(roles, role))) return res.sendStatus(400);
++  if (action !== "start" && !realm) return res.status(401).json({ message: "Start a new demo session." });
++  if (realm?.busy || realm?.active) return res.status(409).json({ message: "An operation is still in progress. Try again." });
++  const recent = (attempts.get(req.ip) || []).filter((value) => Date.now() - value < 60_000);
++  if (recent.length >= 30) return res.status(429).json({ message: "Too many requests. Try again shortly." });
++  attempts.set(req.ip, [...recent, Date.now()]);
++  if (realm) realm.busy = true;
++  try {
++    if (action === "role") {
++      await switchRole(realm, role);
++      issue(realm, res);
++    } else if (action === "start" && realm) {
++      issue(realm, res);
++    } else {
++      const fresh = await startRealm();
++      if (realm) retire(realm);
++      issue(fresh, res);
++    }
++  } catch (error) {
++    res.status(503).json({ message: error.message });
++  } finally {
++    if (realm) realm.busy = false;
++  }
++});
++
++function proxyHeaders(realm, req) {
++  return {
++    ...(req.headers["content-type"] && { "content-type": req.headers["content-type"] }),
++    ...(req.headers["content-length"] && { "content-length": req.headers["content-length"] }),
++    cookie: realm.cookie,
++  };
++}
++app.use((req, res) => {
++  if (!req.path.startsWith("/api/") && !req.path.startsWith("/socket.io/")) {
++    const page = readFileSync(resolve("../client/dist/index.html"), "utf8");
++    if (req.query.embed === "1") {
++      return res.type("html").send(page.replace("<html", '<html data-portfolio-embed="true"'));
++    }
++    return res.type("html").send(page.replace("<html", '<html data-portfolio-demo="true"'));
++  }
++  const polling = req.path === "/socket.io/" && ["GET", "POST"].includes(req.method);
++  if (!polling && !safeRoutes.some(([method, pattern]) => method === req.method && pattern.test(req.path))) return res.sendStatus(404);
++  const realm = identify(req);
++  if (!realm) return res.status(401).json({ message: "The demo session has expired." });
++  if (realm.busy) return res.sendStatus(409);
++  if (Number(req.headers["content-length"] || 0) > 2 * 1024 * 1024) return res.sendStatus(413);
++  if (!["GET", "HEAD"].includes(req.method) && !polling) {
++    realm.writes = (realm.writes || []).filter((time) => Date.now() - time < 60_000);
++    if (realm.writes.length >= 45) return res.sendStatus(429);
++    realm.writes.push(Date.now());
++  }
++  if (!polling) {
++    realm.touched = Date.now();
++    realm.active++;
++  }
++  const upstream = http.request({ host: "127.0.0.1", port: realm.port, path: req.originalUrl, method: req.method, headers: proxyHeaders(realm, req) }, (reply) => {
++    const headers = { ...reply.headers };
++    delete headers["set-cookie"];
++    headers["content-security-policy"] ||= "frame-ancestors 'self'";
++    res.writeHead(reply.statusCode, { ...headers, "cache-control": "no-store" });
++    reply.pipe(res);
++  });
++  res.once("close", () => { if (!polling) realm.active--; upstream.destroy(); });
++  upstream.setTimeout(45_000, () => upstream.destroy());
++  upstream.on("error", () => { if (!res.headersSent) res.sendStatus(502); else res.destroy(); });
++  let received = 0;
++  req.on("data", (buffer) => {
++    received += buffer.length;
++    if (received > 2 * 1024 * 1024) {
++      upstream.destroy();
++      if (!res.headersSent) res.sendStatus(413);
++    }
++  });
++  req.pipe(upstream);
++});
++
++server.on("upgrade", (req, socket, head) => {
++  const realm = identify(req);
++  if (!realm || realm.busy || req.headers.origin !== origin || !req.url?.startsWith("/socket.io/?")) return socket.destroy();
++  realm.sockets.add(socket);
++  const upstream = http.request({
++    host: "127.0.0.1", port: realm.port, path: req.url,
++    headers: { ...proxyHeaders(realm, req), connection: "Upgrade", upgrade: "websocket",
++      "sec-websocket-key": req.headers["sec-websocket-key"], "sec-websocket-version": req.headers["sec-websocket-version"] },
++  });
++  socket.once("close", () => { realm.sockets.delete(socket); upstream.destroy(); });
++  upstream.on("error", () => socket.destroy());
++  upstream.on("response", () => socket.destroy());
++  upstream.on("upgrade", (reply, remote, buffered) => {
++    socket.write("HTTP/1.1 101 Switching Protocols\r\n" + Object.entries(reply.headers).map(([key, value]) => `${key}: ${value}\r\n`).join("") + "\r\n");
++    if (head.length) remote.write(head);
++    if (buffered.length) socket.write(buffered);
++    socket.pipe(remote).pipe(socket);
++    remote.on("error", () => socket.destroy());
++    remote.on("close", () => socket.destroy());
++  });
++  upstream.end();
++});
++
++setInterval(() => {
++  const now = Date.now();
++  for (const realm of realms.values()) if (now >= realm.expires || now >= realm.touched + idle) retire(realm);
++  for (const [ip, hits] of attempts) if (now - hits.at(-1) >= 60_000) attempts.delete(ip);
++}, 1000).unref();
++for (const signal of ["SIGTERM", "SIGINT"]) process.on(signal, () => {
++  for (const realm of realms.values()) retire(realm);
++  server.close();
++});
++server.listen(port, bind, () => console.log(`Portfolio harness: ${origin}/portfolio`));
+diff --git a/server/demo/run.ts b/server/demo/run.ts
+index 236478b..2a913af 100644
+--- a/server/demo/run.ts
++++ b/server/demo/run.ts
+@@ -33 +33 @@ async function seed(uploads: string) {
+-  await UserModel.insertMany(await Promise.all(people.map(async (person) => ({ ...person, password: await hash(person.password, 10) }))));
++  await UserModel.insertMany(await Promise.all(people.map(async (person) => ({ ...person, password: await hash(process.env.PORTFOLIO_DEMO_PASSWORD || person.password, 10) }))));
+@@ -96 +96 @@ async function run() {
+-  if (!/^\d+$/.test(port) || Number(port) < 1 || Number(port) > 65535) throw new Error("DEMO_PORT must be a valid TCP port.");
++  if (!/^\d+$/.test(port) || Number(port) < (process.env.PORTFOLIO_WORKER ? 0 : 1) || Number(port) > 65535) throw new Error("DEMO_PORT must be a valid TCP port.");
+@@ -109,2 +109,2 @@ async function run() {
+-      stdio: "inherit",
+-      env: { ...process.env, MONGODB_URI: uri, NODE_ENV: "development", HOST: "127.0.0.1", PORT: port, UPLOAD_DIR: uploads },
++      stdio: process.send ? ["ignore", "pipe", "pipe"] : "inherit",
++      env: { ...process.env, MONGODB_URI: uri, NODE_ENV: "development", HOST: "127.0.0.1", PORT: port, UPLOAD_DIR: uploads, IMAGEKIT_STORAGE: "local" },
+@@ -112,0 +113,10 @@ async function run() {
++    if (process.send) {
++      process.on("message", (message) => { if (message === "stop") stop(); });
++      process.once("disconnect", stop);
++      const send = process.send.bind(process);
++      server.stdout?.on("data", (chunk) => {
++        const match = String(chunk).match(/SmartCollege API listening on port (\d+)/);
++        if (match) send(Number(match[1]));
++      });
++      server.stderr?.resume();
++    }
+diff --git a/server/index.ts b/server/index.ts
+index cad8e62..6d32324 100644
+--- a/server/index.ts
++++ b/server/index.ts
+@@ -79 +79,4 @@ async function start() {
+-  server.listen(port, process.env.HOST || "0.0.0.0", () => console.log(`SmartCollege API listening on port ${port}`));
++  server.listen(port, process.env.HOST || "0.0.0.0", () => {
++    const address = server.address();
++    if (address && typeof address !== "string") console.log(`SmartCollege API listening on port ${address.port}`);
++  });
+diff --git a/server/services/fileUpload.ts b/server/services/fileUpload.ts
+index d0a2760..eacdb38 100644
+--- a/server/services/fileUpload.ts
++++ b/server/services/fileUpload.ts
+@@ -44 +44 @@ const fileFilter = (
+-  if (allowedTypes.includes(file.mimetype)) {
++  if ((process.env.PORTFOLIO_WORKER ? ["text/plain", "text/csv"] : allowedTypes).includes(file.mimetype)) {
+@@ -55 +55 @@ export const upload = multer({
+-    fileSize: 50 * 1024 * 1024, // 50MB limit
++    fileSize: (process.env.PORTFOLIO_WORKER ? 1 : 50) * 1024 * 1024, // 50MB limit
