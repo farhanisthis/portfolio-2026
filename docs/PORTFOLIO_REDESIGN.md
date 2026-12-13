@@ -24,7 +24,9 @@ $env:SMARTCOLLEGE_GATEWAY_PORT='10428'
 npm run dev -- --host localhost --port 5176 --bypass-lock
 ```
 
-Open `http://localhost:5176/#smartcollege-live` using the exact hostname. The local Vite server defaults to gateway port 10428. This retains the original browser origin across the proxy. The Render deployment serves the main application and requires a signed-in session. Its `POST /api/demo/start` and `GET /api/demo/session` returned 404 when tested. Public role switching requires the isolated gateway deployed over HTTPS and routed through the portfolio origin for demo endpoints, workspace HTML, application assets, APIs, and sockets. The gateway needs the compiled client and server, synthetic worker startup, and the launch-specific isolation and expiry checks.
+Open `http://localhost:5176/#smartcollege-live` using the exact hostname. The local Vite server defaults to gateway port 10428. This retains the original browser origin across the proxy.
+
+The public portfolio routes the application, its assets, API calls and Socket.IO polling through the same HTTPS origin with `vercel.json`. The Render service `farhan-smartcollege-demo` builds the pinned SmartCollege revision with the isolated demo patch in `portfolio-preview/render-smartcollege/`. The service uses synthetic local MongoDB workers and a new password per worker. It uses no production database or app credentials. The workspace and polling URLs are distinct from the portfolio homepage and use their canonical no-trailing-slash forms. The Render health check is `/healthz`. The free instance can take longer to respond after inactivity and has two demo worker slots.
 
 Chrome verified all four portfolio role switches, attendance saved by the Class Representative and visible to the Student, an Administrator timetable edit visible to the Teacher, attendance isolation between two browser contexts, reset, and full-size viewing. The embedded workspace passed horizontal overflow checks across six viewport sizes.
 

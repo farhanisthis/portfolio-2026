@@ -76,6 +76,25 @@ function openWorkspace(replyRole: Role) {
   frame.src = path + '?embed=1'
 }
 
+async function requestDemo(action: Action, nextRole?: Role) {
+  const options = {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(nextRole ? { role: nextRole } : {}),
+    signal: AbortSignal.timeout(action === 'start' && !import.meta.env.DEV ? 100000 : 50000),
+  }
+  const url = '/api/demo/' + action
+  let response = await fetch(url, options)
+  // The gateway rejects a role change before it starts if a workspace request is in flight.
+  for (const delay of [250, 500, 850, 1200]) {
+    if (action !== 'role' || response.status !== 409) break
+    if (response.body) await response.body.cancel()
+    await new Promise(resolve => setTimeout(resolve, delay))
+    response = await fetch(url, options)
+  }
+  return response
+}
+
 async function change(action: Action, nextRole?: Role) {
   if (busy || (editorial() && readyTimer)) return
   busy = true
@@ -104,12 +123,7 @@ async function change(action: Action, nextRole?: Role) {
     action === 'role' ? 'Switching workspace…' : action === 'reset' ? 'Resetting the demo…' : 'Preparing your workspace…'
   dispatch('loading', { action, role: nextRole })
   try {
-    const response = await fetch('/api/demo/' + action, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(nextRole ? { role: nextRole } : {}),
-      signal: AbortSignal.timeout(action === 'start' && !import.meta.env.DEV ? 100000 : 50000),
-    })
+    const response = await requestDemo(action, nextRole)
     const result = await response.json() as { role?: Role; message?: string }
     if (!response.ok || !buttons.some(button => button.dataset.collegeRole === result.role)) {
       if (response.status === 401) { expire(); return }
