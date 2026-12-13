@@ -230,6 +230,7 @@ html[data-about-committed] { overflow:hidden; }
 .clipme-room-status { gap:.35rem .62rem; min-height:0; padding:0; background:none; font-size:.8rem; }
 .clipme-room-label { padding-left:.6rem; }
 .clipme-room-label strong { padding:0 .2rem; background:none; color:var(--ink); }
+.clipme-room-label:has(strong:empty) { display:none; }
 .clipme-guide-actions :is(button,a) { min-height:2.25rem; border-color:transparent; background:transparent; font-size:.78rem; }
 .clipme-guide-actions :is(button,a):hover { border-color:var(--rule); background:var(--paper); }
 .clipme-guide-actions svg { width:.9rem; height:.9rem; }

@@ -16,6 +16,7 @@ const instructions = exhibit.querySelector<HTMLElement>('#clipme-instructions')!
 const copySample = exhibit.querySelector<HTMLButtonElement>('#clipme-copy-sample')!
 const prepareFile = exhibit.querySelector<HTMLButtonElement>('#clipme-prepare-file')!
 const reset = exhibit.querySelector<HTMLButtonElement>('#clipme-new-room')!
+const resetLabel = reset.querySelector('span')!
 const switcher = exhibit.querySelector<HTMLElement>('.clipme-device-switch')!
 const switches = [...switcher.querySelectorAll('button')]
 const devices = exhibit.querySelector<HTMLElement>('.hosted-devices')!
@@ -112,7 +113,7 @@ async function requestSession(at: string, previous?: Session) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(previous ? { resetToken: previous.resetToken } : {}),
-    signal: AbortSignal.timeout(3500),
+    signal: AbortSignal.timeout(at === localOrigin ? 3500 : 15000),
   })
   if (!response.ok) throw new Error('Compact session unavailable')
   const result = await response.json() as Partial<Session>
@@ -133,6 +134,10 @@ async function openRoom() {
   status.textContent = ''
   exhibit.removeAttribute('data-connected')
   connection.textContent = 'Preparing room…'
+  if (!session) {
+    instructions.textContent = 'Starting the live demo…'
+    copySample.disabled = true
+  }
   const previous = session
   try {
     if (previous) {
@@ -145,6 +150,7 @@ async function openRoom() {
       }
     }
     if (session) {
+      resetLabel.textContent = 'Reset room'
       online.clear()
       ready.clear()
       roomLabel.textContent = session.id.slice(-4)
@@ -155,8 +161,9 @@ async function openRoom() {
       prepareFile.hidden = false
       mountFrames(deviceNames.map(device => new URL(session!.frames[device],session!.origin).href),session.origin)
     } else {
-      guide.hidden = true
-      instructions.textContent = 'Live demo unavailable. Open ClipMe in a new tab.'
+      connection.textContent = 'Live demo unavailable'
+      resetLabel.textContent = 'Try again'
+      instructions.textContent = 'Retry the demo or open ClipMe in a new tab.'
       settleStartup(false)
     }
   } catch {
@@ -197,6 +204,7 @@ addEventListener('message', event => {
     if (online.size === 2) settleStartup(true)
     else if (unavailable) settleStartup(false)
     exhibit.toggleAttribute('data-connected',online.size === 2)
+    copySample.disabled = online.size !== 2
     connection.textContent = online.size === 2 ? 'Both devices connected' : unavailable ? 'Connection unavailable · Reset room' : 'Connecting the two devices…'
   }
   if (data.type === 'file-received') {
