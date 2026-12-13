@@ -67,7 +67,8 @@ function report(message: string) {
 }
 
 function openWorkspace(replyRole: Role) {
-  const path = replyRole === 'admin' ? '/admin' : '/'
+  const prefix = import.meta.env.DEV ? '' : '/smartcollege-workspace'
+  const path = prefix + (replyRole === 'admin' ? '/admin' : '/')
   expand.href = path + '?smartcollege=1'
   if (!exhibit.hasAttribute('data-college-switching')) status.textContent = 'Opening the workspace…'
   clearTimeout(readyTimer)

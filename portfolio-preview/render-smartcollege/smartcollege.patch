@@ -1,9 +1,21 @@
+diff --git a/client/src/App.tsx b/client/src/App.tsx
+index 190ce3b..00f1173 100644
+--- a/client/src/App.tsx
++++ b/client/src/App.tsx
+@@ -1 +1 @@
+-import { Switch, Route } from "wouter";
++import { Switch, Route, Router as WouterRouter } from "wouter";
+@@ -60 +60,3 @@ function App() {
+-              <Router />
++              <WouterRouter base={import.meta.env.VITE_PORTFOLIO_BASE || ""}>
++                <Router />
++              </WouterRouter>
 diff --git a/client/src/contexts/WebSocketContext.tsx b/client/src/contexts/WebSocketContext.tsx
-index fe1c6d6..b1ae8e9 100644
+index fe1c6d6..f212415 100644
 --- a/client/src/contexts/WebSocketContext.tsx
 +++ b/client/src/contexts/WebSocketContext.tsx
 @@ -21,0 +22 @@ export function WebSocketProvider({ children }: { children: ReactNode }) {
-+      ...(import.meta.env.VITE_PORTFOLIO_POLLING === "1" ? { transports: ["polling"] } : {}),
++      ...(import.meta.env.VITE_PORTFOLIO_BASE ? { path: "/smartcollege-socket/", transports: ["polling"] } : {}),
 diff --git a/client/src/index.css b/client/src/index.css
 index f1c0180..e1d3acc 100644
 --- a/client/src/index.css

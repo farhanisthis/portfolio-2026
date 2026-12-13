@@ -14,5 +14,5 @@ git -C "$checkout" apply --unidiff-zero "$patch"
 export MONGOMS_DOWNLOAD_DIR="$checkout/mongo-binaries"
 npm ci --prefix "$checkout/client" --include=dev
 npm ci --prefix "$checkout/server" --include=dev
-VITE_API_URL= VITE_PORTFOLIO_POLLING=1 npm run build --prefix "$checkout/client" -- --mode selfhosted --base /smartcollege-static/
+VITE_API_URL= VITE_PORTFOLIO_BASE=/smartcollege-workspace npm run build --prefix "$checkout/client" -- --mode selfhosted --base /smartcollege-static/
 npm run build --prefix "$checkout/server"

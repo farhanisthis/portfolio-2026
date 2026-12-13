@@ -2,18 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
-      "source": "/",
-      "has": [{ "type": "query", "key": "embed", "value": "1" }],
-      "destination": "https://farhan-smartcollege-demo.onrender.com/?embed=1"
-    },
-    {
-      "source": "/",
-      "has": [{ "type": "query", "key": "smartcollege", "value": "1" }],
-      "destination": "https://farhan-smartcollege-demo.onrender.com/?smartcollege=1"
-    },
-    {
-      "source": "/admin",
-      "destination": "https://farhan-smartcollege-demo.onrender.com/admin"
+      "source": "/smartcollege-workspace/:path*",
+      "destination": "https://farhan-smartcollege-demo.onrender.com/:path*"
     },
     {
       "source": "/api/:path*",
@@ -24,7 +14,7 @@
       "destination": "https://farhan-smartcollege-demo.onrender.com/assets/:path*"
     },
     {
-      "source": "/socket.io",
+      "source": "/smartcollege-socket/:path*",
       "destination": "https://farhan-smartcollege-demo.onrender.com/socket.io/"
     }
   ]
