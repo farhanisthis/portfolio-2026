@@ -107,7 +107,7 @@ async function change(action: Action, nextRole?: Role) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(nextRole ? { role: nextRole } : {}),
-      signal: AbortSignal.timeout(50000),
+      signal: AbortSignal.timeout(action === 'start' && !import.meta.env.DEV ? 100000 : 50000),
     })
     const result = await response.json() as { role?: Role; message?: string }
     if (!response.ok || !buttons.some(button => button.dataset.collegeRole === result.role)) {
