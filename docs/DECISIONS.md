@@ -113,3 +113,16 @@ The owner conditionally approved the structured modelling direction and authoriz
 ## Curiosity in Motion recruiter review
 
 The subsequent [recruiter-first correction](RECRUITER_FIRST.md) supersedes the earlier stopping point for Curiosity in Motion. The owner authorized verified SmartCollege feature evidence, independent frontend work and an education and interview-oriented closing. The main portfolio and public deployment remain separate.
+
+## Editorial motion review
+
+The 55-second journey review requested six dev-only studies before integration. The owner authorized homepage integration after the review. The main route uses the six studies and skips replay on return visits. Use `/?replay=1` to play the original sequence again. The dev-only `/?review=editorial&motion=off` remains available for comparison.
+
+| Study | Information and motion | Resting composition and continuation |
+| --- | --- | --- |
+| Introduction to Selected Work | The heading moves ahead of the desk photograph as the Selected Work heading comes into view. The different rates distinguish the introduction from the project exhibits. | All three elements return to their existing alignments. ClipMe is immediately ready to explore when the live room is connected. |
+| ClipMe | A validated receiving-device event drives the directional pulse and receiving screen response. The real embedded app supplies the incoming-item announcement. | The devices stay in place and the exhibit is ready for the next transfer. |
+| SmartCollege | The selected role follows the authenticated workspace readiness message. During switching, the same frame is covered by a compact status inside its existing bounds. | The real workspace fills its existing frame. The role remains active when the visitor leaves and returns. |
+| Technologies | The heading and groups enter over different distances during chapter settlement. All labels and icons stay visible. | The categories return to their reading positions and the existing column rule leads into About Me. |
+| Technologies to About Me | The existing rule temporarily shares a continuous visual position between the two aligned column compositions. The biography and education move relative to it. | The static About Me divider resumes at its original dimensions, and the biography and education remain freely readable. |
+| Other Projects | Actual screenshots receive wider framing. Hover, focus or touch develop a short rule and shift the image crop slightly to distinguish inspection targets. | The larger project previews remain in place, with the source, live site and full capture links available. |

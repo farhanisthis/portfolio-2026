@@ -210,3 +210,18 @@ Update after each milestone: implemented work, changed files, preview URL/proces
 - Revised Curiosity in Motion around Farhan’s professional identity, evidence-backed capabilities and independent frontend practice. Both featured case studies disclose original ideas and AI-assisted development. The conclusion provides education, availability, résumé and verified profile links. See the [scene audit](RECRUITER_FIRST.md).
 - Ran the actual SmartCollege client, server and a fresh local MongoDB with synthetic academic records. Captured the signed-in dashboard and verified feature evidence through the existing interface components. The notification data and temporary protected audit routes are disclosed in the [project audit](PROJECT_AUDIT.md#full-stack-local-follow-up).
 - Verified desktop and narrow mobile layouts, native forward and reverse scroll, keyboard and touch controls, screenshot destinations and accessible fallbacks. The prior state is recoverable at `checkpoint/pre-recruiter-correction`.
+
+## Editorial motion review
+
+- Created six local studies and a motion-off comparison on the existing portfolio route. Chapter alignment and project interactions were exercised in Chrome at 1440 × 900 using keyboard navigation, a rapid wheel burst and embedded workspace scrolling. Checks at 1366 × 650, 768 × 1024 and 390 × 844 covered layout and reduced motion.
+- Verified live ClipMe text in both directions, a real sample-file receipt and the same frames, room and file after returning. Jumping the browser clock to the synthetic attendance date from the original recording reproduced the unavailable screens with zero iframe navigations. At real time, the return did not reproduce the issue.
+- Verified all four SmartCollege workspaces using the isolated gateway, with role responses intentionally delayed in review. The role control stayed on the confirmed workspace until its replacement was ready. The container stayed the same size, the neutral status covered the navigation, and the workspace survived leaving and returning. Each role still navigates the existing iframe under the current integration contract.
+- Verified skip, returning without replay and explicit replay in the separate opening study. The homepage entrance and public deployment were left out of this approval pass.
+
+## Homepage editorial integration
+
+- Enabled the six editorial studies on the main route. The original cinematic entrance plays on the first visit, can be skipped, and can be replayed with `/?replay=1`. The development motion-off comparison remains available.
+- Deferred exhibit sizing writes out of ResizeObserver callbacks to keep browser layout observation separate from device and workspace updates.
+- Chrome verified the full homepage journey at 1440 × 900. All chapters aligned forward and in reverse. ClipMe transferred text in both directions and a sample file. All four SmartCollege roles opened through the local gateway, and both exhibits retained their state when revisited. The production build and type check passed.
+- Published the project implementation summaries directly in the local homepage exhibit. The stack labels follow actual application code, including ClipMe's WebSockets and in-memory storage and SmartCollege's Socket.IO and MongoDB. The homepage ClipMe exhibit now uses text placeholders when its live screens are unavailable.
+- Replaced the homepage's Spotify and Netflix entries with Scribble Clone and AttendEase. Verified a two-player Scribble round locally and captured its guessing view. Reused the existing AttendEase capture and checked that its published landing page responded.

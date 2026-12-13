@@ -1,0 +1,162 @@
+/* Editorial motion sits on top of the settled chapter compositions. */
+[data-editorial-motion] .practice > ul > li {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(.65rem, 1.1vw, 1rem);
+  align-content: start;
+}
+[data-editorial-motion] .practice-image img {
+  aspect-ratio: auto;
+  height: clamp(10rem, 32dvh, 23rem);
+  object-fit: cover;
+}
+@media (max-width:700px) {
+  [data-editorial-motion] .practice-image img { height: auto; aspect-ratio: 16 / 10; }
+}
+[data-editorial-motion] .practice h3::after {
+  content: "";
+  display: block;
+  width: min(8rem, 65%);
+  height: 1px;
+  margin-block: .38rem;
+  transform: scaleX(.24);
+  transform-origin: left;
+  background: var(--red);
+}
+[data-editorial-motion] .practice li:is(:hover,:focus-within,:active) h3::after { transform: scaleX(1); }
+[data-editorial-motion] .practice li:is(:hover,:focus-within,:active) .practice-links a { text-decoration-color: var(--red); }
+[data-editorial-motion] .device-connection { position: relative; }
+.study-transfer-pulse {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: .45rem;
+  height: .45rem;
+  margin: -.225rem;
+  border: 1px solid #faf6ff;
+  border-radius: 50%;
+  background: #7047d8;
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-editorial-motion] .college-roles { position: relative; isolation: isolate; }
+.study-role-indicator {
+  position: absolute;
+  inset: 0 auto auto 0;
+  border-radius: .55rem;
+  pointer-events: none;
+  background: var(--forest);
+  z-index: -1;
+}
+[data-editorial-motion] .college-roles button[aria-pressed=true] { background: transparent; }
+[data-editorial-motion] .college-roles button[aria-disabled=true] { cursor: default; }
+[data-editorial-motion] .college-workspace-shell { position: relative; background: #e9eee9; }
+.college-switch-skeleton {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: clamp(3rem, 22%, 12rem) minmax(0, 1fr);
+  background: #f2f5f1;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.college-skeleton-sidebar, .college-skeleton-main {
+  display: grid;
+  align-content: start;
+  gap: clamp(.6rem, 2dvh, 1.1rem);
+  padding: clamp(.7rem, 2vw, 1.6rem);
+}
+.college-skeleton-sidebar { background: #dae5de; }
+.college-switch-skeleton span { display: block; border-radius: .4rem; background: #dde7df; }
+.college-skeleton-sidebar span { block-size: 1rem; background: #c3d6c9; }
+.college-skeleton-sidebar span:first-child { inline-size: 64%; margin-block-end: .6rem; }
+.college-skeleton-main span:first-child { inline-size: 46%; block-size: 1.2rem; }
+.college-skeleton-main span:nth-child(2) { inline-size: 70%; block-size: .7rem; }
+.college-skeleton-main span:nth-child(n + 3) {
+  block-size: clamp(3.5rem, 12dvh, 7rem);
+  border: 1px solid #dce6de;
+  background: #e7eee8;
+}
+[data-college-switching] .college-switch-skeleton { opacity: 1; visibility: visible; }
+[data-editorial-motion] [data-college-switching] .college-workspace-state {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  align-content: end;
+  pointer-events: none;
+}
+[data-college-switching] #college-status {
+  padding: .35rem .8rem;
+  border: 1px solid #d0ddd4;
+  border-radius: 1rem;
+  background: #f9fbf8;
+}
+[data-editorial-motion] [data-college-switching] #college-workspace { visibility: hidden; }
+.study-divider {
+  position: fixed;
+  z-index: 3;
+  width: 1px;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+  background: #424242;
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  [data-editorial-motion]:not([data-motion-off]) .study-role-indicator {
+    transition: transform 240ms cubic-bezier(.23,.76,.32,1), width 240ms cubic-bezier(.23,.76,.32,1),
+      height 240ms cubic-bezier(.23,.76,.32,1);
+  }
+  @keyframes college-skeleton-pulse { to { opacity: .65; } }
+  :root:not([data-motion-off]) [data-college-switching] .college-switch-skeleton span {
+    animation: college-skeleton-pulse 900ms ease-in-out infinite alternate;
+  }
+  :root:not([data-motion-off]) [data-workspace-ready] .college-switch-skeleton {
+    transition: opacity 220ms cubic-bezier(.22,.68,.32,1), visibility 0s linear 220ms;
+  }
+  [data-college-slide="forward"] { --college-slide-offset: clamp(1.75rem, 5vw, 3.5rem); }
+  [data-college-slide="back"] { --college-slide-offset: clamp(-3.5rem, -5vw, -1.75rem); }
+  @keyframes college-workspace-slide {
+    from { transform: translateX(var(--college-slide-offset)); }
+    to { transform: translateX(0); }
+  }
+  :root:not([data-motion-off]) [data-workspace-ready][data-college-slide] #college-workspace {
+    animation: college-workspace-slide 340ms cubic-bezier(.24,.72,.34,1);
+  }
+  [data-editorial-motion]:not([data-motion-off]) .practice h3::after {
+    transition: transform 240ms cubic-bezier(.21,.72,.29,1);
+  }
+  [data-editorial-motion]:not([data-motion-off]) .practice li:is(:hover,:focus-within,:active) img {
+    transform: translateY(-3px) scale(1.055);
+  }
+  [data-editorial-motion][data-motion-off] .practice img { transition: none; transform: none; }
+
+  [data-study-chapter^="intro"] { --study-intro: var(--study-travel); }
+  [data-study-chapter="intro-reverse"] { --study-intro: calc(1 - var(--study-travel)); }
+  [data-study-chapter^="intro"] .workspace-media { translate: 0 calc(42px * var(--study-intro)); }
+  [data-study-chapter^="intro"] .intro-text { translate: 0 calc(-12px * var(--study-intro)); }
+  [data-study-chapter^="intro"] .work-chapter .section-heading {
+    animation: none !important;
+    translate: 0 calc(30px * (1 - var(--study-intro)));
+  }
+  [data-study-tech-entry] :is(.technology-intro,.technology-group h3,.technology-group ul) {
+    animation: none !important;
+    translate: 0 calc(var(--study-tech-distance, 32px) * (1 - var(--study-travel)));
+  }
+  [data-study-tech-entry] .technology-group { --study-tech-distance: 19px; }
+  [data-study-tech-entry] .technology-group:nth-child(even) { --study-tech-distance: 27px; }
+  [data-study-chapter^="about"] :is(.technology-groups,.about-education) { border-inline-start-color: transparent; }
+  [data-study-chapter^="about"] .study-divider {
+    translate: calc(var(--start-x) + (var(--end-x) - var(--start-x)) * var(--study-travel))
+      calc(var(--start-y) + (var(--end-y) - var(--start-y)) * var(--study-travel));
+    height: calc(var(--start-length) + (var(--end-length) - var(--start-length)) * var(--study-travel));
+  }
+  [data-study-chapter="about-forward"] :is(.about-biography,.about-education > h2,.education-entry),
+  [data-study-chapter="about-reverse"] :is(.about-biography,.about-education > h2,.education-entry) {
+    animation: none !important;
+    translate: 0 calc(var(--study-about-distance, 22px) * var(--study-about-entry));
+  }
+  [data-study-chapter="about-forward"] { --study-about-entry: calc(1 - var(--study-travel)); }
+  [data-study-chapter="about-reverse"] { --study-about-entry: var(--study-travel); }
+  [data-study-chapter^="about"] .about-education { --study-about-distance: 34px; }
+}

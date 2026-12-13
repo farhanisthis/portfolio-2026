@@ -23,7 +23,7 @@ The development server prints [http://localhost:5173/](http://localhost:5173/) a
 
 ## Development-only lab
 
-The [main portfolio](http://localhost:5176/) now plays the cinematic entrance on top of the live site. Escape or Tab skips the animation.
+The [main portfolio](http://localhost:5176/) plays the cinematic entrance on the first visit. Click or tap anywhere during the entrance, or press Escape or Tab, to skip it. Use [Replay entrance](http://localhost:5176/?replay=1) to watch it again.
 
 Open [Entrance motion review](http://localhost:5176/entrance-motion/) to inspect the revised entrance with phase playback, timeline scrubbing, frame stepping and physics controls. See the [entrance review notes](docs/PORTFOLIO_REDESIGN.md#physics-entrance-review).
 

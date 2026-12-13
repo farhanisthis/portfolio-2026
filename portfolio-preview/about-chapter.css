@@ -80,3 +80,13 @@ main > .about-chapter::before {
   main > .about-chapter .about-content { grid-template-columns:minmax(0,43fr) minmax(0,57fr); }
   main > .about-chapter .about-education { padding-inline-start:clamp(1.5rem,3.5vw,4rem); }
 }
+@media (max-width:700px) {
+  main > .technologies-chapter { padding-block:clamp(1.8rem,4dvh,3rem); }
+  .technology-content { gap:1.25rem; }
+  .technology-intro h2 { font-size:clamp(2.55rem,10.8vw,3.5rem); }
+  .technology-intro p { margin-top:.65rem; }
+  .technology-groups { padding-top:.85rem; }
+  .technology-group + .technology-group { margin-top:.55rem; padding-top:.5rem; }
+  .technology-group h3 { margin-bottom:.28rem; }
+  .technology-group li { gap:.22rem; }
+}

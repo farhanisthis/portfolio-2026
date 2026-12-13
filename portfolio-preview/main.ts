@@ -1,8 +1,6 @@
-import './style.css'
 import { clipMeStartup, initializeClipMe } from './hosted-clipme'
-import { initializeSmartCollege, smartCollegeStartup } from './smartcollege-exhibit'
+import './smartcollege-exhibit'
 initializeClipMe()
-initializeSmartCollege()
 let historicalReview = false
 if (import.meta.env.DEV) {
   const query = new URLSearchParams(location.search)
@@ -11,9 +9,11 @@ if (import.meta.env.DEV) {
   historicalReview = review === 'about-motion' || review === 'technology-motion'
   if (historicalReview) void import('./legacy-chapters')
 }
-if (!historicalReview) void import('./chapter-navigation')
+if (!historicalReview) {
+  void import('./editorial-study').then(() => import('./chapter-navigation'))
+}
 if (document.documentElement.hasAttribute('data-entrance')) {
-  void import('./entrance').then(({ startEntrance }) => startEntrance([clipMeStartup, smartCollegeStartup]))
+  void import('./entrance').then(({ startEntrance }) => startEntrance([clipMeStartup]))
     .catch(() => document.documentElement.removeAttribute('data-entrance'))
 }
 
@@ -22,7 +22,14 @@ const sectionLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-sec
   section: document.getElementById(link.hash.slice(1))!,
 }))
 const contact = document.getElementById('contact')!
+const mast = document.querySelector<HTMLElement>('.mast')!
 let scrollFrame = 0
+
+new ResizeObserver(() => {
+  requestAnimationFrame(() => {
+    document.documentElement.style.setProperty('--chapter-header-height',mast.getBoundingClientRect().height+'px')
+  })
+}).observe(mast)
 
 function updateReadingPosition() {
   scrollFrame = 0

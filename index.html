@@ -22,7 +22,17 @@
           })
         }, { once: true })
       }
-      if ((!location.hash || location.hash === "#top") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const query = new URLSearchParams(location.search)
+      const localReview = "%DEV%" === "true" ? query.get("review") : null
+      const openingStudy = localReview === "opening"
+      const legacyReview = localReview === "about-motion" || localReview === "technology-motion"
+      if (!legacyReview) document.documentElement.setAttribute("data-editorial-motion", "")
+      const openingKey = "portfolio:entrance-seen"
+      let returning = false
+      if (!legacyReview && !openingStudy && !query.has("replay")) {
+        try { returning = localStorage.getItem(openingKey) === "yes" } catch {}
+      }
+      if (!returning && localReview !== "editorial" && (!location.hash || location.hash === "#top") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
         const root = document.documentElement
         root.setAttribute("data-entrance", "")
         const release = () => root.removeAttribute("data-entrance")
@@ -33,6 +43,9 @@
         document.addEventListener("click", skipFromPointer)
         new MutationObserver((_, observer) => {
           if (root.hasAttribute("data-entrance")) return
+          if (!legacyReview && !openingStudy) {
+            try { localStorage.setItem(openingKey, "yes") } catch {}
+          }
           clearTimeout(watchdog)
           removeEventListener("keydown", skip)
           document.removeEventListener("click", skipFromPointer)
@@ -52,8 +65,10 @@
     [data-entrance] #entrance-skip{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:30;padding:0;border:0;background:transparent;color:#e1ded9;cursor:pointer}
     #entrance-skip span{position:absolute;inset-inline:1rem;bottom:max(1.35rem,calc(env(safe-area-inset-bottom) + .75rem));width:max-content;max-width:calc(100% - 2rem);margin-inline:auto;padding:.35rem .75rem;border-radius:1rem;background:#000b;font:500 .75rem/1.4 system-ui,sans-serif}
     #entrance-skip:focus-visible span{outline:1px solid currentColor;outline-offset:3px}
+    #entrance-skip span{font-size:.85rem;padding:.52rem 1rem;border:1px solid #fff5}
     @media(prefers-reduced-motion:reduce){[data-entrance] #entrance-layer,[data-entrance] #entrance-skip{display:none}}
   </style>
+  <link rel="stylesheet" href="/portfolio-preview/style.css">
   <script type="module" src="/portfolio-preview/main.ts"></script>
 </head>
 <body>
@@ -116,16 +131,19 @@
           <div class="clipme-intro-meta">
             <ul class="tools" aria-label="ClipMe technologies">
               <li><img src="/icons/skills/react.svg" alt="" width="18" height="18">React</li>
+              <li><img src="/icons/skills/typescript.svg" alt="" width="18" height="18">TypeScript</li>
+              <li><img src="/icons/skills/tailwindcss.svg" alt="" width="18" height="18">Tailwind CSS</li>
               <li><img src="/icons/skills/nodejs.svg" alt="" width="18" height="18">Node.js</li>
               <li><img src="/icons/skills/express.svg" alt="" width="18" height="18">Express</li>
+              <li>WebSockets (ws)</li>
+              <li>Vite</li>
             </ul>
             <a class="source-link" href="https://github.com/farhanisthis/ClipMe">View source ↗</a>
           </div>
-          <details class="audit-note">
-            <summary>Technical notes</summary>
-            <p>I came up with ClipMe to move clipboard text between my devices and developed it with AI assistance. React renders each room. Node.js and Express handle clipboard and file requests, and WebSockets notify connected devices about updates.</p>
-            <p><a href="/projects/clipme.webp">View saved interface screenshot ↗</a></p>
-          </details>
+          <div class="project-notes">
+            <p>I built ClipMe with AI assistance to share text and files between my devices. WebSockets relay updates, and rooms expire from in-memory storage.</p>
+            <p>Also uses TanStack Query, Wouter, Radix UI, Zod, Multer and qrcode.react.</p>
+          </div>
         </header>
         <div class="hosted-app">
           <section id="clipme-live" class="clipme-stage" aria-label="Two ClipMe devices">
@@ -158,7 +176,7 @@
               <h4 id="clipme-device-b-title" class="visually-hidden">Laptop · Device B</h4>
               <div class="device-shell">
                 <img class="device-frame" src="/projects/clipme-laptop-frame.webp" width="1586" height="992" alt="" loading="lazy">
-                <div class="device-screen"><img class="device-capture" src="/projects/clipme.webp" width="1008" height="482" alt="Saved ClipMe interface"></div>
+                <div class="device-screen"><span class="device-placeholder">ClipMe · Laptop</span></div>
               </div>
             </section>
           </div>
@@ -180,56 +198,64 @@
             <p>A college management application for academic schedules, attendance and student information.</p>
             <ul class="tools" aria-label="SmartCollege technologies">
               <li><img src="/icons/skills/react.svg" alt="" width="18" height="18">React</li>
+              <li><img src="/icons/skills/typescript.svg" alt="" width="18" height="18">TypeScript</li>
+              <li><img src="/icons/skills/tailwindcss.svg" alt="" width="18" height="18">Tailwind CSS</li>
+              <li><img src="/icons/skills/nodejs.svg" alt="" width="18" height="18">Node.js</li>
               <li><img src="/icons/skills/express.svg" alt="" width="18" height="18">Express</li>
               <li><img src="/icons/skills/mongodb.svg" alt="" width="18" height="18">MongoDB</li>
+              <li>Mongoose</li>
+              <li>Socket.IO</li>
+              <li>Vite</li>
             </ul>
             <a class="source-link" href="https://github.com/farhanisthis/SmartCollege">View source ↗</a>
-            <details class="audit-note">
-              <summary>Technical notes</summary>
-              <p>I originated the idea and developed it with AI assistance. React reads the Express API, which uses the signed-in session to query MongoDB. Some views used temporary authenticated routes in the local audit copy.</p>
-            </details>
+            <div class="project-notes">
+              <p>I came up with SmartCollege for my major college project and built it with AI assistance. Express uses signed-in sessions, Mongoose reads academic records from MongoDB, and Socket.IO delivers live updates.</p>
+              <p>The app uses TanStack Query, Wouter, Radix UI, express-session and connect-mongo. Its document and file code uses Multer, SheetJS, Mammoth, pdf-parse and Tesseract.js, with ImageKit and Gemini integrations.</p>
+            </div>
         </header>
         <div class="college-exhibit" id="smartcollege-live">
-          <nav class="college-roles" aria-label="SmartCollege demo roles" hidden>
-            <button type="button" data-college-role="student" aria-pressed="false"><span aria-hidden="true">◈</span> Student</button>
-            <button type="button" data-college-role="cr" aria-pressed="false"><span aria-hidden="true">▤</span> Class Representative</button>
-            <button type="button" data-college-role="teacher" aria-pressed="false"><span aria-hidden="true">✎</span> Teacher</button>
-            <button type="button" data-college-role="admin" aria-pressed="false"><span aria-hidden="true">⚙</span> Administrator</button>
+          <nav class="college-roles" aria-label="SmartCollege demo roles">
+            <button type="button" data-college-role="student" aria-pressed="false" disabled><span aria-hidden="true">◈</span> Student</button>
+            <button type="button" data-college-role="cr" aria-pressed="false" disabled><span aria-hidden="true">▤</span> Class Representative</button>
+            <button type="button" data-college-role="teacher" aria-pressed="false" disabled><span aria-hidden="true">✎</span> Teacher</button>
+            <button type="button" data-college-role="admin" aria-pressed="false" disabled><span aria-hidden="true">⚙</span> Administrator</button>
           </nav>
           <div class="college-toolbar">
-            <p id="college-status" role="status" aria-live="polite"></p>
             <div>
-              <button type="button" id="college-retry" hidden>Try again</button>
               <button type="button" id="college-reset" hidden>Reset demo</button>
               <a id="college-expand" href="https://smartcollege.onrender.com/" target="_blank" rel="noopener">Open full workspace ↗</a>
             </div>
           </div>
-          <figure id="college-capture" class="college-capture">
-            <a href="/projects/smartcollege-dashboard.webp" target="_blank" rel="noopener">
-              <img src="/projects/smartcollege-dashboard.webp" width="1440" height="900" loading="lazy" alt="SmartCollege Student dashboard showing assignments, study notes and announcements">
-            </a>
-            <figcaption><span>Student dashboard · captured with sample data</span><a href="/projects/smartcollege-dashboard.webp" target="_blank" rel="noopener">Inspect full size ↗</a></figcaption>
-          </figure>
-          <iframe id="college-workspace" title="SmartCollege workspace" hidden></iframe>
-          <noscript><p><a href="https://smartcollege.onrender.com/">Open SmartCollege ↗</a></p></noscript>
+          <div class="college-workspace-shell">
+            <div class="college-switch-skeleton" aria-hidden="true">
+              <div class="college-skeleton-sidebar"><span></span><span></span><span></span><span></span></div>
+              <div class="college-skeleton-main"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="college-workspace-state">
+              <p id="college-status" role="status">Preparing your workspace…</p>
+              <button type="button" id="college-retry" hidden>Try again</button>
+            </div>
+            <iframe id="college-workspace" title="SmartCollege workspace" hidden></iframe>
+            <noscript><a href="https://smartcollege.onrender.com/">Open SmartCollege ↗</a></noscript>
+          </div>
         </div>
       </article>
     </section>
 
     <section class="practice chapter" aria-labelledby="practice-title" id="other-projects">
-      <div class="section-heading"><h2 id="practice-title">Other Projects</h2><p>Independent frontend work</p></div>
+      <div class="section-heading"><h2 id="practice-title">Other Projects</h2><p>More full-stack projects</p></div>
       <ul>
         <li>
-          <a class="practice-image" href="/projects/spotify.webp"><img src="/projects/spotify.webp" alt="Open the captured Spotify practice interface" loading="lazy"></a>
-          <div><h3>Spotify Clone</h3><p>A music player interface with JavaScript audio controls.</p>
-          <ul class="tools" aria-label="Spotify Clone technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-          <div class="practice-links"><a href="https://myownspotify.netlify.app/">Open project ↗</a><a href="https://github.com/farhanisthis/Spotify-Clone">Source ↗</a></div></div>
+          <a class="practice-image" href="/projects/scribble-clone.webp"><img src="/projects/scribble-clone.webp" alt="Open the Scribble Clone game screenshot" loading="lazy"></a>
+          <div><h3>Scribble Clone</h3><p>A multiplayer drawing and guessing game with shared canvas strokes and live chat.</p>
+          <ul class="tools" aria-label="Scribble Clone technologies"><li>React</li><li>TypeScript</li><li>Canvas API</li><li>Node.js</li><li>Express</li><li>Socket.IO</li></ul>
+          <div class="practice-links"><a href="https://github.com/farhanisthis/scribble-clone" aria-label="Scribble Clone source code">Source ↗</a></div></div>
         </li>
         <li>
-          <a class="practice-image" href="/projects/netflix-practice.webp"><img src="/projects/netflix-practice.webp" alt="Open the captured Netflix practice interface" loading="lazy"></a>
-          <div><h3>Netflix Clone</h3><p>A responsive landing-page recreation built with HTML and CSS.</p>
-          <ul class="tools" aria-label="Netflix Clone technologies"><li>HTML</li><li>CSS</li></ul>
-          <div class="practice-links"><a href="https://farhanisthis.netlify.app/">Open project ↗</a><a href="https://github.com/farhanisthis/Netflix-Clone-Project">Source ↗</a></div></div>
+          <a class="practice-image" href="/projects/attendease.webp"><img src="/projects/attendease.webp" alt="Open the AttendEase attendance management screenshot" loading="lazy"></a>
+          <div><h3>Attendance Management System</h3><p>AttendEase lets teachers record attendance, students view their records, and admins manage timetables. I built it as my minor college project with AI assistance.</p>
+          <ul class="tools" aria-label="AttendEase technologies"><li>React</li><li>Tailwind CSS</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Mongoose</li></ul>
+          <div class="practice-links"><a href="https://attendancemanagementsystem-1-o34z.onrender.com/" aria-label="Open AttendEase">Open project ↗</a><a href="https://github.com/farhanisthis/AttendanceManagementSystem" aria-label="AttendEase source code">Source ↗</a></div></div>
         </li>
       </ul>
     </section>
@@ -309,8 +335,8 @@
         </div>
       </div>
     </section>
-    <div class="about chapter contact-chapter">
-      <section id="contact" aria-labelledby="contact-title">
+    <div class="about chapter contact-chapter" id="contact">
+      <section aria-labelledby="contact-title">
         <h2 id="contact-title">Let’s Connect<span class="about-period" aria-hidden="true"></span></h2>
         <p>I’m open to full-time developer roles and internships.</p>
         <div class="text-links">

@@ -46,6 +46,8 @@ The entrance samples glyph pixels from the existing DOM typography and barycentr
 ## Project exhibition evidence
 
 The three WebP files in public/projects are cropped browser captures of ClipMe, AttendEase and Spotify Clone. See PROJECT_AUDIT.md for origin and verification limits.
+
+The current homepage uses the existing AttendEase capture and `public/projects/scribble-clone.webp`. The latter shows the guessing view of an actual two-player round captured from a local copy of [Scribble Clone](https://github.com/farhanisthis/scribble-clone/tree/103108d) with synthetic player names. The host drew on the canvas and the second browser received the strokes over Socket.IO.
 # Technology icons
 
 The skills lists use local SVG marks from [Devicon 2.18.0](https://github.com/devicons/devicon/tree/v2.18.0). The accompanying MIT license is stored in `public/icons/skills/LICENSE-devicon.txt`. The portfolio uses its own simple symbols for SQL, REST APIs, JWT, deployment and hosting, WebSockets and data science. HTML text provides each skill name.

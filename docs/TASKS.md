@@ -73,3 +73,6 @@
 - [x] Replace the sign-in exhibit with authentic dashboard and feature captures
 - [x] Check full-size inspection, navigation, forward and reverse scroll, touch and reduced-motion layouts
 - [ ] Confirm an email address and obtain final artistic and deployment approval
+
+- [x] Build the six local editorial motion studies and still comparison.
+- [x] Integrate the editorial studies and opening return-visit behaviour into the homepage after owner authorization.

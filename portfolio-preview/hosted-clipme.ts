@@ -2,7 +2,8 @@ export {}
 
 const origin = 'https://www.clipme.in'
 const standaloneOrigin = 'https://clipme.in'
-const localOrigin = 'http://127.0.0.1:4320'
+const localPort = import.meta.env.DEV ? import.meta.env.VITE_CLIPME_DEMO_PORT : undefined
+const localOrigin = 'http://127.0.0.1:' + (/^\d{4,5}$/.test(localPort ?? '') ? localPort : '4320')
 const channel = 'clipme-demo/v1'
 const deviceNames = ['mobile','desktop'] as const
 const exhibit = document.querySelector<HTMLElement>('#clipme-live')!
@@ -20,6 +21,12 @@ const switches = [...switcher.querySelectorAll('button')]
 const devices = exhibit.querySelector<HTMLElement>('.hosted-devices')!
 const panels = [...devices.querySelectorAll<HTMLElement>('.hosted-device')]
 const compact = matchMedia('(max-width: 1080px)')
+const chapter = exhibit.closest<HTMLElement>('.work-chapter')!
+const project = exhibit.closest<HTMLElement>('.project')!
+const heading = chapter.querySelector<HTMLElement>('.section-heading')!
+const footer = exhibit.querySelector<HTMLElement>('.clipme-stage-bar')!
+const connector = devices.querySelector<HTMLElement>('.device-connection')!
+const mast = document.querySelector<HTMLElement>('.mast')!
 let active = compact.matches ? 1 : 0
 let starting = false
 let frameWatchdog = 0
@@ -29,6 +36,43 @@ const online = new Set<string>()
 const ready = new Set<string>()
 let settleStartup: (ready: boolean) => void
 export const clipMeStartup = new Promise<boolean>(resolve => { settleStartup = resolve })
+
+function fitDevices() {
+  if (compact.matches) { devices.style.removeProperty('--clipme-device-width'); return }
+  const number = (value: string) => parseFloat(value)||0
+  const frameStyle = getComputedStyle(devices)
+  const spacing = [chapter,project,devices].reduce((height,node) => {
+    const css = getComputedStyle(node)
+    return height+number(css.paddingTop)+number(css.paddingBottom)+number(css.borderTopWidth)+number(css.borderBottomWidth)
+  },0)
+  const controls = [heading,guide,footer].reduce((height,node) => {
+    if (node.hidden) return height
+    const css = getComputedStyle(node)
+    return height+node.getBoundingClientRect().height+number(css.marginTop)+number(css.marginBottom)
+  },0)
+  const viewport = visualViewport?.scale === 1 ? visualViewport.height : innerHeight
+  const rowHeight = viewport-mast.getBoundingClientRect().height-spacing-controls-number(frameStyle.marginTop)-1
+  const horizontal = number(frameStyle.paddingLeft)+number(frameStyle.paddingRight)+2*number(frameStyle.columnGap)+connector.getBoundingClientRect().width
+  const phoneFloor = number(getComputedStyle(root).fontSize)*11
+  const laptopFloor = 515
+  const laptopToPhone = 3.35
+  // The frame artwork keeps its intrinsic proportions. The minimum device widths
+  // allow the chapter to overflow rather than squeeze the two app viewports.
+  const phoneLimit = rowHeight*897/1752
+  const laptopLimit = rowHeight*1586/992
+  const fitted = Math.min(phoneLimit*(1+laptopToPhone),laptopLimit+Math.max(phoneFloor,laptopLimit/laptopToPhone))
+  devices.style.setProperty('--clipme-device-width',Math.floor(horizontal+Math.max(phoneFloor+laptopFloor,fitted))+'px')
+}
+
+const root = document.documentElement
+let fitFrame = 0
+const fitObserver = new ResizeObserver(() => {
+  cancelAnimationFrame(fitFrame)
+  fitFrame = requestAnimationFrame(fitDevices)
+})
+for (const node of [mast,heading,guide,footer]) fitObserver.observe(node)
+visualViewport?.addEventListener('resize',fitDevices)
+window.addEventListener('resize',fitDevices)
 
 function showDevice(index: number) {
   active = index
@@ -57,7 +101,7 @@ function mountFrames(urls: string[], frameOrigin: string) {
   frameWatchdog = window.setTimeout(() => {
     if (ready.size === 2) return
     connection.textContent = 'Live preview unavailable · Reset room'
-    instructions.textContent = 'The saved ClipMe interface is available on the laptop view.'
+    instructions.textContent = 'Try resetting the room or open ClipMe in a new tab.'
     settleStartup(false)
   },6500)
 }
@@ -112,7 +156,7 @@ async function openRoom() {
       mountFrames(deviceNames.map(device => new URL(session!.frames[device],session!.origin).href),session.origin)
     } else {
       guide.hidden = true
-      instructions.textContent = 'Live demo unavailable. The laptop shows the saved interface.'
+      instructions.textContent = 'Live demo unavailable. Open ClipMe in a new tab.'
       settleStartup(false)
     }
   } catch {
@@ -156,7 +200,12 @@ addEventListener('message', event => {
     connection.textContent = online.size === 2 ? 'Both devices connected' : unavailable ? 'Connection unavailable · Reset room' : 'Connecting the two devices…'
   }
   if (data.type === 'file-received') {
-    status.textContent = `${index === 0 ? 'Phone' : 'Laptop'} received a file.`
+    if (!root.hasAttribute('data-editorial-motion')) status.textContent = `${index === 0 ? 'Phone' : 'Laptop'} received a file.`
+  }
+  if (root.hasAttribute('data-editorial-motion') && (data.type === 'text-received' || data.type === 'file-received')) {
+    exhibit.dispatchEvent(new CustomEvent('clipme:study-received', {
+      detail: { recipient: panels[index], toLaptop: index === 1, type: data.type },
+    }))
   }
   if (data.type === 'transfer-failed') status.textContent = 'The transfer failed. Check the sending device for details.'
 })
